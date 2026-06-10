@@ -1,0 +1,145 @@
+{
+  "experiment_name": "confab_llama_qwen_pilot",
+  "nvidia_base_url": "https://integrate.api.nvidia.com/v1",
+  "retrieval": {
+    "default_mode": "local_lexical",
+    "embedding_model": "nvidia/llama-3.2-nv-embedqa-1b-v2",
+    "reranker_model": "nvidia/llama-3.2-nv-rerankqa-1b-v2",
+    "top_k": 6,
+    "chunk_words": 260,
+    "chunk_overlap_words": 40
+  },
+  "model_families": {
+    "llama": {
+      "answerer_model": "meta/llama-3.3-70b-instruct",
+      "arbitrator_model": "meta/llama-3.3-70b-instruct",
+      "router_model": "meta/llama-3.1-8b-instruct",
+      "fallback_model": "meta/llama-3.1-70b-instruct"
+    },
+    "qwen": {
+      "answerer_model": "qwen/qwen3-next-80b-a3b-instruct",
+      "arbitrator_model": "qwen/qwen3-next-80b-a3b-instruct",
+      "router_model": "qwen/qwq-32b",
+      "thinking_arbitrator_model": "qwen/qwen3-next-80b-a3b-thinking",
+      "fallback_model": "qwen/qwen3-next-80b-a3b-instruct"
+    }
+  },
+  "decoding": {
+    "answerer": {
+      "temperature": 0.1,
+      "top_p": 0.9,
+      "max_tokens": 1400
+    },
+    "arbitrator": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1600
+    },
+    "self_check": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1400
+    }
+  },
+  "conflict_gate": {
+    "balanced": {
+      "answer_similarity_min": 0.72,
+      "evidence_overlap_min": 0.34,
+      "numeric_relative_diff_max": 0.01,
+      "confidence_gap_major": 0.22,
+      "conflict_score_threshold": 0.5,
+      "human_review_threshold": 0.8,
+      "weights": {
+        "answer_dissimilarity": 0.18,
+        "numeric_mismatch": 0.25,
+        "low_evidence_overlap": 0.12,
+        "confidence_gap": 0.08,
+        "abstain_disagreement": 0.15,
+        "unit_mismatch": 0.25,
+        "period_mismatch": 0.15,
+        "entity_mismatch": 0.15,
+        "operation_mismatch": 0.1,
+        "polarity_mismatch": 0.25,
+        "evidence_support_mismatch": 0.15
+      }
+    },
+    "conservative": {
+      "answer_similarity_min": 0.82,
+      "evidence_overlap_min": 0.45,
+      "numeric_relative_diff_max": 0.005,
+      "confidence_gap_major": 0.15,
+      "conflict_score_threshold": 0.35,
+      "human_review_threshold": 0.7,
+      "weights": {
+        "answer_dissimilarity": 0.2,
+        "numeric_mismatch": 0.3,
+        "low_evidence_overlap": 0.12,
+        "confidence_gap": 0.08,
+        "abstain_disagreement": 0.18,
+        "unit_mismatch": 0.3,
+        "period_mismatch": 0.18,
+        "entity_mismatch": 0.18,
+        "operation_mismatch": 0.12,
+        "polarity_mismatch": 0.3,
+        "evidence_support_mismatch": 0.18
+      }
+    },
+    "aggressive": {
+      "answer_similarity_min": 0.58,
+      "evidence_overlap_min": 0.2,
+      "numeric_relative_diff_max": 0.03,
+      "confidence_gap_major": 0.35,
+      "conflict_score_threshold": 0.65,
+      "human_review_threshold": 0.9,
+      "weights": {
+        "answer_dissimilarity": 0.15,
+        "numeric_mismatch": 0.22,
+        "low_evidence_overlap": 0.1,
+        "confidence_gap": 0.06,
+        "abstain_disagreement": 0.12,
+        "unit_mismatch": 0.22,
+        "period_mismatch": 0.12,
+        "entity_mismatch": 0.12,
+        "operation_mismatch": 0.08,
+        "polarity_mismatch": 0.22,
+        "evidence_support_mismatch": 0.12
+      }
+    }
+  },
+  "random_budget_matched": {
+    "target_escalation_rate": 0.35,
+    "escalation_rate_by_profile": {
+      "conservative": 0.55,
+      "balanced": 0.35,
+      "aggressive": 0.2
+    }
+  },
+  "pilot_targets": {
+    "financebench": 50,
+    "finqa": 100,
+    "convfinqa": 50
+  },
+  "go_no_go": {
+    "manual_audit_min_n": 100,
+    "manual_final_accuracy_delta_vs_single_min": 0.05,
+    "manual_harm_rate_max": 0.02,
+    "manual_rescue_rate_min": 0.02,
+    "evidence_supported_rate_min": 0.9,
+    "cohen_kappa_final_correct_min": 0.6,
+    "cohen_kappa_evidence_supported_min": 0.6,
+    "cost_per_supported_correct_delta_vs_full_arbitration_max": 0.0,
+    "stale_output_rate_max": 0.0,
+    "paired_delta_vs_self_check_min": 0.0,
+    "paired_delta_vs_random_budget_matched_min": 0.0,
+    "token_savings_vs_full_arbitration_min": 0.35,
+    "quality_gap_vs_full_arbitration_max": 0.02,
+    "provenance_or_correctness_gain_vs_single_rag_min": 0.05,
+    "json_failure_rate_max": 0.05
+  },
+  "costing": {
+    "mode": "token_proxy",
+    "input_token_price_usd_per_1k": null,
+    "output_token_price_usd_per_1k": null,
+    "pricing_required_for_money_claims": true
+  }
+}

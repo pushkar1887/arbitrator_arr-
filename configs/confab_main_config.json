@@ -1,0 +1,34 @@
+{
+  "experiment_name": "confab_llama_qwen_main",
+  "inherits": "confab_pilot_config.json",
+  "main_targets": {
+    "financebench": "full_public_subset",
+    "finqa": 1000,
+    "convfinqa": 500
+  },
+  "systems": [
+    "single_rag",
+    "self_check",
+    "full_arbitration",
+    "random_budget_matched",
+    "confab",
+    "cross_family_confab"
+  ],
+  "families": [
+    "llama",
+    "qwen"
+  ],
+  "threshold_profiles": [
+    "conservative",
+    "balanced",
+    "aggressive"
+  ],
+  "required_tables": [
+    "overall_quality_cost_latency",
+    "dataset_breakdown",
+    "same_family_vs_cross_family",
+    "threshold_sweep",
+    "conflict_detector_quality",
+    "manual_error_categories"
+  ]
+}
