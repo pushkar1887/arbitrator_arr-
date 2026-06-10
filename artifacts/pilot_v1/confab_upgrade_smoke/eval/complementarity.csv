@@ -1,0 +1,4 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_correct,a_only_correct,b_only_correct,wrong_agreement,wrong_agreement_rate,complementarity_rate,automatic_rescue_count,automatic_harm_count,automatic_net_rescue
+financebench,confab,llama,balanced,retrieved_bm25,3,0,0,0,3,1.0,0.0,0,0,0
+financebench,confab,qwen,balanced,retrieved_bm25,3,0,0,0,3,1.0,0.0,0,0,0
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,3,0,0,0,3,1.0,0.0,0,0,0

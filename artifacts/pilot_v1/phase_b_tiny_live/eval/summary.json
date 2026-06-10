@@ -1,0 +1,180 @@
+{
+  "input": "D:\\emnlp_indus\\.codex_tmp\\phase_b_tiny_live\\results.jsonl",
+  "num_records": 10,
+  "groups": [
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 5,
+      "accuracy": 0.4,
+      "supported_accuracy": 0.4,
+      "supported_accuracy_ci_low": 0.0,
+      "supported_accuracy_ci_high": 0.8,
+      "accuracy_ci_low": 0.0,
+      "accuracy_ci_high": 0.8,
+      "numeric_accuracy": 0.4,
+      "numeric_n": 5,
+      "evidence_supported_rate": 0.6,
+      "unsupported_claim_rate": 0.4,
+      "avg_prompt_tokens": 1390.4,
+      "avg_completion_tokens": 178.0,
+      "avg_total_tokens": 1568.4,
+      "avg_latency_s": 22.776,
+      "p95_latency_s": 32.3664,
+      "escalation_rate": 0.0,
+      "json_failure_rate": 0.0,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 3921.0,
+      "schema_valid_rate": 1.0,
+      "computed_answer_rate": 0.2,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 0.8
+    },
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "qwen",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 5,
+      "accuracy": 0.4,
+      "supported_accuracy": 0.4,
+      "supported_accuracy_ci_low": 0.0,
+      "supported_accuracy_ci_high": 0.8,
+      "accuracy_ci_low": 0.0,
+      "accuracy_ci_high": 0.8,
+      "numeric_accuracy": 0.4,
+      "numeric_n": 5,
+      "evidence_supported_rate": 0.6,
+      "unsupported_claim_rate": 0.4,
+      "avg_prompt_tokens": 1461.6,
+      "avg_completion_tokens": 315.6,
+      "avg_total_tokens": 1777.2,
+      "avg_latency_s": 6.6698,
+      "p95_latency_s": 8.346,
+      "escalation_rate": 0.0,
+      "json_failure_rate": 0.0,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 4443.0,
+      "schema_valid_rate": 1.0,
+      "computed_answer_rate": 0.8,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 1.0
+    }
+  ],
+  "arbitration": {
+    "cross_family_disagreements": 0,
+    "arbitration_outcome_counts": {},
+    "arbitration_outcome_rates": {}
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [],
+  "calibration": {
+    "n": 10,
+    "ece": 0.5600000000000002,
+    "brier_score": 0.529,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "n": 1,
+        "avg_confidence": 0.8,
+        "accuracy": 1.0
+      },
+      {
+        "bin": 9,
+        "n": 9,
+        "avg_confidence": 0.9333333333333333,
+        "accuracy": 0.3333333333333333
+      }
+    ]
+  },
+  "stratified_calibration": [
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "llama",
+      "evidence_regime": "retrieved_bm25",
+      "n": 5,
+      "ece": 0.56,
+      "brier_score": 0.496
+    },
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "qwen",
+      "evidence_regime": "retrieved_bm25",
+      "n": 5,
+      "ece": 0.5599999999999999,
+      "brier_score": 0.562
+    }
+  ],
+  "manual_audit": {
+    "n": 0
+  },
+  "recompute": {
+    "recomputed_auto_eval": true,
+    "auto_eval_version": "finqa_operand_support_v2",
+    "rows_rescored": 10,
+    "automatic_supported_correct_changed_rows": 4,
+    "evidence_supported_changed_rows": 6
+  }
+}
