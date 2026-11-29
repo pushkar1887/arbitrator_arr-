@@ -3,8 +3,22 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
+import re
 from pathlib import Path
 from typing import Any
+
+
+PAPER_NUMBER_METRICS = {
+    "supported_accuracy": ("SupportedAccuracy", ".3f"),
+    "numeric_accuracy": ("NumericAccuracy", ".3f"),
+    "evidence_supported_rate": ("EvidenceSupportedRate", ".3f"),
+    "avg_total_tokens": ("AverageTotalTokens", ".0f"),
+    "avg_latency_s": ("AverageLatencySeconds", ".2f"),
+    "p95_latency_s": ("P95LatencySeconds", ".2f"),
+    "escalation_rate": ("EscalationRate", ".3f"),
+    "cost_per_supported_correct": ("CostPerSupportedCorrect", ".1f"),
+}
 
 
 def read_summary(path: str | Path) -> dict[str, Any]:
@@ -38,6 +52,70 @@ def markdown_table(rows: list[dict[str, Any]], columns: list[tuple[str, str, str
 def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+def _macro_component(value: Any) -> str:
+    words = re.findall(r"[A-Za-z0-9]+", str(value or ""))
+    return "".join(word[:1].upper() + word[1:] for word in words)
+
+
+def latex_number_macros(summary: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+    lines = ["% Generated from evaluator summary.json; do not edit by hand."]
+    manifest: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for group in summary.get("groups", []):
+        identity = "".join(
+            _macro_component(group.get(key))
+            for key in ("dataset", "system", "family")
+        )
+        if not identity:
+            raise ValueError("paper-number group has an empty LaTeX macro identity")
+        for metric, (metric_name, format_spec) in PAPER_NUMBER_METRICS.items():
+            raw = group.get(metric)
+            if raw is None:
+                continue
+            value = float(raw)
+            if not math.isfinite(value):
+                raise ValueError(f"non-finite paper number for {identity}/{metric}")
+            macro = f"{identity}{metric_name}"
+            if macro in seen:
+                raise ValueError(f"duplicate LaTeX macro: {macro}")
+            seen.add(macro)
+            formatted = format(value, format_spec)
+            lines.append(f"\\newcommand{{\\{macro}}}{{{formatted}}}")
+            manifest.append(
+                {
+                    "macro": macro,
+                    "dataset": group.get("dataset"),
+                    "system": group.get("system"),
+                    "family": group.get("family"),
+                    "threshold_profile": group.get("threshold_profile"),
+                    "evidence_regime": group.get("evidence_regime"),
+                    "source_metric": metric,
+                    "raw_value": value,
+                    "formatted_value": formatted,
+                }
+            )
+    return "\n".join(lines) + "\n", manifest
+
+
+def write_manifest_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "macro",
+        "dataset",
+        "system",
+        "family",
+        "threshold_profile",
+        "evidence_regime",
+        "source_metric",
+        "raw_value",
+        "formatted_value",
+    ]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def bar_svg(rows: list[dict[str, Any]], label_key: str, value_key: str, title: str, path: Path) -> None:
@@ -166,6 +244,9 @@ def main() -> None:
         "",
     ]
     write_text(out_dir / "paper_tables.md", "\n".join(report))
+    macros, macro_manifest = latex_number_macros(summary)
+    write_text(out_dir / "paper_numbers.tex", macros)
+    write_manifest_csv(out_dir / "paper_numbers_manifest.csv", macro_manifest)
     bar_svg(groups, "label", "avg_total_tokens", "Average total tokens by system", out_dir / "fig_token_cost.svg")
     bar_svg(groups, "label", "supported_accuracy", "Automatic supported-correctness screen by system", out_dir / "fig_accuracy.svg")
     if tradeoffs:

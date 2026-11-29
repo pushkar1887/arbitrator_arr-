@@ -1,16 +1,18 @@
 {
-  "experiment_name": "confab_llama_qwen_main",
+  "experiment_name": "confab_llama_qwen_main_v7",
   "inherits": "confab_pilot_config.json",
   "main_targets": {
-    "financebench": "full_public_subset",
-    "finqa": 1000,
-    "convfinqa": 500
+    "finqa_test": 500,
+    "financebench_test": 150,
+    "convfinqa": "optional_300_only_if_e0_e4_finish_a_week_early"
   },
   "systems": [
     "single_rag",
     "self_check",
-    "full_arbitration",
+    "self_consistency_k3",
+    "confidence_only_routing",
     "random_budget_matched",
+    "full_arbitration",
     "confab",
     "cross_family_confab"
   ],
@@ -19,16 +21,23 @@
     "qwen"
   ],
   "threshold_profiles": [
-    "conservative",
-    "balanced",
-    "aggressive"
+    "balanced"
   ],
+  "gate": {
+    "policy": "logistic_v7",
+    "file": "gate_v7_frozen.json"
+  },
   "required_tables": [
-    "overall_quality_cost_latency",
+    "overall_quality_cost_latency_with_decomposition_triplet",
+    "rescue_harm_net_oracle_capture",
+    "audit_error_taxonomy_incl_evaluator_v1_v2_story",
     "dataset_breakdown",
-    "same_family_vs_cross_family",
+    "same_family_vs_cross_family_with_arbitrator_bias",
     "threshold_sweep",
-    "conflict_detector_quality",
     "manual_error_categories"
+  ],
+  "required_figures": [
+    "pareto_supported_accuracy_vs_tokens",
+    "oracle_capture_vs_budget_confab_random_confidence_only"
   ]
 }

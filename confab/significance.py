@@ -39,7 +39,9 @@ def mcnemar_exact(system_a_scores: list[int], system_b_scores: list[int]) -> dic
     n = b01 + b10
     if n == 0:
         return {"b01_a_wrong_b_right": 0, "b10_a_right_b_wrong": 0, "p_value": 1.0}
-    tail = sum(comb(n, k) * (0.5**n) for k in range(0, min(b01, b10) + 1))
+    # Exact integer arithmetic: comb(n, k) * 0.5**n overflows/underflows for n > ~1000
+    # discordant pairs; int/int true division is correctly rounded for any size.
+    tail = sum(comb(n, k) for k in range(0, min(b01, b10) + 1)) / (2**n)
     return {
         "b01_a_wrong_b_right": b01,
         "b10_a_right_b_wrong": b10,
@@ -103,7 +105,11 @@ def holm_bonferroni(p_values: list[float], alpha: float = 0.05) -> list[dict[str
         adj = min(1.0, (m - rank + 1) * float(p_value))
         running_max = max(running_max, adj)
         adjusted[idx] = running_max
-        rejected[idx] = float(p_value) <= alpha / (m - rank + 1)
+        # Step-down: once a hypothesis fails, every larger p-value fails too. Testing each
+        # rank independently (p <= alpha/(m-rank+1)) can reject after a failure, e.g.
+        # p = [0.02, 0.03, 0.04] would reject the third. The running-max adjusted p
+        # encodes the step-down exactly, so the decision must come from it.
+        rejected[idx] = running_max <= alpha
     return [
         {"index": idx, "p_value": float(p), "holm_adjusted_p": adjusted[idx], "holm_reject": rejected[idx]}
         for idx, p in enumerate(p_values)

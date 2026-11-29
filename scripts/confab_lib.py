@@ -23,6 +23,7 @@ for import_root in (str(PACKAGE_ROOT), str(REPO_ROOT)):
         sys.path.insert(0, import_root)
 
 try:
+    from confab.answer_validation import enrich_answer_with_acceptance
     from confab.evidence import evidence_items_to_dicts, gold_recall_at_k, operand_coverage_score, select_evidence as select_evidence_by_regime
     from confab.evaluators import automatic_value_correct
     from confab.finance import extract_amounts as finance_extract_amounts
@@ -31,6 +32,7 @@ try:
     from confab.retrievers import BM25LikeRetriever, TableAwareBM25Retriever
     from confab.schemas import EvidenceRegime, to_dict, validate_answer_schema
 except ImportError:  # pragma: no cover - supports package import from repo parent
+    from confab_emnlp2026.confab.answer_validation import enrich_answer_with_acceptance
     from confab_emnlp2026.confab.evidence import evidence_items_to_dicts, gold_recall_at_k, operand_coverage_score, select_evidence as select_evidence_by_regime
     from confab_emnlp2026.confab.evaluators import automatic_value_correct
     from confab_emnlp2026.confab.finance import extract_amounts as finance_extract_amounts
@@ -259,7 +261,17 @@ def repair_answer_schema(
     obj.setdefault("numeric_derivation", obj.get("formula") or "")
     validation = validate_answer_schema(obj, set(available_evidence_ids or []))
     obj.update(validation)
-    if not obj["schema_valid"]:
+    # Evidence text is unavailable in call_json, but formula/schema validation is
+    # already enough to catch many all-candidate failures before selection.
+    acceptance = enrich_answer_with_acceptance(obj, None, str(question))
+    acceptance_errors = set(acceptance.get("acceptance_errors") or [])
+    acceptance_errors.update(validation.get("schema_errors") or [])
+    acceptance.update(validation)
+    acceptance["acceptance_errors"] = sorted(acceptance_errors)
+    acceptance["answer_valid_for_acceptance"] = not acceptance_errors
+    acceptance["manual_required"] = bool(acceptance_errors)
+    obj.update(acceptance)
+    if not obj.get("answer_valid_for_acceptance", obj.get("schema_valid")):
         obj["manual_required"] = True
     return obj
 
@@ -270,12 +282,13 @@ def schema_repair_prompt(
     schema_errors: list[str],
 ) -> list[dict[str, str]]:
     repair_instruction = (
-        "Your previous response did not satisfy the required JSON schema.\n"
+        "Your previous response did not satisfy the required JSON schema or deterministic validation.\n"
         "Return the same answer again, but include formula, operands, and evidence_id for each operand.\n"
         "Do not change the evidence source.\n"
+        "If the formula result does not match normalized_value, recompute using only the cited operands.\n"
         "For lookup answers, cite the single source value as one operand and set formula to null unless a calculation is needed.\n"
         "For computed answers, every operand used in formula must include value, unit, and evidence_id.\n"
-        f"Schema errors: {json.dumps(schema_errors, ensure_ascii=False)}\n"
+        f"Schema/validation errors: {json.dumps(schema_errors, ensure_ascii=False)}\n"
         f"Previous response JSON: {json.dumps(previous_response, ensure_ascii=False)}\n"
         "Return exactly one JSON object and no extra text."
     )
@@ -389,21 +402,192 @@ def format_evidence(evidence: list[dict[str, Any]], max_chars: int = 7000) -> st
     return "\n".join(lines)
 
 
+# Contract v2 (plan E3): unit carries dimension ONLY, scale carries magnitude ONLY
+# (compound tokens like usd_million are deprecated); every operand carries a
+# source_quote that the validator string-matches into the cited chunk, turning
+# citation correctness from a model promise into a checkable property.
+ANSWER_SCHEMA_FIELDS = (
+    "{\"answer\":\"string\",\"normalized_value\":number|null,"
+    "\"unit\":\"usd|eur|percent|bps|pp|shares|ratio|count|null\","
+    "\"scale\":\"ones|thousand|million|billion|null\",\"currency\":\"USD|null\","
+    "\"fiscal_period\":\"string|null\",\"entity\":\"string|null\","
+    "\"operation_type\":\"lookup|sum|difference|ratio|margin|growth_rate|percentage_change|percentage_point_change|bps_change|average|comparison|return_rate|sum_or_lookup|qualitative|yes_no|unknown\","
+    "\"formula\":\"string|null\","
+    "\"operands\":[{\"name\":\"string\",\"role\":\"numerator|denominator|current|prior|addend|subtrahend|value|null\",\"value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"period\":\"string|null\",\"evidence_id\":\"string\",\"source_quote\":\"string\"}],"
+    "\"evidence_ids\":[\"string\"],\"numeric_derivation\":\"short formula only, no hidden reasoning\","
+    "\"confidence\":number,\"abstain\":boolean,\"risk_flags\":[\"string\"]}"
+)
+
+# One in-context exemplar of a schema-true computed answer including source_quote
+# per operand - exemplars measurably raise format compliance (v6 section 5).
+ANSWER_EXEMPLAR = (
+    "Example (computed answer):\n"
+    "Question: What was the change in net revenue from 2014 to 2015, in millions?\n"
+    "Evidence: [evidence_id: chunk_2] 2014 net revenue | $ 5735 ... 2015 net revenue | $ 5829\n"
+    "{\"answer\":\"$94 million increase\",\"normalized_value\":94,\"unit\":\"usd\",\"scale\":\"million\","
+    "\"currency\":\"USD\",\"fiscal_period\":\"2014-2015\",\"entity\":null,\"operation_type\":\"difference\","
+    "\"formula\":\"5829 - 5735\",\"operands\":["
+    "{\"name\":\"2015 net revenue\",\"role\":\"current\",\"value\":5829,\"unit\":\"usd\",\"scale\":\"million\",\"period\":\"2015\",\"evidence_id\":\"chunk_2\",\"source_quote\":\"2015 net revenue | $ 5829\"},"
+    "{\"name\":\"2014 net revenue\",\"role\":\"prior\",\"value\":5735,\"unit\":\"usd\",\"scale\":\"million\",\"period\":\"2014\",\"evidence_id\":\"chunk_2\",\"source_quote\":\"2014 net revenue | $ 5735\"}],"
+    "\"evidence_ids\":[\"chunk_2\"],\"numeric_derivation\":\"5829 - 5735 = 94\",\"confidence\":0.93,"
+    "\"abstain\":false,\"risk_flags\":[]}"
+)
+
+CONTRACT_RULES = (
+    "Rules:\n"
+    "- unit is the DIMENSION only (usd, percent, ratio, shares...); scale is the MAGNITUDE only "
+    "(thousand, million, billion). Never combine them: for $5.8 million use unit=\"usd\", scale=\"million\". "
+    "Never use \"usd_million\" or \"million\" as a unit.\n"
+    "- Every operand must carry source_quote: the verbatim snippet (at most 15 tokens) copied from the "
+    "cited evidence chunk that contains the operand value. Copy it exactly, including the number.\n"
+    "- Every operand should carry role. Use numerator/denominator for ratio, margin, and return_rate; "
+    "current/prior for growth or percentage_change; addend for sums; minuend/subtrahend for differences; "
+    "value for lookup operands.\n"
+    "- For change/growth/percentage_change questions spanning two years, set fiscal_period to the later "
+    "year or \"Y1-Y2\", and give each operand its own period.\n"
+    "- percentage_change is the relative change (a-b)/b expressed in percent; percentage_point_change is "
+    "the arithmetic difference of two percentages. A margin moving from 30% to 32% is a 2 percentage_point_change "
+    "and a 6.67 percentage_change - do not confuse them.\n"
+    "- Abstain (abstain=true) if: any required operand value is absent from the evidence, the requested "
+    "period is not present, or the unit/scale cannot be determined from the evidence.\n"
+    "- evidence_ids and operand evidence_id values must reference only the supplied evidence IDs.\n"
+    "- For qualitative or yes/no FinanceBench-style questions with no requested numeric calculation: set "
+    "operation_type=\"qualitative\" or \"yes_no\", normalized_value=null, unit=null, scale=null, formula=null, "
+    "operands=[], and cite evidence_ids for the supporting claim. Do not invent a numeric formula.\n"
+    "- For numeric comparison questions: state the conclusion in answer, set normalized_value/unit/scale to "
+    "the numeric metric that justifies the conclusion, and never use a year/date as normalized_value.\n"
+    "- formula is REQUIRED whenever the answer is computed from more than one number. "
+    "Qualitative/yes_no answers without a numeric calculation must use formula=null.\n"
+    "- Set operation_type to the operation you actually performed to produce normalized_value, and set "
+    "entity to the company exactly as the question names it.\n"
+    "- Once you commit to an operation_type, compute with its canonical formula and do not improvise: "
+    "sum=a+b+...; difference=minuend-subtrahend; percentage_change=(current-prior)/abs(prior)*100; "
+    "percentage_point_change=current_percent-prior_percent; ratio/margin/return_rate=numerator/denominator; "
+    "average=sum(values)/n. Pick the operation the QUESTION asks for, then bind operands to that formula's "
+    "roles - a wrong operation choice cannot be repaired by correct arithmetic."
+)
+
+
+# JSON Schema used for NIM guided decoding (gen_mode=guided_json). Core fields
+# typed and required; extra fields tolerated so the arbitrator/self-check
+# variants can share it.
+_OPERAND_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "name": {"type": "string"},
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "scale": {"type": ["string", "null"]},
+        "period": {"type": ["string", "null"]},
+        "role": {"type": ["string", "null"]},
+        "evidence_id": {"type": "string"},
+        "source_quote": {"type": "string"},
+    },
+    "required": ["value", "evidence_id", "source_quote"],
+}
+
+ANSWER_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "normalized_value": {"type": ["number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "scale": {"type": ["string", "null"]},
+        "currency": {"type": ["string", "null"]},
+        "fiscal_period": {"type": ["string", "null"]},
+        "entity": {"type": ["string", "null"]},
+        "operation_type": {"type": "string"},
+        "formula": {"type": ["string", "null"]},
+        "operands": {"type": "array", "items": _OPERAND_JSON_SCHEMA},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "numeric_derivation": {"type": ["string", "null"]},
+        "confidence": {"type": "number"},
+        "abstain": {"type": "boolean"},
+        "risk_flags": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": [
+        "answer",
+        "normalized_value",
+        "unit",
+        "operation_type",
+        "formula",
+        "operands",
+        "evidence_ids",
+        "confidence",
+        "abstain",
+    ],
+}
+
+GEN_MODE_LADDER = ("guided_json", "json_object", "prompt_only")
+
+
+def _gen_mode_extra(gen_mode: str) -> dict[str, Any] | None:
+    if gen_mode == "guided_json":
+        return {"nvext": {"guided_json": ANSWER_JSON_SCHEMA}}
+    if gen_mode == "json_object":
+        return {"response_format": {"type": "json_object"}}
+    return None
+
+
+def _gen_mode_unsupported(error: str | None) -> bool:
+    """Heuristic: a 4xx mentioning the structured-output parameter means the
+    endpoint does not support this gen mode - fall through the ladder."""
+    if not error:
+        return False
+    text = str(error).lower()
+    if "http 4" not in text:
+        return False
+    return any(
+        token in text
+        for token in ("nvext", "guided_json", "response_format", "unsupported", "unknown", "invalid")
+    )
+
+
+def chat_with_gen_modes(
+    client: Any,
+    *,
+    model: str,
+    messages: list[dict[str, str]],
+    temperature: float,
+    top_p: float,
+    max_tokens: int,
+    gen_modes: list[str] | tuple[str, ...] = GEN_MODE_LADDER,
+) -> dict[str, Any]:
+    """Guided-decoding ladder (plan E3): nvext.guided_json -> response_format
+    json_object -> prompt-only. The mode that produced the row is logged as
+    gen_mode; schema validity is reported per mode in evaluation."""
+    call: dict[str, Any] = {}
+    for idx, gen_mode in enumerate(gen_modes):
+        call = client.chat(
+            model=model,
+            messages=messages,
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            extra=_gen_mode_extra(gen_mode),
+        )
+        call["gen_mode"] = gen_mode
+        if call.get("ok"):
+            return call
+        if idx + 1 < len(gen_modes) and _gen_mode_unsupported(call.get("error")):
+            continue
+        return call
+    return call
+
+
 def answerer_prompt(instance: dict[str, Any], evidence: list[dict[str, Any]], persona: str) -> list[dict[str, str]]:
     system = (
         "You are a financial document question-answering agent. Use ONLY the supplied evidence. "
-        "Do not use outside knowledge. Do not invent missing values. If the evidence is insufficient, set abstain=true. "
+        "Do not use outside knowledge. Do not invent missing values. "
         "For computed answers, cite the evidence for the operands; the final computed value does not need to appear verbatim if derived from cited operands. "
         "For lookup answers, cite the directly supported source value as one operand and set formula to null unless the question requires a calculation. "
-        "For computed answers, every operand used in formula must include value, unit, and evidence_id. "
         "Return exactly one JSON object and no extra text. Schema: "
-        "{\"answer\":\"string\",\"normalized_value\":number|null,\"unit\":\"usd|percent|bps|shares|ratio|million|billion|thousand|usd_million|usd_billion|null\","
-        "\"scale\":\"ones|thousand|million|billion|null\",\"currency\":\"USD|null\",\"fiscal_period\":\"string|null\",\"entity\":\"string|null\","
-        "\"operation_type\":\"lookup|sum|difference|ratio|margin|growth_rate|percentage_change|percentage_point_change|bps_change|average|comparison|return_rate|sum_or_lookup|unknown\","
-        "\"formula\":\"string|null\",\"operands\":[{\"name\":\"string\",\"value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"evidence_id\":\"string\"}],"
-        "\"evidence_ids\":[\"string\"],\"numeric_derivation\":\"short formula only, no hidden reasoning\",\"confidence\":number,\"abstain\":boolean,\"risk_flags\":[\"string\"]}. "
-        "Confidence must be between 0 and 1. Evidence IDs must be from the supplied evidence IDs. Every operand used in formula must have an evidence_id. "
-        "If the question asks in millions, use unit=\"million\" or \"usd_million\" as appropriate."
+        + ANSWER_SCHEMA_FIELDS
+        + "\n\n"
+        + CONTRACT_RULES
+        + "\n\n"
+        + ANSWER_EXEMPLAR
+        + "\n\nConfidence must be between 0 and 1."
     )
     user = (
         f"Persona: {persona}\n\n"
@@ -424,9 +608,11 @@ def self_check_prompt(instance: dict[str, Any], evidence: list[dict[str, Any]], 
         "{\"value_check\":\"pass|fail|uncertain\",\"unit_check\":\"pass|fail|uncertain\",\"scale_check\":\"pass|fail|uncertain\","
         "\"period_check\":\"pass|fail|uncertain\",\"entity_check\":\"pass|fail|uncertain\",\"operation_check\":\"pass|fail|uncertain\","
         "\"operand_support_check\":\"pass|fail|uncertain\",\"evidence_check\":\"pass|fail|uncertain\",\"unsupported_claims\":[\"string\"],"
-        "\"answer\":\"string\",\"normalized_value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"fiscal_period\":\"string|null\","
-        "\"operation_type\":\"string|null\",\"formula\":\"string|null\",\"operands\":[{\"name\":\"string\",\"value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"evidence_id\":\"string\"}],"
+        "\"answer\":\"string\",\"normalized_value\":number|null,\"unit\":\"usd|eur|percent|bps|pp|shares|ratio|count|null\",\"scale\":\"ones|thousand|million|billion|null\",\"fiscal_period\":\"string|null\","
+        "\"operation_type\":\"string|null\",\"formula\":\"string|null\",\"operands\":[{\"name\":\"string\",\"role\":\"numerator|denominator|current|prior|addend|subtrahend|value|null\",\"value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"period\":\"string|null\",\"evidence_id\":\"string\",\"source_quote\":\"string\"}],"
         "\"evidence_ids\":[\"string\"],\"numeric_derivation\":\"string|null\",\"confidence\":number,\"abstain\":boolean,\"revision_reason\":\"string\",\"risk_flags\":[\"string\"]}. "
+        "unit is dimension only and scale is magnitude only; never use compound tokens like usd_million. "
+        "Every operand must keep or gain a verbatim source_quote from its cited chunk. "
         "Use auditable fields only."
     )
     user = (
@@ -448,18 +634,21 @@ def arbitrator_prompt(
     system = (
         "You are a financial QA arbitrator. You receive a question, supplied evidence, answer_a, and answer_b. "
         "Resolve using ONLY the supplied evidence. You may choose answer_a, choose answer_b, synthesize a corrected answer, or abstain. "
+        "Re-verify the operands of BOTH answers against the evidence yourself; do not merely pick. "
+        "Reject any answer whose operands you cannot locate in the evidence; if neither answer is supported, "
+        "abstain or synthesize only from values you located. "
         "Do not reward the right number if units, period, operation, or operands are unsupported. "
         "For computed answers, evidence support means operands are supported and formula is valid. "
         "For lookup answers, one cited operand/source value is sufficient; do not invent a formula when no calculation is needed. "
-        "For computed answers, every formula operand must cite an evidence_id. "
         "Return exactly one JSON object: "
         "{\"selected_source\":\"answer_a|answer_b|synthesized|abstain\",\"answer\":\"string\",\"normalized_value\":number|null,"
-        "\"unit\":\"usd|percent|bps|shares|ratio|million|billion|thousand|usd_million|usd_billion|null\","
+        "\"unit\":\"usd|eur|percent|bps|pp|shares|ratio|count|null\","
         "\"scale\":\"ones|thousand|million|billion|null\",\"currency\":\"USD|null\",\"fiscal_period\":\"string|null\",\"entity\":\"string|null\","
-        "\"operation_type\":\"lookup|sum|difference|ratio|margin|growth_rate|percentage_change|percentage_point_change|bps_change|average|comparison|return_rate|sum_or_lookup|unknown\","
-        "\"formula\":\"string|null\",\"operands\":[{\"name\":\"string\",\"value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"evidence_id\":\"string\"}],"
+        "\"operation_type\":\"lookup|sum|difference|ratio|margin|growth_rate|percentage_change|percentage_point_change|bps_change|average|comparison|return_rate|sum_or_lookup|qualitative|yes_no|unknown\","
+        "\"formula\":\"string|null\",\"operands\":[{\"name\":\"string\",\"role\":\"numerator|denominator|current|prior|addend|subtrahend|value|null\",\"value\":number|null,\"unit\":\"string|null\",\"scale\":\"string|null\",\"period\":\"string|null\",\"evidence_id\":\"string\",\"source_quote\":\"string\"}],"
         "\"evidence_ids\":[\"string\"],\"numeric_derivation\":\"short formula only\",\"confidence\":number,\"abstain\":boolean,"
         "\"arbitration_reason\":\"string\",\"rejected_answer_reasons\":{\"answer_a\":[\"string\"],\"answer_b\":[\"string\"]},\"risk_flags\":[\"string\"]}. "
+        "unit is dimension only and scale is magnitude only; never use compound tokens like usd_million. "
         "Use auditable fields only."
     )
     user = (
@@ -473,20 +662,83 @@ def arbitrator_prompt(
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-def compute_conflict(answer_a: dict[str, Any], answer_b: dict[str, Any], thresholds: dict[str, float]) -> dict[str, Any]:
-    features = compute_conflict_features(answer_a, answer_b, thresholds)
+def compute_conflict(
+    answer_a: dict[str, Any],
+    answer_b: dict[str, Any],
+    thresholds: dict[str, float],
+    evidence: list[dict[str, Any]] | None = None,
+    question: str = "",
+) -> dict[str, Any]:
+    features = compute_conflict_features(
+        answer_a, answer_b, thresholds, evidence=evidence, question=question
+    )
     row = to_dict(features)
     row["decision"] = "major_conflict_arbitrate" if features.should_arbitrate else "no_conflict_accept"
     row["reasons"] = list(features.triggered_rules)
     return row
 
 
-def choose_non_arbitrated_answer(answer_a: dict[str, Any], answer_b: dict[str, Any]) -> dict[str, Any]:
-    if bool(answer_a.get("abstain")) and not bool(answer_b.get("abstain")):
-        return dict(answer_b)
-    if bool(answer_b.get("abstain")) and not bool(answer_a.get("abstain")):
-        return dict(answer_a)
-    return dict(answer_a if answer_confidence(answer_a) >= answer_confidence(answer_b) else answer_b)
+def choose_non_arbitrated_answer(
+    answer_a: dict[str, Any],
+    answer_b: dict[str, Any],
+    evidence: list[dict[str, Any]] | None = None,
+    question: str = "",
+) -> dict[str, Any]:
+    """S8b deterministic selection when not escalating (v6 section 3).
+
+    Rule order: (0) non-abstaining beats abstaining; (1) schema-valid beats
+    invalid; (2) automatic-evidence-supported beats unsupported; (3) higher
+    verbalized confidence - LAST resort, it is poorly calibrated; (4) answer A.
+    The rule that fired is recorded on the returned answer as
+    _selection_rule_fired for per-row logging.
+    """
+
+    def _pick(answer: dict[str, Any], rule: str) -> dict[str, Any]:
+        chosen = dict(answer)
+        chosen["_selection_rule_fired"] = rule
+        return chosen
+
+    abstain_a = bool(answer_a.get("abstain"))
+    abstain_b = bool(answer_b.get("abstain"))
+    if abstain_a != abstain_b:
+        return _pick(answer_b if abstain_a else answer_a, "non_abstaining")
+
+    # NOTE (v7 freeze): the S8b non-arbitrated baseline deliberately does NOT
+    # branch on answer_valid_for_acceptance. choose_non_arbitrated_answer is the
+    # baseline that the counterfactual gate's RESCUE/HARM labels are measured
+    # against, so it must use only the frozen, certified signals (abstention ->
+    # schema validity -> operand-grounded support -> confidence). Acceptance
+    # validity is an UNCERTIFIED deterministic-recompute heuristic; an
+    # acceptance-"invalid" answer can still carry the correct value, so letting
+    # it pick or force-abstain here would fabricate rescues and contaminate the
+    # gate fit. Acceptance is still computed and logged as a diagnostic, and a
+    # both-candidates-invalid pair still raises human_review_recommended in the
+    # runner - it just does not alter the selection or the emitted answer.
+    valid_a = answer_a.get("schema_valid")
+    valid_b = answer_b.get("schema_valid")
+    if valid_a is not None and valid_b is not None and bool(valid_a) != bool(valid_b):
+        return _pick(answer_a if valid_a else answer_b, "schema_valid")
+
+    if evidence:
+        try:
+            from confab.provenance import evidence_support_score
+
+            supported_a = bool(
+                evidence_support_score(answer_a, evidence, question)["evidence_supported"]
+            )
+            supported_b = bool(
+                evidence_support_score(answer_b, evidence, question)["evidence_supported"]
+            )
+            if supported_a != supported_b:
+                return _pick(answer_a if supported_a else answer_b, "evidence_supported")
+        except Exception:  # noqa: BLE001 - selection must never crash a run
+            pass
+
+    conf_a = answer_confidence(answer_a)
+    conf_b = answer_confidence(answer_b)
+    if conf_a != conf_b:
+        return _pick(answer_a if conf_a > conf_b else answer_b, "confidence")
+    return _pick(answer_a, "answer_a_default")
 
 
 def automatic_answer_correct(pred: Any, gold: Any, tolerance: float = 0.01) -> bool:
@@ -555,7 +807,30 @@ def mean(values: list[float]) -> float | None:
     return statistics.mean(values) if values else None
 
 
-def load_api_keys(extra_names: list[str] | None = None) -> list[tuple[str, str]]:
+def _load_key_file(path: str | Path | None, seen: set[str]) -> list[tuple[str, str]]:
+    if not path:
+        return []
+    key_path = Path(path)
+    keys: list[tuple[str, str]] = []
+    with key_path.open("r", encoding="utf-8-sig") as f:
+        for line in f:
+            value = line.strip()
+            if not value or value.startswith("#"):
+                continue
+            if "#" in value:
+                value = value.split("#", 1)[0].strip()
+            if value and value not in seen:
+                seen.add(value)
+                keys.append((f"keyfile_{len(keys) + 1}", value))
+    return keys
+
+
+def load_api_keys(
+    extra_names: list[str] | None = None,
+    *,
+    key_file: str | Path | None = None,
+    include_environment: bool = True,
+) -> list[tuple[str, str]]:
     names: list[str] = []
     if extra_names:
         names.extend(extra_names)
@@ -564,6 +839,9 @@ def load_api_keys(extra_names: list[str] | None = None) -> list[tuple[str, str]]
     names.extend(f"NVIDIA_API_KEY_B{i}" for i in range(1, 11))
     keys: list[tuple[str, str]] = []
     seen: set[str] = set()
+    keys.extend(_load_key_file(key_file, seen))
+    if not include_environment:
+        return keys
     multi = os.environ.get("NVIDIA_API_KEYS", "")
     for idx, key in enumerate([k.strip() for k in multi.split(",") if k.strip()], start=1):
         if key not in seen:
@@ -602,13 +880,21 @@ class NimClient:
     retries: int = 2
     retry_sleep: float = 20.0
     cursor: int = 0
+    pool: Any = None  # confab.keypool.KeyPool; optional, enables per-key budgets/cooldowns
+    cache: Any = None  # confab.keypool.ResponseCache; optional, sha256 response cache
 
     def _next_key(self) -> tuple[str, str]:
+        if self.pool is not None:
+            return self.pool.acquire()
         if not self.keys:
             raise RuntimeError("No NVIDIA API key found. Set NVIDIA_API_KEY or Kaggle secrets.")
         item = self.keys[self.cursor % len(self.keys)]
         self.cursor += 1
         return item
+
+    def _report(self, key_name: str, *, ok: bool, status: int | None = None) -> None:
+        if self.pool is not None:
+            self.pool.report(key_name, ok=ok, status=status)
 
     def chat(
         self,
@@ -620,6 +906,28 @@ class NimClient:
         max_tokens: int,
         extra: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        prompt_text = "\n\n".join(m.get("content", "") for m in messages)
+        cache_id = None
+        if self.cache is not None:
+            from confab.keypool import cache_key as _cache_key
+
+            cache_id = _cache_key(
+                model,
+                messages,
+                {"temperature": temperature, "top_p": top_p, "max_tokens": max_tokens},
+                extra,
+            )
+            cached = self.cache.get(cache_id)
+            if cached is not None:
+                cached.update(
+                    {
+                        "latency_s": 0.0,
+                        "key_name": "cache",
+                        "error": None,
+                        "prompt_text": prompt_text,
+                    }
+                )
+                return cached
         payload: dict[str, Any] = {
             "model": model,
             "messages": messages,
@@ -649,7 +957,8 @@ class NimClient:
                 msg = choice.get("message") or {}
                 content = msg.get("content") or ""
                 reasoning = msg.get("reasoning_content") or ""
-                return {
+                self._report(key_name, ok=True)
+                result = {
                     "ok": True,
                     "model": data.get("model", model),
                     "response_text": str(content).strip(),
@@ -659,19 +968,26 @@ class NimClient:
                     "latency_s": round(time.time() - started, 3),
                     "key_name": key_name,
                     "error": None,
-                    "prompt_text": "\n\n".join(m.get("content", "") for m in messages),
+                    "prompt_text": prompt_text,
                 }
+                if self.cache is not None and cache_id is not None:
+                    self.cache.put(cache_id, result)
+                return result
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")
                 last_error = f"HTTP {exc.code}: {body[:1000]}"
+                self._report(key_name, ok=False, status=exc.code)
                 if exc.code in retryable and attempt <= self.retries:
-                    time.sleep(self.retry_sleep * attempt)
+                    if self.pool is None:
+                        time.sleep(self.retry_sleep * attempt)
                     continue
                 break
             except Exception as exc:
                 last_error = repr(exc)
+                self._report(key_name, ok=False, status=None)
                 if attempt <= self.retries:
-                    time.sleep(self.retry_sleep * attempt)
+                    if self.pool is None:
+                        time.sleep(self.retry_sleep * attempt)
                     continue
                 break
         return {
@@ -684,5 +1000,5 @@ class NimClient:
             "latency_s": round(time.time() - started, 3),
             "key_name": None,
             "error": last_error,
-            "prompt_text": "\n\n".join(m.get("content", "") for m in messages),
+            "prompt_text": prompt_text,
         }

@@ -123,7 +123,10 @@ class GuardrailTests(unittest.TestCase):
         bad_score = evidence_support_score(bad, evidence, "What was Apple revenue in FY2024?")
         self.assertFalse(bad_score["evidence_supported"])
         self.assertIn("invalid_evidence_id", bad_score["unsupported_reasons"])
-        self.assertIn("unit_not_supported", bad_score["unsupported_reasons"])
+        # Evaluator v2: evidence-side unit inference is audit-routing, not a veto
+        # (the manual audit showed it punishing correct answers); the dimension
+        # mismatch is still surfaced as a warning.
+        self.assertIn("unit_not_supported_by_evidence", bad_score["warnings"])
         self.assertIn("period_not_supported", bad_score["unsupported_reasons"])
 
     def test_weighted_gate_hard_escalates_finance_mismatch(self) -> None:
@@ -226,3 +229,86 @@ class GuardrailTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExclusionListAndManifestTests(unittest.TestCase):
+    """Master section 8, items 8-9: confirmation runs refuse used items and record a manifest."""
+
+    def _csv(self, tmp: Path, ids: list[str]) -> Path:
+        path = tmp / "used.csv"
+        path.write_text("dataset,instance_id\n" + "".join(f"finqa,{i}\n" for i in ids), encoding="utf-8")
+        return path
+
+    def test_overlap_is_reported(self) -> None:
+        import tempfile
+
+        from run_confab_experiment import check_exclusion_list
+
+        with tempfile.TemporaryDirectory() as d:
+            path = self._csv(Path(d), ["A/1/page_1.pdf-1"])
+            rows = [{"instance_id": "A/1/page_1.pdf-1"}, {"instance_id": "B/2/page_2.pdf-2"}]
+            self.assertEqual(check_exclusion_list(rows, str(path), live=True, allow=False), {"A/1/page_1.pdf-1"})
+            self.assertEqual(check_exclusion_list(rows[1:], str(path), live=True, allow=False), set())
+
+    def test_live_run_without_list_is_refused(self) -> None:
+        from run_confab_experiment import check_exclusion_list
+
+        with self.assertRaises(SystemExit):
+            check_exclusion_list([{"instance_id": "x"}], None, live=True, allow=False)
+        self.assertEqual(check_exclusion_list([{"instance_id": "x"}], None, live=True, allow=True), set())
+        self.assertEqual(check_exclusion_list([{"instance_id": "x"}], None, live=False, allow=False), set())
+
+    def test_manifest_records_inputs_and_never_overwrites(self) -> None:
+        import argparse
+        import json
+        import tempfile
+
+        from run_confab_experiment import write_run_manifest
+
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            inp = tmp / "in.jsonl"
+            inp.write_text('{"instance_id": "b"}\n{"instance_id": "a"}\n', encoding="utf-8")
+            cfg = tmp / "cfg.json"
+            cfg.write_text("{}", encoding="utf-8")
+            args = argparse.Namespace(config=str(cfg), input=str(inp), mock=True, systems="confab", families="qwen",
+                                      evidence_regime="oracle_gold", protocol_version="t", split="pilot",
+                                      exclusion_list=None)
+            config = {"model_families": {"qwen": {"answerer_model": "qwen/x", "note": "n"}},
+                      "decoding": {"answerer": {"temperature": 0.0}}}
+            rows = [{"instance_id": "b"}, {"instance_id": "a"}]
+            first = write_run_manifest(args, config, "h", rows, tmp / "results.jsonl")
+            second = write_run_manifest(args, config, "h", rows, tmp / "results.jsonl")
+            self.assertNotEqual(first, second)
+            m = json.loads(first.read_text(encoding="utf-8"))
+            self.assertEqual(m["n_items"], 2)
+            self.assertEqual(m["models"], {"qwen": {"answerer_model": "qwen/x"}})
+            self.assertEqual(len(m["input_sha256"]), 64)
+            self.assertTrue(m["mock"])
+
+    @staticmethod
+    def _builder():
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("build_exclusion_list", ROOT / "tools" / "build_exclusion_list.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_mock_records_do_not_consume_items(self) -> None:
+        import json
+
+        b = self._builder()
+        mock = {"instance_id": "tatqa/t/q", "final_answer": {"answer": "1"},
+                "calls": [{"key_name": "mock", "model": "mock/llama/answer_a"}, {"key_name": "mock"}]}
+        mixed = dict(mock, calls=[{"key_name": "mock"}, {"key_name": "NVIDIA_API_KEY_A1"}])
+        self.assertTrue(b.is_mock_record(json.dumps(mock)))
+        self.assertFalse(b.is_mock_record(json.dumps(mixed)))
+        self.assertFalse(b.is_mock_record(json.dumps(dict(mock, calls=[]))))
+        self.assertFalse(b.is_mock_record('{"instance_id": "x", "final_answer": "1", "key_name": "mock"'))
+
+    def test_tatqa_ids_get_their_split(self) -> None:
+        b = self._builder()
+        self.assertEqual(b.split_of("tatqa/t-1/q-9", set(), set(), {"q-9": "dev"}), ("tatqa", "dev"))
+        self.assertEqual(b.split_of("tatqa/t-1/q-0", set(), set(), {}), ("tatqa", "unknown"))
+        self.assertEqual(b.split_of("A/2019/page_1.pdf-1", {"A/2019/page_1.pdf-1"}, set()), ("finqa", "dev"))

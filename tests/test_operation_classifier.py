@@ -17,6 +17,24 @@ class OperationClassifierTests(unittest.TestCase):
 
         self.assertIn(infer_operation_type(q), {"sum", "lookup", "sum_or_lookup"})
 
+    def test_percent_of_total_is_ratio_not_sum(self) -> None:
+        q = "What percent of total commitments expire in 1-3 years?"
+
+        self.assertEqual(infer_operation_type(q), "ratio")
+
+    def test_portion_of_total_is_ratio_not_sum(self) -> None:
+        q = "What portion of the total investment is allocated to mutual funds in 2011?"
+
+        self.assertEqual(infer_operation_type(q), "ratio")
+
+    def test_roa_definition_is_return_rate_not_sum(self) -> None:
+        q = (
+            "What is AES's FY2022 return on assets (ROA)? "
+            "ROA is defined as FY2022 net income / average total assets."
+        )
+
+        self.assertIn(infer_operation_type(q), {"return_rate", "ratio"})
+
 
 if __name__ == "__main__":
     unittest.main()

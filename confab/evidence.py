@@ -134,13 +134,22 @@ def gold_recall_at_k(selected: list[dict[str, Any]], gold_evidence: list[dict[st
 
 def _diagnostic_terms_from_instance(instance: dict[str, Any]) -> list[str]:
     terms: list[str] = []
-    for key in ("program", "qa", "gold_answer", "answer"):
-        value = instance.get(key)
-        if isinstance(value, dict):
-            value = " ".join(str(v) for v in value.values())
-        elif isinstance(value, list):
-            value = " ".join(str(v) for v in value)
-        terms.extend(re.findall(r"[-+]?\d[\d,]*(?:\.\d+)?%?", str(value or "")))
+    # E0 path: precise operand literals from the gold program DSL (exclude
+    # const_* and #k by construction). Fixes the pre-E0 bug where this read
+    # instance["program"], a key the normalizer never wrote, so the diagnostic
+    # silently returned 0.0 for every FinQA row.
+    gold_operands = instance.get("gold_operands")
+    if isinstance(gold_operands, dict):
+        terms.extend(f"{value:g}" for value in gold_operands.get("operands") or [])
+    metadata = instance.get("metadata") if isinstance(instance.get("metadata"), dict) else {}
+    for key_source in (instance, metadata):
+        for key in ("gold_program", "program", "qa", "gold_answer", "answer"):
+            value = key_source.get(key)
+            if isinstance(value, dict):
+                value = " ".join(str(v) for v in value.values())
+            elif isinstance(value, list):
+                value = " ".join(str(v) for v in value)
+            terms.extend(re.findall(r"[-+]?\d[\d,]*(?:\.\d+)?%?", str(value or "")))
     for row in list(instance.get("gold_evidence") or []):
         if isinstance(row, dict):
             text = str(row.get("text") or "")

@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import json
+import math
 import re
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import Any
 
 from .finance import extract_amounts, extract_fiscal_period, infer_operation, infer_unit, polarity, units_compatible
-from .provenance import evidence_id_overlap
+from .provenance import evidence_id_overlap, evidence_support_score
 from .schemas import AnswerRecord, ConflictFeatures
 
 
@@ -106,7 +109,14 @@ def _expected_utility(ans_a: AnswerRecord, ans_b: AnswerRecord, conflict_score: 
     return float(rescue) * conflict_score - float(harm) * (1.0 - conflict_score) - float(review_cost)
 
 
-def compute_conflict(ans_a: AnswerRecord | dict[str, Any], ans_b: AnswerRecord | dict[str, Any], thresholds: dict) -> ConflictFeatures:
+def compute_conflict(
+    ans_a: AnswerRecord | dict[str, Any],
+    ans_b: AnswerRecord | dict[str, Any],
+    thresholds: dict,
+    *,
+    evidence: list[dict[str, Any]] | None = None,
+    question: str = "",
+) -> ConflictFeatures:
     a = _answer_record(ans_a)
     b = _answer_record(ans_b)
     sim = answer_similarity(a.answer, b.answer)
@@ -129,14 +139,35 @@ def compute_conflict(ans_a: AnswerRecord | dict[str, Any], ans_b: AnswerRecord |
     polarity_mismatch = bool(polarity_a and polarity_b and polarity_a != polarity_b)
     support_a = _diagnostic_support(ans_a)
     support_b = _diagnostic_support(ans_b)
+    if evidence is not None and isinstance(ans_a, dict) and isinstance(ans_b, dict):
+        try:
+            if support_a is None:
+                support_a = bool(evidence_support_score(ans_a, evidence, question)["evidence_supported"])
+            if support_b is None:
+                support_b = bool(evidence_support_score(ans_b, evidence, question)["evidence_supported"])
+        except Exception:  # noqa: BLE001 - gating must never crash a run
+            pass
     evidence_support_mismatch = support_a is not None and support_b is not None and support_a != support_b
+    # v6 delta 14: two models agreeing on an answer NEITHER can support is the
+    # highest-risk silent failure; disagreement-only gates are blind to it.
+    answers_agree = (
+        ndiff is not None and ndiff <= float(thresholds.get("numeric_relative_diff_max", 0.01))
+    ) or sim >= float(thresholds.get("answer_similarity_min", 0.72))
+    agree_but_both_unsupported = bool(
+        answers_agree and support_a is False and support_b is False and not (a.abstain or b.abstain)
+    )
 
     triggered: list[str] = []
-    if sim < thresholds["answer_similarity_min"]:
+    if agree_but_both_unsupported:
+        triggered.append("agree_but_both_unsupported")
+    low_answer_similarity = sim < thresholds["answer_similarity_min"]
+    numeric_mismatch = ndiff is not None and ndiff > thresholds["numeric_relative_diff_max"]
+    low_evidence_overlap = eoverlap < thresholds["evidence_overlap_min"]
+    if low_answer_similarity:
         triggered.append("low_answer_similarity")
-    if ndiff is not None and ndiff > thresholds["numeric_relative_diff_max"]:
+    if numeric_mismatch:
         triggered.append("numeric_mismatch")
-    if eoverlap < thresholds["evidence_overlap_min"]:
+    if low_evidence_overlap:
         triggered.append("low_evidence_overlap")
     if cgap >= thresholds.get("confidence_gap_major", float("inf")):
         triggered.append("confidence_gap")
@@ -197,9 +228,11 @@ def compute_conflict(ans_a: AnswerRecord | dict[str, Any], ans_b: AnswerRecord |
             "operation_mismatch",
             "polarity_mismatch",
             "abstain_disagreement",
+            "agree_but_both_unsupported",
         ]
     )
     human_review = human_threshold_f is not None and score >= human_threshold_f
+    should_arbitrate = hard_escalate or score >= gate_threshold
     return ConflictFeatures(
         answer_similarity=sim,
         numeric_relative_diff=ndiff,
@@ -207,7 +240,7 @@ def compute_conflict(ans_a: AnswerRecord | dict[str, Any], ans_b: AnswerRecord |
         confidence_gap=cgap,
         abstain_disagreement=abstain_disagreement,
         triggered_rules=triggered,
-        should_arbitrate=hard_escalate or score >= gate_threshold,
+        should_arbitrate=should_arbitrate,
         conflict_score=score,
         unit_mismatch=unit_mismatch,
         period_mismatch=period_mismatch,
@@ -215,8 +248,157 @@ def compute_conflict(ans_a: AnswerRecord | dict[str, Any], ans_b: AnswerRecord |
         operation_mismatch=operation_mismatch,
         polarity_mismatch=polarity_mismatch,
         evidence_support_mismatch=evidence_support_mismatch,
+        numeric_mismatch=numeric_mismatch,
+        low_answer_similarity=low_answer_similarity,
+        low_evidence_overlap=low_evidence_overlap,
+        agree_but_both_unsupported=agree_but_both_unsupported,
+        gate_score=score,
+        calibrated_escalation_probability=score,
+        gate_decision="escalate" if should_arbitrate else "accept",
+        gate_reasons=list(triggered),
         gate_threshold=gate_threshold,
         human_review_threshold=human_threshold_f,
         human_review_recommended=human_review,
         expected_utility_delta=_expected_utility(a, b, score, thresholds),
     )
+
+
+# --- counterfactual-trained gate (plan E4, v6 section 8) -------------------------
+# The hand-weighted score above (weighted_conflict_v1) is kept as the fallback and
+# for hard rules; the paper gate is an L2 logistic model fit on RESCUE/HARM labels
+# from a full-arbitration dev pass. Escalate when P(RESCUE) - kappa*P(HARM) > theta.
+
+GATE_FEATURE_NAMES = [
+    "answer_similarity",
+    "numeric_relative_diff",
+    "numeric_diff_missing",
+    "evidence_overlap",
+    "confidence_gap",
+    "abstain_disagreement",
+    "unit_mismatch",
+    "period_mismatch",
+    "entity_mismatch",
+    "operation_mismatch",
+    "polarity_mismatch",
+    "evidence_support_mismatch",
+    "agree_but_both_unsupported",
+    "conflict_score",
+]
+
+
+def gate_feature_vector(conflict: dict[str, Any]) -> list[float]:
+    """Shared between training and inference; order = GATE_FEATURE_NAMES."""
+    ndiff = conflict.get("numeric_relative_diff")
+    triggered = set(conflict.get("triggered_rules") or conflict.get("reasons") or [])
+    return [
+        float(conflict.get("answer_similarity") or 0.0),
+        float(min(ndiff, 10.0)) if ndiff is not None else 0.0,
+        1.0 if ndiff is None else 0.0,
+        float(conflict.get("evidence_overlap") or 0.0),
+        float(conflict.get("confidence_gap") or 0.0),
+        1.0 if conflict.get("abstain_disagreement") else 0.0,
+        1.0 if conflict.get("unit_mismatch") else 0.0,
+        1.0 if conflict.get("period_mismatch") else 0.0,
+        1.0 if conflict.get("entity_mismatch") else 0.0,
+        1.0 if conflict.get("operation_mismatch") else 0.0,
+        1.0 if conflict.get("polarity_mismatch") else 0.0,
+        1.0 if conflict.get("evidence_support_mismatch") else 0.0,
+        1.0 if "agree_but_both_unsupported" in triggered else 0.0,
+        float(conflict.get("conflict_score") or 0.0),
+    ]
+
+
+def _sigmoid(z: float) -> float:
+    if z >= 0:
+        return 1.0 / (1.0 + math.exp(-z))
+    e = math.exp(z)
+    return e / (1.0 + e)
+
+
+def fit_l2_logistic(
+    rows: list[list[float]],
+    labels: list[int],
+    *,
+    l2: float = 1.0,
+    lr: float = 0.5,
+    iters: int = 800,
+) -> dict[str, Any]:
+    """Deterministic batch-gradient L2 logistic regression (stdlib only).
+
+    Features are standardized internally; the scaler ships with the
+    coefficients so inference reproduces training exactly.
+    """
+    if not rows or len(rows) != len(labels):
+        raise ValueError("fit_l2_logistic requires equal-length non-empty inputs")
+    n, d = len(rows), len(rows[0])
+    means = [sum(r[j] for r in rows) / n for j in range(d)]
+    stds = []
+    for j in range(d):
+        var = sum((r[j] - means[j]) ** 2 for r in rows) / n
+        stds.append(math.sqrt(var) if var > 1e-12 else 1.0)
+    X = [[(r[j] - means[j]) / stds[j] for j in range(d)] for r in rows]
+    w = [0.0] * d
+    b = 0.0
+    for _ in range(iters):
+        grad_w = [0.0] * d
+        grad_b = 0.0
+        for x, y in zip(X, labels):
+            p = _sigmoid(sum(wj * xj for wj, xj in zip(w, x)) + b)
+            err = p - y
+            for j in range(d):
+                grad_w[j] += err * x[j]
+            grad_b += err
+        for j in range(d):
+            w[j] = w[j] - lr * (grad_w[j] / n + l2 * w[j] / n)
+        b = b - lr * grad_b / n
+    return {"weights": w, "bias": b, "means": means, "stds": stds}
+
+
+def _predict_logistic(model: dict[str, Any], features: list[float]) -> float:
+    x = [
+        (f - m) / s
+        for f, m, s in zip(features, model["means"], model["stds"])
+    ]
+    return _sigmoid(sum(w * xi for w, xi in zip(model["weights"], x)) + model["bias"])
+
+
+class LogisticGate:
+    """Frozen counterfactual gate: escalate when P(RESCUE) - kappa*P(HARM) > theta.
+
+    Hard rules always escalate regardless of the model score; they are listed in
+    the frozen config so the gate file is self-describing.
+    """
+
+    def __init__(self, config: dict[str, Any]):
+        self.config = config
+        self.kappa = float(config.get("kappa", 1.5))
+        self.theta = float(config.get("theta", 0.0))
+        self.rescue_model = config["rescue_model"]
+        self.harm_model = config["harm_model"]
+        self.hard_rules = set(config.get("hard_rules") or [])
+        self.version = str(config.get("version") or "gate_v7")
+
+    @classmethod
+    def load(cls, path: str | Path) -> "LogisticGate":
+        with Path(path).open("r", encoding="utf-8") as f:
+            return cls(json.load(f))
+
+    def decide(self, conflict: dict[str, Any]) -> dict[str, Any]:
+        features = gate_feature_vector(conflict)
+        p_rescue = _predict_logistic(self.rescue_model, features)
+        p_harm = _predict_logistic(self.harm_model, features)
+        score = p_rescue - self.kappa * p_harm
+        triggered = set(conflict.get("triggered_rules") or conflict.get("reasons") or [])
+        hard = bool(triggered & self.hard_rules)
+        return {
+            "gate_policy": self.version,
+            "p_rescue": p_rescue,
+            "p_harm": p_harm,
+            "gate_score": score,
+            "calibrated_escalation_probability": p_rescue,
+            "gate_theta": self.theta,
+            "hard_rule_fired": hard,
+            "escalate": hard or score > self.theta,
+            "gate_decision": "escalate" if hard or score > self.theta else "accept",
+            "gate_reasons": sorted(triggered),
+        }

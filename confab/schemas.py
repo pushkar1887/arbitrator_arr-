@@ -94,6 +94,14 @@ class ConflictFeatures:
     operation_mismatch: bool = False
     polarity_mismatch: bool = False
     evidence_support_mismatch: bool = False
+    numeric_mismatch: bool = False
+    low_answer_similarity: bool = False
+    low_evidence_overlap: bool = False
+    agree_but_both_unsupported: bool = False
+    gate_score: float = 0.0
+    calibrated_escalation_probability: Optional[float] = None
+    gate_decision: str = "accept"
+    gate_reasons: list[str] = field(default_factory=list)
     gate_threshold: float = 0.0
     human_review_threshold: Optional[float] = None
     gate_policy: str = "weighted_conflict_v1"
@@ -114,6 +122,7 @@ class EvalResult:
     parse_error: bool
     explanation: str
     supported_correct: Optional[bool] = None
+    unsupported_correct: Optional[bool] = None
     provenance_correct: Optional[bool] = None
     scale_correct: Optional[bool] = None
     predicted_value: Optional[float] = None
@@ -132,6 +141,8 @@ class EvalResult:
     calculation_consistent: Optional[bool] = None
     abstention_valid: Optional[bool] = None
     unsupported_reasons: list[str] = field(default_factory=list)
+    eval_warnings: list[str] = field(default_factory=list)
+    support_tier: Optional[str] = None
     auto_eval_version: str = "finqa_operand_support_v2"
 
 
@@ -223,6 +234,19 @@ def validate_answer_schema(
         if invalid_evidence_ids:
             errors.append("invalid_evidence_id")
 
+    operand_source_quotes = [
+        str(operand.get("source_quote") or "").strip()
+        for operand in operands
+        if isinstance(operand, dict)
+    ]
+    # Contract v2 requests a verbatim source_quote per operand; presence is
+    # measured (E3 target: tier-1 match >= 0.90) but not schema-blocking, so
+    # pre-v2 rows keep validating identically.
+    operand_source_quote_rate = (
+        sum(1.0 for quote in operand_source_quotes if quote) / len(operand_source_quotes)
+        if operand_source_quotes
+        else 0.0
+    )
     operand_evidence_ids = [
         str(operand.get("evidence_id") or "").strip()
         for operand in operands
@@ -275,6 +299,7 @@ def validate_answer_schema(
         "operand_count": len(operands),
         "operand_evidence_id_rate": operand_evidence_id_rate,
         "operand_value_rate": operand_value_rate,
+        "operand_source_quote_rate": operand_source_quote_rate,
         "valid_citation": valid_citation,
         "invalid_evidence_ids": invalid_evidence_ids,
         "invalid_operand_evidence_ids": invalid_operand_evidence_ids,

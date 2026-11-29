@@ -256,6 +256,24 @@ def go_no_go(metrics: dict[str, Any], config: dict[str, Any] | None = None) -> d
             failures.append(msg)
             quality_failures.append(msg)
 
+    if "paired_delta_vs_confidence_only_routing_min" in thresholds:
+        # v7: the 13-feature gate must beat the confidence-only cascade baseline
+        # (FrugalGPT-style) or the paper demotes to the pre-committed negative
+        # framing - "finance-aware gating does not beat confidence routing".
+        min_conf_routing = float(thresholds["paired_delta_vs_confidence_only_routing_min"])
+        paired = metrics.get("paired_delta_vs_confidence_only_routing")
+        if paired is None:
+            msg = "paired_delta_vs_confidence_only_routing missing"
+            failures.append(msg)
+            quality_failures.append(msg)
+        elif float(paired) <= min_conf_routing:
+            msg = (
+                "CONFAB does not beat confidence-only routing - pre-committed "
+                "demotion framing applies (v7 section 11)"
+            )
+            failures.append(msg)
+            quality_failures.append(msg)
+
     if not failures:
         decision = "GO"
     elif metrics.get("same_family_passed") and metrics.get("cross_family_failed") and not safety_failures and not cost_failures:

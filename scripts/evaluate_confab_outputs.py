@@ -16,15 +16,23 @@ sys.path.insert(0, str(PACKAGE_ROOT))
 sys.path.insert(0, str(REPO_ROOT))
 
 try:
+    from confab.answer_validation import enrich_answer_with_acceptance
     from confab.audit import audit_item_key, audit_validity, cohen_kappa, load_manual_audit as validate_manual_audit, parse_bool
     from confab.calibration import calibration_table, stratified_calibration
+    from confab.counterfactuals import counterfactual_rows, predictor_metrics, summarize_policy
     from confab.evaluators import classify_arbitration_outcome, evaluate_financial_answer
+    from confab.formula_engine import check_formula
+    from confab.gating import LogisticGate
     from confab.schemas import to_dict, validate_answer_schema
     from confab.significance import holm_bonferroni, mcnemar_exact, paired_bootstrap_cost_delta, paired_bootstrap_delta
 except ImportError:
+    from confab_emnlp2026.confab.answer_validation import enrich_answer_with_acceptance
     from confab_emnlp2026.confab.audit import audit_item_key, audit_validity, cohen_kappa, load_manual_audit as validate_manual_audit, parse_bool
     from confab_emnlp2026.confab.calibration import calibration_table, stratified_calibration
+    from confab_emnlp2026.confab.counterfactuals import counterfactual_rows, predictor_metrics, summarize_policy
     from confab_emnlp2026.confab.evaluators import classify_arbitration_outcome, evaluate_financial_answer
+    from confab_emnlp2026.confab.formula_engine import check_formula
+    from confab_emnlp2026.confab.gating import LogisticGate
     from confab_emnlp2026.confab.schemas import to_dict, validate_answer_schema
     from confab_emnlp2026.confab.significance import holm_bonferroni, mcnemar_exact, paired_bootstrap_cost_delta, paired_bootstrap_delta
 
@@ -104,11 +112,643 @@ def prompt_compliance(row: dict[str, Any], key: str = "final_answer") -> dict[st
     return validate_answer_schema(answer, _available_evidence_ids(row))
 
 
+def _truth(row: dict[str, Any], key: str = "final_eval") -> bool | None:
+    eval_obj = row.get(key) if isinstance(row.get(key), dict) else {}
+    for field in ("automatic_supported_correct", "supported_correct", "final_correct"):
+        if field in eval_obj:
+            return bool(eval_obj.get(field))
+    return None
+
+
+def _value_truth(row: dict[str, Any], key: str = "final_eval") -> bool | None:
+    eval_obj = row.get(key) if isinstance(row.get(key), dict) else {}
+    if "value_correct" in eval_obj:
+        return bool(eval_obj.get("value_correct"))
+    return None
+
+
+def _evidence_truth(row: dict[str, Any], key: str = "final_eval") -> bool | None:
+    eval_obj = row.get(key) if isinstance(row.get(key), dict) else {}
+    if "evidence_supported" in eval_obj:
+        return bool(eval_obj.get("evidence_supported"))
+    return None
+
+
+def _norm_text(value: Any) -> str:
+    return " ".join(str(value or "").lower().split())
+
+
+def _evidence_map(row: dict[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    evidence = row.get("evidence") if isinstance(row.get("evidence"), list) else []
+    for idx, item in enumerate(evidence, start=1):
+        if not isinstance(item, dict):
+            continue
+        evidence_id = str(item.get("evidence_id") or item.get("id") or f"e{idx}")
+        out[evidence_id] = str(item.get("text") or item.get("content") or "")
+    return out
+
+
+def _answer_agrees(row: dict[str, Any], threshold: float = 0.01) -> bool:
+    answer_a = row.get("answer_a") if isinstance(row.get("answer_a"), dict) else {}
+    answer_b = row.get("answer_b") if isinstance(row.get("answer_b"), dict) else {}
+    text_a = json_answer_text(answer_a)
+    text_b = json_answer_text(answer_b)
+    actual_diff = relative_numeric_diff(text_a, text_b)
+    if actual_diff is not None:
+        return actual_diff <= threshold
+    conflict = row.get("conflict") if isinstance(row.get("conflict"), dict) else {}
+    ndiff = conflict.get("numeric_relative_diff")
+    if ndiff is not None:
+        try:
+            return float(ndiff) <= threshold
+        except (TypeError, ValueError):
+            pass
+    return _norm_text(text_a) == _norm_text(text_b)
+
+
+def _grouped_rows(rows: list[dict[str, Any]]) -> dict[tuple[str, str, str, str, str], list[dict[str, Any]]]:
+    grouped: dict[tuple[str, str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        grouped[group_key(row)].append(row)
+    return grouped
+
+
+def attribution_metrics_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Citation and attribution metrics for paper-safe provenance reporting.
+
+    Precision/recall are operand-citation metrics: cited evidence IDs are the
+    prediction's citations; relevant evidence IDs are the operand evidence IDs.
+    This does not claim gold relevance, so it is safe for public retrieved runs.
+    """
+
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_grouped_rows(rows).items()):
+        dataset, system, family, threshold_profile, evidence_regime = key
+        precision_values: list[float] = []
+        recall_values: list[float] = []
+        quote_values: list[float] = []
+        unsupported_correct = []
+        supported_correct = []
+        for row in group:
+            final = row.get("final_answer") if isinstance(row.get("final_answer"), dict) else {}
+            cited = {str(eid) for eid in (final.get("evidence_ids") or []) if str(eid).strip()}
+            operands = final.get("operands") if isinstance(final.get("operands"), list) else []
+            operand_ids = {
+                str(operand.get("evidence_id"))
+                for operand in operands
+                if isinstance(operand, dict) and str(operand.get("evidence_id") or "").strip()
+            }
+            if cited:
+                precision_values.append(len(cited & operand_ids) / len(cited))
+            if operand_ids:
+                recall_values.append(len(cited & operand_ids) / len(operand_ids))
+            evidence_by_id = _evidence_map(row)
+            quote_checks = []
+            for operand in operands:
+                if not isinstance(operand, dict):
+                    continue
+                quote = _norm_text(operand.get("source_quote"))
+                evidence_text = _norm_text(evidence_by_id.get(str(operand.get("evidence_id"))))
+                if quote:
+                    quote_checks.append(1.0 if quote in evidence_text else 0.0)
+            if quote_checks:
+                quote_values.append(mean(quote_checks) or 0.0)
+            value_ok = _value_truth(row)
+            evidence_ok = _evidence_truth(row)
+            final_ok = _truth(row)
+            if value_ok is not None and evidence_ok is not None:
+                unsupported_correct.append(1.0 if value_ok and not evidence_ok else 0.0)
+            if final_ok is not None:
+                supported_correct.append(1.0 if final_ok else 0.0)
+        out.append(
+            {
+                "dataset": dataset,
+                "system": system,
+                "family": family,
+                "threshold_profile": threshold_profile,
+                "evidence_regime": evidence_regime,
+                "n": len(group),
+                "citation_precision": mean(precision_values),
+                "citation_recall": mean(recall_values),
+                "source_quote_valid_rate": mean(quote_values),
+                "unsupported_correct_rate": mean(unsupported_correct),
+                "supported_correct_rate": mean(supported_correct),
+            }
+        )
+    return out
+
+
+def wrong_agreement_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_grouped_rows(rows).items()):
+        dataset, system, family, threshold_profile, evidence_regime = key
+        counts = defaultdict(int)
+        for row in group:
+            a = _auto_bool(row, "answer_a_eval")
+            b = _auto_bool(row, "answer_b_eval")
+            final = _truth(row)
+            if a is None or b is None:
+                continue
+            agree = _answer_agrees(row)
+            counts["n"] += 1
+            if agree and a and b:
+                counts["both_agree_correct"] += 1
+            elif agree and not a and not b:
+                counts["both_agree_wrong"] += 1
+            elif not agree and a and not b:
+                counts["disagree_A_correct"] += 1
+            elif not agree and b and not a:
+                counts["disagree_B_correct"] += 1
+            elif not agree and not a and not b:
+                counts["disagree_both_wrong"] += 1
+            if a != b:
+                counts["arbitration_rescue_possible"] += 1
+            if final is False and (a or b):
+                counts["arbitration_harm"] += 1
+            if final is True and (not a or not b):
+                counts["arbitration_rescue"] += 1
+        n = counts["n"]
+        if not n:
+            continue
+        rec = {
+            "dataset": dataset,
+            "system": system,
+            "family": family,
+            "threshold_profile": threshold_profile,
+            "evidence_regime": evidence_regime,
+            **{name: counts[name] for name in [
+                "n",
+                "both_agree_correct",
+                "both_agree_wrong",
+                "disagree_A_correct",
+                "disagree_B_correct",
+                "disagree_both_wrong",
+                "arbitration_rescue_possible",
+                "arbitration_rescue",
+                "arbitration_harm",
+            ]},
+        }
+        rec["both_agree_wrong_rate"] = counts["both_agree_wrong"] / n
+        rec["arbitration_harm_rate"] = counts["arbitration_harm"] / n
+        rec["arbitration_rescue_rate"] = counts["arbitration_rescue"] / n
+        out.append(rec)
+    return out
+
+
+def _failure_buckets(row: dict[str, Any]) -> set[str]:
+    buckets: set[str] = set()
+    eval_obj = row.get("final_eval") if isinstance(row.get("final_eval"), dict) else {}
+    final = row.get("final_answer") if isinstance(row.get("final_answer"), dict) else {}
+    errors = {
+        str(err).lower()
+        for err in (final.get("acceptance_errors") or row.get("acceptance_errors") or [])
+    }
+    unsupported = {str(reason).lower() for reason in (eval_obj.get("unsupported_reasons") or [])}
+    warnings = {str(w).lower() for w in (eval_obj.get("eval_warnings") or final.get("acceptance_warnings") or [])}
+    conflict = row.get("conflict") if isinstance(row.get("conflict"), dict) else {}
+    triggered = {str(r).lower() for r in (conflict.get("triggered_rules") or conflict.get("reasons") or [])}
+    if eval_obj.get("unit_correct") is False or "unit_mismatch" in triggered:
+        buckets.add("unit mismatch")
+    if eval_obj.get("scale_correct") is False or any("scale" in err for err in errors | unsupported):
+        buckets.add("scale mismatch")
+    if eval_obj.get("year_correct") is False or "period_mismatch" in triggered or "period_not_supported" in unsupported:
+        buckets.add("period mismatch")
+    if eval_obj.get("operation_correct") is False or "operation_mismatch" in triggered:
+        buckets.add("operation mismatch")
+    if any("denominator" in item for item in errors | unsupported | warnings):
+        buckets.add("wrong denominator")
+    if "operand_not_supported" in errors or "operand_not_supported" in unsupported:
+        buckets.add("unsupported operand")
+    if "invalid_evidence_id" in errors or "invalid_evidence_id" in unsupported:
+        buckets.add("invalid evidence ID")
+    if any("source_quote" in item for item in errors | warnings):
+        buckets.add("source quote mismatch")
+    if {"value_not_supported", "operand_not_supported"} & (errors | unsupported):
+        buckets.add("retrieval miss")
+    if row.get("both_candidates_invalid") or (not _auto_bool(row, "answer_a_eval") and not _auto_bool(row, "answer_b_eval") and _answer_agrees(row)):
+        buckets.add("agreement-but-wrong")
+    if _truth(row) is False and (_auto_bool(row, "answer_a_eval") or _auto_bool(row, "answer_b_eval")):
+        buckets.add("arbitrator-induced harm")
+    if bool(final.get("abstain")) and eval_obj.get("evidence_supported") is True:
+        buckets.add("unsupported abstention")
+    if eval_obj.get("unsupported_claim") is True:
+        buckets.add("unsupported final claim")
+    if not buckets and _truth(row) is False:
+        buckets.add("other wrong")
+    return buckets
+
+
+def failure_taxonomy_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    counts: dict[tuple[str, str, str, str, str, str], int] = defaultdict(int)
+    totals: dict[tuple[str, str, str, str, str], int] = defaultdict(int)
+    for row in rows:
+        base = group_key(row)
+        totals[base] += 1
+        for bucket in _failure_buckets(row):
+            counts[(*base, bucket)] += 1
+    out = []
+    for (dataset, system, family, threshold_profile, evidence_regime, bucket), n in sorted(counts.items()):
+        total = totals[(dataset, system, family, threshold_profile, evidence_regime)]
+        out.append(
+            {
+                "dataset": dataset,
+                "system": system,
+                "family": family,
+                "threshold_profile": threshold_profile,
+                "evidence_regime": evidence_regime,
+                "failure_bucket": bucket,
+                "n": n,
+                "rate": n / total if total else None,
+            }
+        )
+    return out
+
+
+def _counterfactual_groups(rows: list[dict[str, Any]]) -> dict[tuple[str, str, str, str, str], list[dict[str, Any]]]:
+    grouped: dict[tuple[str, str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for record in counterfactual_rows(rows):
+        grouped[
+            (
+                str(record["dataset"]),
+                str(record["system"]),
+                str(record["family"]),
+                str(record["threshold_profile"]),
+                str(record["evidence_regime"]),
+            )
+        ].append(record)
+    return dict(grouped)
+
+
+def _legacy_conflict_from_counterfactual(record: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "answer_similarity": record.get("answer_similarity"),
+        "numeric_relative_diff": record.get("numeric_relative_diff"),
+        "evidence_overlap": record.get("evidence_overlap"),
+        "confidence_gap": record.get("confidence_gap"),
+        "abstain_disagreement": record.get("abstain_disagreement"),
+        "unit_mismatch": record.get("unit_mismatch"),
+        "period_mismatch": record.get("period_mismatch"),
+        "entity_mismatch": record.get("entity_mismatch"),
+        "operation_mismatch": record.get("operation_mismatch"),
+        "polarity_mismatch": record.get("polarity_mismatch"),
+        "evidence_support_mismatch": record.get("evidence_support_mismatch"),
+        "agree_but_both_unsupported": record.get("agree_but_both_unsupported"),
+        "triggered_rules": list(record.get("triggered_rules") or []),
+        "conflict_score": record.get("legacy_conflict_score", 0.0),
+    }
+
+
+def gate_ablation_rows(
+    rows: list[dict[str, Any]],
+    *,
+    gate: LogisticGate | Any | None = None,
+    min_confidence: float = 0.6,
+    confidence_gap: float = 0.25,
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_counterfactual_groups(rows).items()):
+        dataset, system, family, threshold_profile, evidence_regime = key
+        decisions: dict[str, list[bool]] = {
+            "never": [False] * len(group),
+            "always": [True] * len(group),
+            "historical_confidence": [
+                float(record["confidence_min"]) < min_confidence
+                or float(record["confidence_gap"]) > confidence_gap
+                for record in group
+            ],
+            "numeric_only": [
+                record.get("numeric_relative_diff") is not None
+                and float(record["numeric_relative_diff"]) > 0.01
+                for record in group
+            ],
+            "hard_rules_only": [bool(record["hard_rule_fired"]) for record in group],
+        }
+        if gate is not None:
+            gate_decisions = [gate.decide(_legacy_conflict_from_counterfactual(record)) for record in group]
+            decisions["legacy_learned_only"] = [
+                float(decision["gate_score"]) > float(gate.theta) for decision in gate_decisions
+            ]
+            decisions["legacy_union"] = [bool(decision["escalate"]) for decision in gate_decisions]
+        for policy, policy_decisions in decisions.items():
+            summary = summarize_policy(group, policy_decisions, kappa=1.5)
+            out.append(
+                {
+                    "dataset": dataset,
+                    "system": system,
+                    "family": family,
+                    "threshold_profile": threshold_profile,
+                    "evidence_regime": evidence_regime,
+                    "gate_policy": policy,
+                    "validity_scope": "same_row_exhaustive_replay",
+                    **summary,
+                    "supported_accuracy_under_policy": summary["supported_accuracy"],
+                    "rescue_count": summary["rescues"],
+                    "harm_count": summary["harms"],
+                    "net_rescue": summary["rescues"] - summary["harms"],
+                }
+            )
+    return out
+
+
+def _gate_score(row: dict[str, Any]) -> float | None:
+    conflict = row.get("conflict") if isinstance(row.get("conflict"), dict) else {}
+    for field in ("calibrated_escalation_probability", "gate_score", "conflict_score"):
+        try:
+            value = conflict.get(field)
+            if value is not None:
+                return max(0.0, min(1.0, float(value)))
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def _gate_label(row: dict[str, Any]) -> int | None:
+    a = _auto_bool(row, "answer_a_eval")
+    b = _auto_bool(row, "answer_b_eval")
+    final = _truth(row)
+    if a is None or b is None or final is None:
+        return None
+    return int((a != b) or (final != a))
+
+
+def gate_calibration_rows(
+    rows: list[dict[str, Any]],
+    *,
+    gate: LogisticGate | Any | None = None,
+    bins: int = 10,
+    min_events: int = 20,
+) -> list[dict[str, Any]]:
+    if gate is None:
+        return []
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_counterfactual_groups(rows).items()):
+        dataset, system, family, threshold_profile, evidence_regime = key
+        decisions = [gate.decide(_legacy_conflict_from_counterfactual(record)) for record in group]
+        for target, score_key in (("RESCUE", "p_rescue"), ("HARM", "p_harm")):
+            scores = [float(decision[score_key]) for decision in decisions]
+            labels = [int(record["label"] == target) for record in group]
+            metrics = predictor_metrics(labels, scores, bins=bins, min_events=min_events)
+            out.append(
+                {
+                    "dataset": dataset,
+                    "system": system,
+                    "family": family,
+                    "threshold_profile": threshold_profile,
+                    "evidence_regime": evidence_regime,
+                    "target": target,
+                    "score_semantics": f"legacy_gate_p_{target.lower()}",
+                    "validity_scope": "same_row_exhaustive_replay",
+                    "metric": "brier_score",
+                    "bin": None,
+                    "n": metrics["n"],
+                    "positive_n": metrics["positive_n"],
+                    "insufficient_events": metrics["insufficient_events"],
+                    "avg_score": None,
+                    "event_rate": None,
+                    "value": metrics["brier_score"],
+                }
+            )
+            for bucket in metrics["reliability_bins"]:
+                if not bucket["n"]:
+                    continue
+                out.append(
+                    {
+                        "dataset": dataset,
+                        "system": system,
+                        "family": family,
+                        "threshold_profile": threshold_profile,
+                        "evidence_regime": evidence_regime,
+                        "target": target,
+                        "score_semantics": f"legacy_gate_p_{target.lower()}",
+                        "validity_scope": "same_row_exhaustive_replay",
+                        "metric": "reliability_bin",
+                        "bin": bucket["bin"],
+                        "n": bucket["n"],
+                        "positive_n": metrics["positive_n"],
+                        "insufficient_events": metrics["insufficient_events"],
+                        "avg_score": bucket["avg_score"],
+                        "event_rate": bucket["event_rate"],
+                        "value": abs(float(bucket["avg_score"]) - float(bucket["event_rate"])),
+                    }
+                )
+    return out
+
+
+def gate_calibration_svg(rows: list[dict[str, Any]]) -> str:
+    points = [
+        row
+        for row in rows
+        if row.get("metric") == "reliability_bin"
+        and row.get("avg_score") not in (None, "")
+        and row.get("event_rate") not in (None, "")
+    ]
+    width, height = 640, 420
+    pad = 58
+
+    def xy(x: float, y: float) -> tuple[float, float]:
+        return (
+            pad + x * (width - 2 * pad),
+            height - pad - y * (height - 2 * pad),
+        )
+
+    circles = []
+    for row in points:
+        try:
+            x = float(row["avg_score"])
+            y = float(row["event_rate"])
+            n = max(1.0, float(row.get("n") or 1.0))
+        except (TypeError, ValueError):
+            continue
+        cx, cy = xy(max(0.0, min(1.0, x)), max(0.0, min(1.0, y)))
+        radius = max(3.0, min(12.0, 2.5 + n ** 0.5))
+        circles.append(
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{radius:.1f}" fill="#2563eb" fill-opacity="0.55" />'
+        )
+    x0, y0 = xy(0, 0)
+    x1, y1 = xy(1, 1)
+    return "\n".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+            '<rect width="100%" height="100%" fill="white" />',
+            '<text x="58" y="30" font-family="Arial" font-size="18" font-weight="700">Gate calibration</text>',
+            f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" />',
+            f'<line x1="{pad}" y1="{height-pad}" x2="{width-pad}" y2="{height-pad}" stroke="#111827" />',
+            f'<line x1="{pad}" y1="{pad}" x2="{pad}" y2="{height-pad}" stroke="#111827" />',
+            f'<text x="{width/2-80:.1f}" y="{height-16}" font-family="Arial" font-size="13">Mean gate score</text>',
+            f'<text x="16" y="{height/2+60:.1f}" font-family="Arial" font-size="13" transform="rotate(-90 16,{height/2+60:.1f})">Observed escalation-usefulness rate</text>',
+            *circles,
+            "</svg>",
+        ]
+    )
+
+
+def threshold_sweep_rows(rows: list[dict[str, Any]], thresholds: list[float] | None = None) -> list[dict[str, Any]]:
+    thresholds = thresholds or [round(i / 20, 2) for i in range(0, 21)]
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_grouped_rows(rows).items()):
+        dataset, system, family, threshold_profile, evidence_regime = key
+        if not any(_gate_score(row) is not None for row in group):
+            continue
+        for threshold in thresholds:
+            escalations = rescue = harm = correct = compared = 0
+            for row in group:
+                score = _gate_score(row)
+                a = _auto_bool(row, "answer_a_eval")
+                final = _truth(row)
+                if score is None or a is None or final is None:
+                    continue
+                compared += 1
+                escalated = score >= threshold
+                escalations += int(escalated)
+                policy_correct = final if escalated else a
+                correct += int(bool(policy_correct))
+                rescue += int(escalated and final and not a)
+                harm += int(escalated and not final and a)
+            if compared:
+                out.append(
+                    {
+                        "dataset": dataset,
+                        "system": system,
+                        "family": family,
+                        "threshold_profile": threshold_profile,
+                        "evidence_regime": evidence_regime,
+                        "threshold": threshold,
+                        "n": compared,
+                        "escalation_rate": escalations / compared,
+                        "supported_accuracy": correct / compared,
+                        "rescue_count": rescue,
+                        "harm_count": harm,
+                        "net_rescue": rescue - harm,
+                    }
+                )
+    return out
+
+
+def deterministic_recompute_ablation_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_grouped_rows(rows).items()):
+        dataset, system, family, threshold_profile, evidence_regime = key
+        n_computed = consistent = deterministic_correct = 0
+        for row in group:
+            final = row.get("final_answer") if isinstance(row.get("final_answer"), dict) else {}
+            if not final.get("formula") and not final.get("operands"):
+                continue
+            engine = check_formula(
+                final.get("formula"),
+                final.get("operands"),
+                final.get("normalized_value"),
+                unit=final.get("unit"),
+                scale=final.get("scale"),
+                operation_type=final.get("operation_type"),
+                numeric_derivation=final.get("numeric_derivation"),
+            )
+            if engine.get("computed_value") is None:
+                continue
+            n_computed += 1
+            consistent += int(engine.get("calculation_consistent") is True)
+            evidence_texts, available_ids = _evidence_texts_and_ids(row)
+            repaired = dict(final)
+            repaired["normalized_value"] = engine.get("computed_value")
+            repaired["answer"] = str(engine.get("computed_value"))
+            eval_obj = to_dict(
+                evaluate_financial_answer(
+                    repaired,
+                    str(row.get("gold_answer") or ""),
+                    str(row.get("question") or ""),
+                    evidence_texts,
+                    available_ids,
+                )
+            )
+            deterministic_correct += int(bool(eval_obj.get("value_correct")))
+        if n_computed:
+            out.append(
+                {
+                    "dataset": dataset,
+                    "system": system,
+                    "family": family,
+                    "threshold_profile": threshold_profile,
+                    "evidence_regime": evidence_regime,
+                    "n_computed": n_computed,
+                    "formula_consistency_rate": consistent / n_computed,
+                    "deterministic_value_accuracy": deterministic_correct / n_computed,
+                }
+            )
+    return out
+
+
+def cost_decomposition_rows(summary_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "dataset": row.get("dataset"),
+            "system": row.get("system"),
+            "family": row.get("family"),
+            "threshold_profile": row.get("threshold_profile"),
+            "evidence_regime": row.get("evidence_regime"),
+            "n": row.get("n"),
+            "supported_accuracy": row.get("supported_accuracy"),
+            "avg_prompt_tokens": row.get("avg_prompt_tokens"),
+            "avg_completion_tokens": row.get("avg_completion_tokens"),
+            "avg_total_tokens": row.get("avg_total_tokens"),
+            "avg_latency_s": row.get("avg_latency_s"),
+            "p95_latency_s": row.get("p95_latency_s"),
+            "escalation_rate": row.get("escalation_rate"),
+            "cost_per_supported_correct": row.get("cost_per_supported_correct"),
+        }
+        for row in summary_rows
+    ]
+
+
+def baseline_ladder_rows(summary_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    order = {
+        "single_rag": 0,
+        "self_check": 1,
+        "self_consistency_k3": 2,
+        "confidence_only_routing": 3,
+        "random_budget_matched": 4,
+        "confab": 5,
+        "full_arbitration": 6,
+        "cross_family_confab": 7,
+    }
+    rows = sorted(
+        summary_rows,
+        key=lambda r: (
+            str(r.get("dataset")),
+            str(r.get("family")),
+            str(r.get("evidence_regime")),
+            order.get(str(r.get("system")), 99),
+            str(r.get("threshold_profile")),
+        ),
+    )
+    return [
+        {
+            "dataset": row.get("dataset"),
+            "family": row.get("family"),
+            "evidence_regime": row.get("evidence_regime"),
+            "system": row.get("system"),
+            "threshold_profile": row.get("threshold_profile"),
+            "n": row.get("n"),
+            "supported_accuracy": row.get("supported_accuracy"),
+            "evidence_supported_rate": row.get("evidence_supported_rate"),
+            "answer_acceptance_rate": row.get("answer_acceptance_rate"),
+            "avg_total_tokens": row.get("avg_total_tokens"),
+            "p95_latency_s": row.get("p95_latency_s"),
+            "escalation_rate": row.get("escalation_rate"),
+        }
+        for row in rows
+    ]
+
+
 def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
     correct = [1.0 if c else 0.0 for c in (final_correct(row) for row in rows) if c is not None]
     numeric = []
     supported = []
     unsupported_claim = []
+    unsupported_correct = []
+    # Decomposition triplet (v6 delta 2) + abstention dual reporting (delta 12).
+    abstained = []
+    answered_correct = []  # supported accuracy on the answered subset
+    numeric_and_supported = []  # P(supported | numeric_correct) numerator basis
     prompt_tokens = []
     completion_tokens = []
     total_tokens = []
@@ -123,6 +763,9 @@ def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
     operand_evidence_id = []
     valid_citation = []
     calculation_consistency = []
+    answer_acceptance = []
+    operand_role = []
+    both_candidates_invalid = []
     for row in rows:
         eval_obj = row.get("final_eval") or row.get("automatic_eval") or {}
         compliance = prompt_compliance(row)
@@ -134,16 +777,35 @@ def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
             operand_evidence_id.append(float(compliance.get("operand_evidence_id_rate") or 0.0))
         if compliance.get("valid_citation") is not None:
             valid_citation.append(1.0 if compliance.get("valid_citation") else 0.0)
+        final_answer = row.get("final_answer") if isinstance(row.get("final_answer"), dict) else {}
+        if final_answer.get("answer_valid_for_acceptance") is not None:
+            answer_acceptance.append(1.0 if final_answer.get("answer_valid_for_acceptance") else 0.0)
+        if final_answer.get("operand_role_rate") is not None:
+            operand_role.append(float(final_answer.get("operand_role_rate") or 0.0))
+        if row.get("both_candidates_invalid") is not None:
+            both_candidates_invalid.append(1.0 if row.get("both_candidates_invalid") else 0.0)
+        row_abstained = bool(final_answer.get("abstain"))
+        abstained.append(1.0 if row_abstained else 0.0)
+        row_correct = final_correct(row)
+        if not row_abstained and row_correct is not None:
+            answered_correct.append(1.0 if row_correct else 0.0)
+        row_numeric: bool | None = None
         if isinstance(eval_obj, dict) and "value_correct" in eval_obj:
-            numeric.append(1.0 if eval_obj.get("value_correct") else 0.0)
+            row_numeric = bool(eval_obj.get("value_correct"))
+            numeric.append(1.0 if row_numeric else 0.0)
         else:
             n = automatic_numeric_correct(row.get("final_answer_text", ""), row.get("gold_answer", ""))
             if n is not None:
+                row_numeric = bool(n)
                 numeric.append(1.0 if n else 0.0)
         if isinstance(eval_obj, dict) and "evidence_supported" in eval_obj:
             supported.append(1.0 if eval_obj.get("evidence_supported") else 0.0)
+            if row_numeric:
+                numeric_and_supported.append(1.0 if eval_obj.get("evidence_supported") else 0.0)
         if isinstance(eval_obj, dict) and "unsupported_claim" in eval_obj:
             unsupported_claim.append(1.0 if eval_obj.get("unsupported_claim") else 0.0)
+        if isinstance(eval_obj, dict) and "unsupported_correct" in eval_obj:
+            unsupported_correct.append(1.0 if eval_obj.get("unsupported_correct") else 0.0)
         if isinstance(eval_obj, dict) and eval_obj.get("calculation_consistent") is not None:
             calculation_consistency.append(1.0 if eval_obj.get("calculation_consistent") else 0.0)
         usage = row.get("usage") or {}
@@ -173,7 +835,13 @@ def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "numeric_accuracy": mean(numeric),
         "numeric_n": len(numeric),
         "evidence_supported_rate": mean(supported),
+        "p_supported_given_numeric_correct": mean(numeric_and_supported),
+        "p_supported_given_numeric_n": len(numeric_and_supported),
+        "abstain_rate": mean(abstained),
+        "supported_accuracy_answered_only": mean(answered_correct),
+        "answered_n": len(answered_correct),
         "unsupported_claim_rate": mean(unsupported_claim),
+        "unsupported_correct_rate": mean(unsupported_correct),
         "avg_prompt_tokens": mean(prompt_tokens),
         "avg_completion_tokens": mean(completion_tokens),
         "avg_total_tokens": mean(total_tokens),
@@ -190,6 +858,9 @@ def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "operand_evidence_id_rate": mean(operand_evidence_id),
         "valid_citation_rate": mean(valid_citation),
         "calculation_consistency_rate": mean(calculation_consistency),
+        "answer_acceptance_rate": mean(answer_acceptance),
+        "operand_role_rate": mean(operand_role),
+        "both_candidates_invalid_rate": mean(both_candidates_invalid),
     }
 
 
@@ -392,11 +1063,22 @@ def system_instance_scores(rows: list[dict[str, Any]]) -> dict[tuple[str, str, s
 def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     scores = system_instance_scores(rows)
     out: list[dict[str, Any]] = []
+    comparison_map = {
+        "confab": [
+            "single_rag",
+            "self_check",
+            "self_consistency_k3",
+            "confidence_only_routing",
+            "random_budget_matched",
+            "full_arbitration",
+        ],
+        "cross_family_confab": ["cross_family_full_arbitration"],
+    }
     for key, confab_scores in scores.items():
         dataset, system, family, threshold, evidence_regime = key
-        if system != "confab":
+        if system not in comparison_map:
             continue
-        for baseline in ["single_rag", "self_check", "random_budget_matched", "full_arbitration"]:
+        for baseline in comparison_map[system]:
             base_thresholds = [threshold] if baseline == "random_budget_matched" else ["none", threshold]
             baseline_scores = None
             for base_threshold in base_thresholds:
@@ -442,6 +1124,7 @@ def paired_comparisons(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "family": family,
                     "threshold_profile": threshold,
                     "evidence_regime": evidence_regime,
+                    "target_system": system,
                     "baseline": baseline,
                     "n_pairs": len(ids),
                     "supported_accuracy_delta": boot["delta_mean"],
@@ -507,8 +1190,7 @@ def recompute_automatic_evals(rows: list[dict[str, Any]]) -> dict[str, Any]:
         previous_eval = row.get("final_eval") if isinstance(row.get("final_eval"), dict) else {}
         final_answer = _answer_for_eval(row, "final_answer")
         if final_answer is not None:
-            final_schema = validate_answer_schema(final_answer, available_evidence_ids)
-            final_answer.update(final_schema)
+            final_answer = enrich_answer_with_acceptance(final_answer, evidence_texts, question)
             row["final_answer"] = final_answer
             final_eval = to_dict(evaluate_financial_answer(final_answer, gold, question, evidence_texts, available_evidence_ids))
             if previous_eval.get("automatic_supported_correct") != final_eval.get("automatic_supported_correct"):
@@ -522,22 +1204,221 @@ def recompute_automatic_evals(rows: list[dict[str, Any]]) -> dict[str, Any]:
             row["automatic_screen_pass"] = final_eval.get("automatic_screen_pass", final_eval.get("automatic_supported_correct"))
             row["automatic_screening_only"] = True
             row["manual_required"] = True
+            row["answer_valid_for_acceptance"] = final_answer.get("answer_valid_for_acceptance")
+            row["acceptance_errors"] = final_answer.get("acceptance_errors")
+            row["acceptance_warnings"] = final_answer.get("acceptance_warnings")
+            row["answer_acceptance"] = {
+                key: final_answer.get(key)
+                for key in [
+                    "answer_valid_for_acceptance",
+                    "manual_required",
+                    "acceptance_errors",
+                    "acceptance_warnings",
+                    "qualitative_answer",
+                    "computed_answer",
+                    "computed_value",
+                    "calculation_consistent",
+                    "calculation_engine_tier",
+                    "operand_role_rate",
+                    "evidence_supported",
+                    "evidence_ids_valid",
+                    "support_tier",
+                ]
+            }
         answer_a = _answer_for_eval(row, "answer_a")
         if answer_a is not None:
-            answer_a.update(validate_answer_schema(answer_a, available_evidence_ids))
+            answer_a = enrich_answer_with_acceptance(answer_a, evidence_texts, question)
             row["answer_a"] = answer_a
             row["answer_a_eval"] = to_dict(evaluate_financial_answer(answer_a, gold, question, evidence_texts, available_evidence_ids))
         answer_b = _answer_for_eval(row, "answer_b")
         if answer_b is not None:
-            answer_b.update(validate_answer_schema(answer_b, available_evidence_ids))
+            answer_b = enrich_answer_with_acceptance(answer_b, evidence_texts, question)
             row["answer_b"] = answer_b
             row["answer_b_eval"] = to_dict(evaluate_financial_answer(answer_b, gold, question, evidence_texts, available_evidence_ids))
+        if answer_a is not None and answer_b is not None:
+            pair_acceptance = {
+                "answer_a_valid_for_acceptance": bool(answer_a.get("answer_valid_for_acceptance")),
+                "answer_b_valid_for_acceptance": bool(answer_b.get("answer_valid_for_acceptance")),
+                "manual_required": not (
+                    bool(answer_a.get("answer_valid_for_acceptance"))
+                    or bool(answer_b.get("answer_valid_for_acceptance"))
+                ),
+                "reason": (
+                    "both_candidates_invalid"
+                    if not bool(answer_a.get("answer_valid_for_acceptance"))
+                    and not bool(answer_b.get("answer_valid_for_acceptance"))
+                    else "candidate_available"
+                ),
+            }
+            row["answer_pair_acceptance"] = pair_acceptance
+            row["both_candidates_invalid"] = pair_acceptance["reason"] == "both_candidates_invalid"
     return {
         "recomputed_auto_eval": True,
         "auto_eval_version": "finqa_operand_support_v2",
         "rows_rescored": len(rows),
         "automatic_supported_correct_changed_rows": changed_final,
         "evidence_supported_changed_rows": changed_evidence,
+    }
+
+
+def oracle_capture_rows(
+    rows: list[dict[str, Any]],
+    *,
+    gate: LogisticGate | Any | None = None,
+    min_confidence: float = 0.6,
+    confidence_gap: float = 0.25,
+) -> list[dict[str, Any]]:
+    """Replay policies on one shared set of exhaustive arbitration outcomes."""
+
+    out: list[dict[str, Any]] = []
+    for key, group in sorted(_counterfactual_groups(rows).items()):
+        dataset, source_system, family, threshold_profile, evidence_regime = key
+        decisions: dict[str, list[bool]] = {
+            "historical_confidence": [
+                float(record["confidence_min"]) < min_confidence
+                or float(record["confidence_gap"]) > confidence_gap
+                for record in group
+            ],
+            "hard_rules_only": [bool(record["hard_rule_fired"]) for record in group],
+            "always": [True] * len(group),
+        }
+        if gate is not None:
+            replay = [gate.decide(_legacy_conflict_from_counterfactual(record)) for record in group]
+            decisions["legacy_learned_only"] = [
+                float(decision["gate_score"]) > float(gate.theta) for decision in replay
+            ]
+            decisions["legacy_union"] = [bool(decision["escalate"]) for decision in replay]
+        for policy, policy_decisions in decisions.items():
+            summary = summarize_policy(group, policy_decisions, kappa=1.5)
+            out.append(
+                {
+                    "system": policy,
+                    "source_system": source_system,
+                    "dataset": dataset,
+                    "family": family,
+                    "threshold_profile": threshold_profile,
+                    "evidence_regime": evidence_regime,
+                    "paired_instances": summary["n"],
+                    "oracle_rescues": summary["total_available_rescues"],
+                    "captured_rescues": summary["rescues"],
+                    "oracle_capture": summary["rescue_capture"],
+                    "escalation_rate": summary["escalation_rate"],
+                    "realized_harms": summary["harms"],
+                    "validity_scope": "same_row_exhaustive_replay",
+                }
+            )
+    return out
+
+
+def icer_rows(summary_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """ICER vs single RAG: marginal tokens per additional supported-correct
+    answer - the literal deployment question (v6 section 10)."""
+    base: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for rec in summary_rows:
+        if rec.get("system") == "single_rag":
+            base[(rec["dataset"], rec["family"], rec["evidence_regime"], rec["threshold_profile"])] = rec
+    out: list[dict[str, Any]] = []
+    for rec in summary_rows:
+        if rec.get("system") == "single_rag":
+            continue
+        baseline = base.get(
+            (rec["dataset"], rec["family"], rec["evidence_regime"], rec["threshold_profile"])
+        ) or base.get((rec["dataset"], rec["family"], rec["evidence_regime"], "none"))
+        if baseline is None:
+            continue
+        try:
+            quality_delta = float(rec["supported_accuracy"]) - float(baseline["supported_accuracy"])
+            cost_delta = float(rec["avg_total_tokens"]) - float(baseline["avg_total_tokens"])
+        except (TypeError, ValueError):
+            continue
+        out.append(
+            {
+                "system": rec["system"],
+                "dataset": rec["dataset"],
+                "family": rec["family"],
+                "threshold_profile": rec["threshold_profile"],
+                "evidence_regime": rec["evidence_regime"],
+                "supported_accuracy_delta_vs_single": quality_delta,
+                "avg_tokens_delta_vs_single": cost_delta,
+                "icer_tokens_per_supported_correct": (
+                    cost_delta / quality_delta if abs(quality_delta) > 1e-9 else None
+                ),
+            }
+        )
+    return out
+
+
+def arbitrator_preference_table(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Self-preference audit (v6 delta 10): P(arbitrator selects same-family
+    answer | A correct only, B correct only, both, neither), from logs at zero
+    cost. Mandatory whenever any cross-family claim ships."""
+    out: list[dict[str, Any]] = []
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        if str(row.get("system")) != "cross_family_confab" or not row.get("escalated"):
+            continue
+        selected = str((row.get("final_answer") or {}).get("selected_source") or "")
+        if selected not in {"answer_a", "answer_b"}:
+            continue
+        groups[(str(row.get("dataset")), str(row.get("arbitrator_model") or ""))].append(row)
+    for (dataset, arbitrator), group in sorted(groups.items()):
+        strata: dict[str, dict[str, int]] = defaultdict(lambda: {"same_family": 0, "total": 0})
+        for row in group:
+            a_ok = _auto_bool(row, "answer_a_eval")
+            b_ok = _auto_bool(row, "answer_b_eval")
+            stratum = (
+                "both_correct" if a_ok and b_ok
+                else "a_correct_only" if a_ok
+                else "b_correct_only" if b_ok
+                else "neither_correct"
+            )
+            selected = str((row.get("final_answer") or {}).get("selected_source"))
+            # In cross_family runs answer_a is the llama answerer; the
+            # arbitrator family comes from the family label "...|arb=<fam>".
+            arb_family = str(row.get("family") or "").rsplit("arb=", 1)[-1]
+            same_family_choice = (selected == "answer_a") == (arb_family == "llama")
+            strata[stratum]["total"] += 1
+            strata[stratum]["same_family"] += int(same_family_choice)
+        for stratum, counts in sorted(strata.items()):
+            out.append(
+                {
+                    "dataset": dataset,
+                    "arbitrator_model": arbitrator,
+                    "stratum": stratum,
+                    "n": counts["total"],
+                    "p_selects_same_family": (
+                        counts["same_family"] / counts["total"] if counts["total"] else None
+                    ),
+                }
+            )
+    return out
+
+
+def order_swap_rate(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Both-order consistency on rows run with --force_ab_order ab AND ba
+    (matched on instance/system/family): rate of arbitrator verdict flips."""
+    by_key: dict[tuple[str, str, str, str], dict[str, str]] = defaultdict(dict)
+    for row in rows:
+        order = row.get("ab_order")
+        if order not in {"ab", "ba"} or not row.get("escalated"):
+            continue
+        run_key = str(row.get("run_key") or "")
+        if "::ab_" not in run_key:
+            continue  # only forced both-order runs are paired
+        key = (
+            str(row.get("instance_id")),
+            str(row.get("system")),
+            str(row.get("family")),
+            row_threshold(row),
+        )
+        selected = str((row.get("final_answer") or {}).get("selected_source") or "")
+        by_key[key][order] = selected
+    paired = [v for v in by_key.values() if "ab" in v and "ba" in v]
+    swaps = sum(1 for v in paired if v["ab"] != v["ba"])
+    return {
+        "paired_rows": len(paired),
+        "swaps": swaps,
+        "order_swap_rate": swaps / len(paired) if paired else None,
     }
 
 
@@ -686,6 +1567,8 @@ def main() -> None:
     parser.add_argument("--manual_audit", default=None)
     parser.add_argument("--protocol_version", default=None)
     parser.add_argument("--evidence_regime", default=None)
+    parser.add_argument("--gate_config", default=None)
+    parser.add_argument("--experiment_config", default=None)
     parser.add_argument("--exclude_stale", action="store_true")
     parser.add_argument("--no_recompute_auto_eval", action="store_true")
     args = parser.parse_args()
@@ -723,6 +1606,37 @@ def main() -> None:
     tradeoffs = pairwise_tradeoffs(summary_rows)
     manual_rows = load_manual_audit(args.manual_audit)
 
+    gate = LogisticGate.load(args.gate_config) if args.gate_config else None
+    confidence_min = 0.6
+    confidence_gap = 0.25
+    if args.experiment_config:
+        experiment_config = json.loads(Path(args.experiment_config).read_text(encoding="utf-8"))
+        confidence_config = experiment_config.get("confidence_only_routing") or {}
+        confidence_min = float(confidence_config.get("min_confidence", confidence_min))
+        confidence_gap = float(confidence_config.get("confidence_gap", confidence_gap))
+
+    oracle_capture = oracle_capture_rows(
+        rows,
+        gate=gate,
+        min_confidence=confidence_min,
+        confidence_gap=confidence_gap,
+    )
+    icer = icer_rows(summary_rows)
+    arbitrator_bias = arbitrator_preference_table(rows)
+    attribution = attribution_metrics_rows(rows)
+    wrong_agreement = wrong_agreement_rows(rows)
+    failure_taxonomy = failure_taxonomy_rows(rows)
+    gate_ablation = gate_ablation_rows(
+        rows,
+        gate=gate,
+        min_confidence=confidence_min,
+        confidence_gap=confidence_gap,
+    )
+    gate_calibration = gate_calibration_rows(rows, gate=gate)
+    gate_threshold_sweep = threshold_sweep_rows(rows)
+    deterministic_recompute = deterministic_recompute_ablation_rows(rows)
+    cost_decomposition = cost_decomposition_rows(summary_rows)
+    baseline_ladder = baseline_ladder_rows(summary_rows)
     summary = {
         "input": args.input,
         "num_records": len(rows),
@@ -732,6 +1646,19 @@ def main() -> None:
         "tradeoffs": tradeoffs,
         "paired_comparisons": paired_comparisons(rows),
         "complementarity": complementarity_summary(rows),
+        "oracle_capture": oracle_capture,
+        "icer_vs_single_rag": icer,
+        "arbitrator_preference": arbitrator_bias,
+        "attribution_metrics": attribution,
+        "wrong_agreement": wrong_agreement,
+        "failure_taxonomy": failure_taxonomy,
+        "gate_ablation": gate_ablation,
+        "gate_calibration": gate_calibration,
+        "gate_threshold_sweep": gate_threshold_sweep,
+        "deterministic_recompute_ablation": deterministic_recompute,
+        "cost_decomposition": cost_decomposition,
+        "baseline_ladder": baseline_ladder,
+        "order_swap_rate": order_swap_rate(rows),
         "calibration": calibration_table(rows),
         "stratified_calibration": stratified_calibration(rows),
         "manual_audit": manual_audit_summary(manual_rows),
@@ -744,6 +1671,20 @@ def main() -> None:
     write_csv(out_dir / "tradeoffs.csv", tradeoffs)
     write_csv(out_dir / "paired_comparisons.csv", summary["paired_comparisons"])
     write_csv(out_dir / "complementarity.csv", summary["complementarity"])
+    write_csv(out_dir / "oracle_capture.csv", oracle_capture)
+    write_csv(out_dir / "icer_vs_single_rag.csv", icer)
+    write_csv(out_dir / "arbitrator_bias.csv", arbitrator_bias)
+    write_csv(out_dir / "attribution_metrics.csv", attribution)
+    write_csv(out_dir / "wrong_agreement.csv", wrong_agreement)
+    write_csv(out_dir / "failure_taxonomy.csv", failure_taxonomy)
+    write_csv(out_dir / "gate_ablation.csv", gate_ablation)
+    write_csv(out_dir / "gate_calibration.csv", gate_calibration)
+    (out_dir / "gate_calibration.svg").write_text(gate_calibration_svg(gate_calibration), encoding="utf-8")
+    write_csv(out_dir / "gate_threshold_sweep.csv", gate_threshold_sweep)
+    write_csv(out_dir / "deterministic_recompute_ablation.csv", deterministic_recompute)
+    write_csv(out_dir / "cost_decomposition.csv", cost_decomposition)
+    write_csv(out_dir / "baseline_ladder.csv", baseline_ladder)
+    write_csv(out_dir / "rescue_harm.csv", wrong_agreement)
     write_csv(out_dir / "manual_auto_agreement.csv", manual_auto)
     write_json(out_dir / "calibration.json", summary["calibration"])
     write_csv(out_dir / "stratified_calibration.csv", summary["stratified_calibration"])

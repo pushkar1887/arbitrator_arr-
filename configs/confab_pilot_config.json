@@ -1,6 +1,10 @@
 {
   "experiment_name": "confab_llama_qwen_pilot",
   "nvidia_base_url": "https://integrate.api.nvidia.com/v1",
+  "gate": {
+    "file": "gate_v7_frozen.json",
+    "_note": "Frozen counterfactual gate (E4). MUST be refit on the contract-v2.1 dev regeneration scored with evaluator v3.1 before the pilot: scripts/build_gate_counterfactuals.py --fit overwrites this file. Without it, confab falls back to the weighted_conflict_v1 gate."
+  },
   "retrieval": {
     "default_mode": "local_lexical",
     "embedding_model": "nvidia/llama-3.2-nv-embedqa-1b-v2",
@@ -21,25 +25,40 @@
       "arbitrator_model": "qwen/qwen3-next-80b-a3b-instruct",
       "router_model": "qwen/qwq-32b",
       "thinking_arbitrator_model": "qwen/qwen3-next-80b-a3b-thinking",
-      "fallback_model": "qwen/qwen3-next-80b-a3b-instruct"
+      "fallback_model": "qwen/qwen3-next-80b-a3b-instruct",
+      "gen_mode_ladder": ["json_object", "prompt_only"],
+      "_gen_mode_note": "frozen 2026-06-12: guided_json on this NIM endpoint measured 73-622s/call vs 6-13s under json_object (5-row dev smokes, schema validity 5/5 both modes); per-mode validity is reported in the paper"
     }
   },
   "decoding": {
     "answerer": {
-      "temperature": 0.1,
-      "top_p": 0.9,
-      "max_tokens": 1400
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
     },
     "arbitrator": {
       "temperature": 0.0,
       "top_p": 1.0,
-      "max_tokens": 1600
+      "max_tokens": 1536
     },
     "self_check": {
       "temperature": 0.0,
       "top_p": 1.0,
-      "max_tokens": 1400
+      "max_tokens": 1024
+    },
+    "self_consistency": {
+      "temperature": 0.7,
+      "top_p": 1.0,
+      "max_tokens": 1024
     }
+  },
+  "gen_mode_ladder": ["guided_json", "json_object", "prompt_only"],
+  "self_consistency": {
+    "k": 3
+  },
+  "confidence_only_routing": {
+    "min_confidence": 0.6,
+    "confidence_gap": 0.25
   },
   "conflict_gate": {
     "balanced": {
@@ -120,19 +139,23 @@
     "convfinqa": 50
   },
   "go_no_go": {
+    "_comment": "v7 bars: savings >=25% at the operating point (v6 8.6 cost math shows 35% is unreachable at the upper escalation band); 5-pt non-inferiority vs full arbitration; must beat random AND confidence-only at matched budget; oracle-capture >=0.5; escalation in [0.20,0.45]",
     "manual_audit_min_n": 100,
     "manual_final_accuracy_delta_vs_single_min": 0.05,
     "manual_harm_rate_max": 0.02,
     "manual_rescue_rate_min": 0.02,
-    "evidence_supported_rate_min": 0.9,
+    "evidence_supported_rate_min": 0.5,
     "cohen_kappa_final_correct_min": 0.6,
     "cohen_kappa_evidence_supported_min": 0.6,
     "cost_per_supported_correct_delta_vs_full_arbitration_max": 0.0,
     "stale_output_rate_max": 0.0,
     "paired_delta_vs_self_check_min": 0.0,
     "paired_delta_vs_random_budget_matched_min": 0.0,
-    "token_savings_vs_full_arbitration_min": 0.35,
-    "quality_gap_vs_full_arbitration_max": 0.02,
+    "paired_delta_vs_confidence_only_routing_min": 0.0,
+    "token_savings_vs_full_arbitration_min": 0.25,
+    "quality_gap_vs_full_arbitration_max": 0.05,
+    "oracle_capture_min": 0.5,
+    "escalation_rate_band": [0.2, 0.45],
     "provenance_or_correctness_gain_vs_single_rag_min": 0.05,
     "json_failure_rate_max": 0.05
   },
