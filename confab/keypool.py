@@ -35,7 +35,13 @@ class KeyPool:
         requests_per_minute: float = 2.0,
         cooldown_base_s: float = 20.0,
         cooldown_max_s: float = 600.0,
+        adaptive: bool = False,
+        min_rpm: float = 2.0,
     ):
+        """`requests_per_minute` is the per-key budget. With `adaptive=True` it is the
+        ceiling of an AIMD controller (D22 iv): a 429 halves that key's rate, each success
+        adds 1/rate, so independent processes sharing a key converge to a fair share of an
+        unknown server limit instead of hammering it."""
         if not keys:
             raise ValueError("KeyPool requires at least one API key")
         self._lock = threading.Lock()
@@ -43,6 +49,8 @@ class KeyPool:
         self._rpm = max(0.1, float(requests_per_minute))
         self._cooldown_base = cooldown_base_s
         self._cooldown_max = cooldown_max_s
+        self._adaptive = bool(adaptive)
+        self._min_rpm = max(0.1, min(float(min_rpm), self._rpm))
         now = time.time()
         self._state: dict[str, dict[str, Any]] = {
             name: {
@@ -53,14 +61,16 @@ class KeyPool:
                 "requests": 0,
                 "errors": 0,
                 "disabled": False,
+                "rpm": self._rpm,
+                "rate_limited": 0,
             }
             for name, _ in keys
         }
         self._cursor = 0
 
     def _refill(self, state: dict[str, Any], now: float) -> None:
-        rate = self._rpm / 60.0
-        state["tokens"] = min(self._rpm / 6.0 + 1.0, state["tokens"] + (now - state["last_refill"]) * rate)
+        rpm = state["rpm"]
+        state["tokens"] = min(rpm / 6.0 + 1.0, state["tokens"] + (now - state["last_refill"]) * rpm / 60.0)
         state["last_refill"] = now
 
     def acquire(self, timeout: float = 300.0) -> tuple[str, str]:
@@ -94,19 +104,32 @@ class KeyPool:
                 return
             if ok:
                 state["consecutive_errors"] = 0
+                if self._adaptive:
+                    state["rpm"] = min(self._rpm, state["rpm"] + 1.0 / max(1.0, state["rpm"]))
                 return
             state["errors"] += 1
-            state["consecutive_errors"] += 1
             if status in (401, 403):
                 # A rejected key (revoked or expired) never recovers within a run.
                 state["disabled"] = True
                 return
+            if status == 429:
+                state["rate_limited"] += 1
+            now = time.time()
+            if state["cooldown_until"] > now:
+                # Requests already in flight on a cooling key report the same congestion
+                # event; escalating once per response locked every key at the cap (D22 iv).
+                return
+            state["consecutive_errors"] += 1
+            if status == 429 and self._adaptive:
+                self._refill(state, now)
+                state["rpm"] = max(self._min_rpm, state["rpm"] * 0.5)
+                state["tokens"] = min(state["tokens"], 0.0)
             if status in (429, 500, 502, 503, 504) or status is None:
                 backoff = min(
                     self._cooldown_max,
                     self._cooldown_base * (2 ** (state["consecutive_errors"] - 1)),
                 )
-                state["cooldown_until"] = time.time() + backoff * (1.0 + random.random() * 0.25)
+                state["cooldown_until"] = now + backoff * (1.0 + random.random() * 0.25)
 
     def n_usable(self) -> int:
         with self._lock:
@@ -122,6 +145,8 @@ class KeyPool:
                     "errors": state["errors"],
                     "cooling_down": state["cooldown_until"] > now,
                     "disabled": state["disabled"],
+                    "rpm": round(state["rpm"], 2),
+                    "rate_limited": state["rate_limited"],
                 }
                 for name, state in self._state.items()
             }

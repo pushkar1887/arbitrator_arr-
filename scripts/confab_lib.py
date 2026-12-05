@@ -944,11 +944,12 @@ class NimClient:
     retry_sleep: float = 20.0
     cursor: int = 0
     pool: Any = None  # confab.keypool.KeyPool; optional, enables per-key budgets/cooldowns
+    acquire_timeout_s: float = 3600.0  # a task waits for a free key rather than failing (D22 iv)
     cache: Any = None  # confab.keypool.ResponseCache; optional, sha256 response cache
 
     def _next_key(self) -> tuple[str, str]:
         if self.pool is not None:
-            return self.pool.acquire()
+            return self.pool.acquire(timeout=self.acquire_timeout_s)
         if not self.keys:
             raise RuntimeError("No NVIDIA API key found. Set NVIDIA_API_KEY or Kaggle secrets.")
         item = self.keys[self.cursor % len(self.keys)]

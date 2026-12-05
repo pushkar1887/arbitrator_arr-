@@ -1171,7 +1171,18 @@ def main() -> None:
         "--key_rpm",
         type=float,
         default=2.0,
-        help="Per-key request budget for round-robin key rotation.",
+        help="Per-key request budget for round-robin key rotation (the ceiling with --key_adaptive).",
+    )
+    parser.add_argument(
+        "--key_adaptive",
+        action="store_true",
+        help="AIMD per-key rate: halve on HTTP 429, grow on success, capped at --key_rpm (D22 iv).",
+    )
+    parser.add_argument(
+        "--key_cooldown_max_s",
+        type=float,
+        default=600.0,
+        help="Cap on a key's 429/5xx cooldown in seconds.",
     )
     parser.add_argument(
         "--workers",
@@ -1284,7 +1295,12 @@ def main() -> None:
         keys = load_api_keys(key_file=args.api_key_file)
         pool = None
         if keys and (len(keys) > 1 or args.workers > 1):
-            pool = KeyPool(keys, requests_per_minute=args.key_rpm)
+            pool = KeyPool(
+                keys,
+                requests_per_minute=args.key_rpm,
+                cooldown_max_s=args.key_cooldown_max_s,
+                adaptive=args.key_adaptive,
+            )
         if not args.no_cache:
             cache_path = args.cache_file or f"{args.out}.cache.jsonl"
             cache = ResponseCache(cache_path)
@@ -1309,10 +1325,26 @@ def main() -> None:
     )
     write_lock = threading.Lock()
 
+    n_written = [0]
+
     def finish(rec: dict[str, Any]) -> None:
         with write_lock:
             append_jsonl(out_path, rec)
             print(f"wrote {rec.get('run_key')}", flush=True)
+            n_written[0] += 1
+            pool_ = getattr(client, "pool", None)
+            if pool_ is not None and n_written[0] % 50 == 0:
+                # Key labels and rates only; never key values (local log, not a paper artifact).
+                led = pool_.ledger()
+                print(
+                    "pool status: "
+                    + " ".join(
+                        f"{name}:rpm={e['rpm']},429={e['rate_limited']},cool={int(e['cooling_down'])}"
+                        for name, e in led.items()
+                        if not e["disabled"]
+                    ),
+                    flush=True,
+                )
 
     common_kwargs = {
         "client": client,

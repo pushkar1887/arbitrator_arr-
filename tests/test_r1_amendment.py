@@ -363,3 +363,65 @@ class FinalizeRunTests(unittest.TestCase):
         self.assertEqual([(r["run_key"], r["v"]) for r in out], [("a", 2), ("b", 1), ("c", 1)])
         self.assertEqual(summary["keys_with_repeats"], 1)
         self.assertEqual(summary["keys_still_failed"], ["c"])
+
+
+class AdaptivePoolTests(unittest.TestCase):
+    """D22 (iv): the 2026-12-05 R1 relaunch failed 64 rows per primary process because
+    concurrent 429s compounded every key's cooldown to the cap and acquire() timed out."""
+
+    def setUp(self) -> None:
+        from confab.keypool import KeyPool
+
+        self.KeyPool = KeyPool
+
+    def test_concurrent_429s_do_not_compound(self) -> None:
+        pool = self.KeyPool([("k1", "s")], requests_per_minute=600, cooldown_base_s=10.0)
+        for _ in range(10):  # ten in-flight requests on one key return 429 together
+            pool.report("k1", ok=False, status=429)
+        state = pool._state["k1"]
+        self.assertEqual(state["consecutive_errors"], 1)
+        self.assertLessEqual(state["cooldown_until"] - __import__("time").time(), 10.0 * 1.25 + 0.5)
+        self.assertEqual(pool.ledger()["k1"]["rate_limited"], 10)
+
+    def test_aimd_halves_on_429_and_grows_to_ceiling(self) -> None:
+        pool = self.KeyPool([("k1", "s")], requests_per_minute=40, cooldown_base_s=0.0, adaptive=True, min_rpm=4)
+        pool.report("k1", ok=False, status=429)
+        self.assertAlmostEqual(pool._state["k1"]["rpm"], 20.0)
+        pool.report("k1", ok=False, status=429)
+        pool.report("k1", ok=False, status=429)
+        pool.report("k1", ok=False, status=429)
+        self.assertAlmostEqual(pool._state["k1"]["rpm"], 4.0)  # floor
+        for _ in range(5000):
+            pool.report("k1", ok=True)
+        self.assertAlmostEqual(pool._state["k1"]["rpm"], 40.0)  # ceiling
+
+    def test_non_adaptive_pool_keeps_fixed_rate(self) -> None:
+        pool = self.KeyPool([("k1", "s")], requests_per_minute=40, cooldown_base_s=0.0)
+        pool.report("k1", ok=False, status=429)
+        pool.report("k1", ok=True)
+        self.assertEqual(pool._state["k1"]["rpm"], 40.0)
+
+    def test_5xx_does_not_cut_rate(self) -> None:
+        pool = self.KeyPool([("k1", "s")], requests_per_minute=40, cooldown_base_s=0.0, adaptive=True)
+        pool.report("k1", ok=False, status=503)
+        self.assertEqual(pool._state["k1"]["rpm"], 40.0)
+
+    def test_client_waits_long_for_a_key(self) -> None:
+        seen = {}
+
+        class _Pool:
+            def acquire(self, timeout=300.0):
+                seen["timeout"] = timeout
+                return "k1", "s"
+
+        client = confab_lib.NimClient(base_url="http://x", keys=[("k1", "s")], pool=_Pool())
+        client._next_key()
+        self.assertGreaterEqual(seen["timeout"], 3600.0)
+
+    def test_runner_exposes_pool_flags(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, "-I", str(ROOT / "scripts" / "run_confab_experiment.py"), "--help"],
+            capture_output=True, text=True, cwd=str(ROOT),
+        )
+        self.assertIn("--key_adaptive", proc.stdout)
+        self.assertIn("--key_cooldown_max_s", proc.stdout)
