@@ -552,21 +552,31 @@ def chat_with_gen_modes(
     top_p: float,
     max_tokens: int,
     gen_modes: list[str] | tuple[str, ...] = GEN_MODE_LADDER,
+    request_extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Guided-decoding ladder (plan E3): nvext.guided_json -> response_format
     json_object -> prompt-only. The mode that produced the row is logged as
-    gen_mode; schema validity is reported per mode in evaluation."""
+    gen_mode; schema validity is reported per mode in evaluation.
+
+    request_extra (R1 amendment, config key model_families.<f>.request_extra)
+    adds fixed request fields such as chat_template_kwargs or logprobs. When it
+    is None the payload, and so the response-cache key, is exactly as in June."""
     call: dict[str, Any] = {}
     for idx, gen_mode in enumerate(gen_modes):
+        extra = _gen_mode_extra(gen_mode)
+        if request_extra:
+            extra = {**(extra or {}), **request_extra}
         call = client.chat(
             model=model,
             messages=messages,
             temperature=temperature,
             top_p=top_p,
             max_tokens=max_tokens,
-            extra=_gen_mode_extra(gen_mode),
+            extra=extra,
         )
         call["gen_mode"] = gen_mode
+        if request_extra:
+            call["request_extra"] = request_extra
         if call.get("ok"):
             return call
         if idx + 1 < len(gen_modes) and _gen_mode_unsupported(call.get("error")):
@@ -872,6 +882,59 @@ def load_api_keys(
     return keys
 
 
+_LOGPROB_FIELD_RES = {
+    "answer": re.compile(r'"answer"\s*:\s*("(?:[^"\\]|\\.)*")'),
+    "normalized_value": re.compile(r'"normalized_value"\s*:\s*(-?[0-9][0-9.eE+-]*|null)'),
+}
+
+
+def summarize_logprobs(logprobs: Any) -> dict[str, Any] | None:
+    """Compact token log-probability summary of one completion (section 8 item 11).
+
+    Only present when the request asked for logprobs and the endpoint returned
+    them; June rows never did, so their records are unchanged. Spans are found
+    on the concatenated token text, so offsets are consistent with the tokens.
+    """
+    items = logprobs.get("content") if isinstance(logprobs, dict) else None
+    if not items:
+        return None
+    toks: list[tuple[str, float]] = []
+    for item in items:
+        if isinstance(item, dict) and item.get("logprob") is not None:
+            try:
+                toks.append((str(item.get("token") or ""), float(item["logprob"])))
+            except (TypeError, ValueError):
+                continue
+    if not toks:
+        return None
+    lps = [lp for _, lp in toks]
+    out: dict[str, Any] = {
+        "n_tokens": len(lps),
+        "mean": round(sum(lps) / len(lps), 6),
+        "min": round(min(lps), 6),
+        "sum": round(sum(lps), 6),
+    }
+    text = "".join(tok for tok, _ in toks)
+    for field, pattern in _LOGPROB_FIELD_RES.items():
+        match = pattern.search(text)
+        if not match:
+            continue
+        start, end = match.span(1)
+        span: list[float] = []
+        pos = 0
+        for tok, lp in toks:
+            tok_end = pos + len(tok)
+            if tok_end > start and pos < end:
+                span.append(lp)
+            pos = tok_end
+        if span:
+            out[f"{field}_n_tokens"] = len(span)
+            out[f"{field}_mean"] = round(sum(span) / len(span), 6)
+            out[f"{field}_min"] = round(min(span), 6)
+            out[f"{field}_sum"] = round(sum(span), 6)
+    return out
+
+
 @dataclass
 class NimClient:
     base_url: str
@@ -942,7 +1005,12 @@ class NimClient:
         started = time.time()
         retryable = {408, 409, 425, 429, 500, 502, 503, 504}
         last_error = None
-        for attempt in range(1, self.retries + 2):
+        # With a key pool, a rejected key (401/403) is disabled and the request moves
+        # to another key without spending the retry budget; capped by the pool size.
+        auth_skips_left = len(self.keys) if self.pool is not None else 0
+        attempt = 0
+        while attempt < self.retries + 1:
+            attempt += 1
             key_name, api_key = self._next_key()
             req = urllib.request.Request(
                 f"{self.base_url.rstrip('/')}/chat/completions",
@@ -970,6 +1038,9 @@ class NimClient:
                     "error": None,
                     "prompt_text": prompt_text,
                 }
+                lp_summary = summarize_logprobs(choice.get("logprobs"))
+                if lp_summary is not None:
+                    result["logprobs"] = lp_summary
                 if self.cache is not None and cache_id is not None:
                     self.cache.put(cache_id, result)
                 return result
@@ -977,6 +1048,10 @@ class NimClient:
                 body = exc.read().decode("utf-8", errors="replace")
                 last_error = f"HTTP {exc.code}: {body[:1000]}"
                 self._report(key_name, ok=False, status=exc.code)
+                if exc.code in (401, 403) and auth_skips_left > 0:
+                    auth_skips_left -= 1
+                    attempt -= 1
+                    continue
                 if exc.code in retryable and attempt <= self.retries:
                     if self.pool is None:
                         time.sleep(self.retry_sleep * attempt)

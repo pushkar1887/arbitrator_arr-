@@ -1,0 +1,34 @@
+{
+  "experiment_name": "confab_r1_v1_1",
+  "inherits": "confab_pilot_config.json",
+  "_amendment": "prereg-v1.1 (D21, CONFAB_MASTER.md L-2026-12-05). The June persona models reached end of life on NVIDIA NIM before the prereg-v1 freeze (qwen/qwen3-next-80b-a3b-instruct on 2026-07-27, meta/llama-3.3-70b-instruct on 2026-08-26; HTTP 410). Only model_families changes: prompts, answer contract, S8b selector, gate v7, grader v3.2, decoding temperatures, retrieval and data are inherited unchanged. Personas and same-tier arbitrators run with thinking off so the frozen max_tokens stay valid. Token log-probabilities are requested on every call (section 8 item 11). The w2s and ultra families are secondary arms and strong baselines.",
+  "model_families": {
+    "nemotron": {
+      "answerer_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "arbitrator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "gen_mode_ladder": ["json_object", "prompt_only"],
+      "request_extra": {"chat_template_kwargs": {"enable_thinking": false}, "logprobs": true}
+    },
+    "minimax": {
+      "answerer_model": "minimaxai/minimax-m3.1-flash",
+      "arbitrator_model": "minimaxai/minimax-m3.1-flash",
+      "gen_mode_ladder": ["json_object", "prompt_only"],
+      "request_extra": {"logprobs": true}
+    },
+    "w2s": {
+      "answerer_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "arbitrator_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "gen_mode_ladder": ["json_object", "prompt_only"],
+      "request_extra": {"chat_template_kwargs": {"enable_thinking": false}, "logprobs": true},
+      "request_extra_by_role": {"arbitrator": {"chat_template_kwargs": {"enable_thinking": true}}},
+      "decoding_overrides": {"arbitrator": {"max_tokens": 8192}}
+    },
+    "ultra": {
+      "answerer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "arbitrator_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "gen_mode_ladder": ["json_object", "prompt_only"],
+      "request_extra": {"chat_template_kwargs": {"enable_thinking": true}, "logprobs": true},
+      "decoding_overrides": {"answerer": {"max_tokens": 8192}, "arbitrator": {"max_tokens": 8192}, "self_check": {"max_tokens": 8192}}
+    }
+  }
+}

@@ -1,19 +1,20 @@
 ---
 title: CONFAB master document
-version: 3.3
-updated: 2026-11-29
-status: main-track study of escalation-target fragility; Stage 1 done (E1-E7 exploratory; TAT-QA and FinQA R1 inputs built, both mock runs pass); pre-registration frozen at tag prereg-v1 (2026-11-29)
+version: 3.4
+updated: 2026-12-05
+status: main-track study of escalation-target fragility; Stage 1 done (E1-E7 exploratory); pre-registration frozen at tag prereg-v1 (2026-11-29) and amended at prereg-v1.1 (2026-12-05) because the June models were retired; R1 launched 2026-12-05
 target: ARR January 2027 cycle (deadline 2027-01-04), then ACL 2027
 next_decision: go / no-go on 2026-12-14 (rule in section 6.3)
-tests: 241 passing
-paid_api_calls_since: 2026-06-14 (none)
+tests: 260 passing
+api_calls_since_june: 2026-12-05 (free NVIDIA NIM tier): key and catalog probes, a 30-item screen on used items, then R1
+repository: github.com/pushkar1887/arbitrator_arr- (public; code on master, workspace on branch workspace)
 ---
 
 # CONFAB master document
 
 > **The project in three lines.** Routers, cascades and debate systems are trained and judged on per-question labels: RESCUE (escalating fixed a wrong answer) and HARM (escalating broke a right one). We show these labels are not facts about the questions. They move with the grader's definition of "correct", with the baseline's tie-break rule, and with small grader errors. On our own logs, the same model outputs put the FinQA/Llama rescue rate anywhere between 2.6% and 9.2%, and in 3 of 6 arms whether escalation helps at all depends on an arbitrary tie-break.
 >
-> **Now:** Stage 1 is done (2026-11-29, zero API calls): code, analyses E1–E7, the TAT-QA download and adapter, and the FinQA R1 input with its gold audit. Both R1 inputs exist and both 10-item mock runs pass: FinQA 1,158 in-scope untouched items, TAT-QA 1,018 in-scope dev questions. The A1 pilot audit sheet is ready for two annotators. Pre-registration (section 6) is frozen: Pushkar approved both scope rules, and the repository is committed and tagged `prereg-v1` (2026-11-29). Next: R1 (needs approval), and the A1 pilot labels. **Next decision:** go / no-go on 2026-12-14. **Deadline:** ARR, 2027-01-04.
+> **Now (2026-12-05):** Stage 1 is done (E1–E7, both R1 inputs, mock runs, `prereg-v1`). The first live probe found that NVIDIA NIM had **retired both June persona models before the freeze** (Qwen3-Next-80B on 2026-07-27, Llama-3.3-70B on 2026-08-26; D21). Section 6 is amended (`prereg-v1.1`): the two family slots move to Nemotron-3.5-Super-120B and MiniMax-M3.1-flash, chosen by a rule written before a 30-item screen on used items; everything else stays frozen. Strong baselines are added as secondary arms: a weak→strong cascade into Nemotron-3-Ultra-550B, the Ultra model alone, self-consistency k = 5, and log-probability cascades. 6 of 24 NVIDIA keys work. R1 runs on the free NIM tier. Code and workspace are public on GitHub. **Next decision:** go / no-go on 2026-12-14. **Deadline:** ARR, 2027-01-04.
 
 This is the only living document of the project. Agents read section 0 before acting. Old documents are kept word for word in `D:\emnlp_indus\archive\CONFAB_SOURCES_VERBATIM.md` (generated, history only); where they disagree with this file, this file wins.
 
@@ -61,8 +62,8 @@ This section applies to every coding agent (Codex, Gemini, Claude or any other) 
 | # | Rule | Why |
 |---|---|---|
 | 1 | Never edit `configs/gate_v7_frozen.json` or `configs/confab_pilot_config.json`. To change a config, add a new versioned file. | Their SHA-256 hashes are pinned in `runs/2026-09-06_stage_a_repair/INPUT_MANIFEST_BEFORE.csv`; every Stage A number depends on them. |
-| 2 | Never read, print, copy or create API-key files. Keys come only from environment variables: `NVIDIA_API_KEY`, `NVIDIA_API_KEYS`, `NVIDIA_API_KEY_A1..A10`, `NVIDIA_API_KEY_B1..B10` (see `confab/keypool.py`). | Keys once sat in plain text in the workspace (D15). |
-| 3 | No paid API calls (live NIM runs) without Pushkar's explicit approval in the chat. Test with `--mock`. | Budget, and pre-registration. |
+| 2 | Never open, print, copy or create API-key files, and never commit or push one. Keys come from environment variables (`NVIDIA_API_KEY`, `NVIDIA_API_KEYS`, `NVIDIA_API_KEY_A1..A10`, `NVIDIA_API_KEY_B1..B10`) or from the runner's `--api_key_file C:\Users\PUSHKAR\.secrets\confab\nvidia_keys.txt`, which loads them in-process (approved by Pushkar, 2026-12-05). Scripts report key labels and HTTP status only, never values. | Keys once sat in plain text in the workspace (D15). |
+| 3 | NVIDIA NIM free-tier calls are approved for registered runs (Pushkar, 2026-12-05). Any paid service still needs Pushkar's explicit approval in the chat. Never send a confirmation (R1) item to a model outside a registered run; test with `--mock` or on used items. | Budget, and pre-registration. |
 | 4 | `runs/` is write-once. Never modify a run folder; write new outputs to a new `runs/YYYY-MM-DD_<what>/`. | Every number must stay reproducible. |
 | 5 | `audit/` holds human labels. Never create, infer or edit a label. Code writes blank audit sheets into a run folder; humans save their filled copies to `audit/`. | Human labels are the ground truth the paper corrects against. |
 | 6 | Never modify `data/raw/`. In `data/derived/`, add files but never overwrite them. | Provenance. |
@@ -71,7 +72,7 @@ This section applies to every coding agent (Codex, Gemini, Claude or any other) 
 | 9 | Never edit `archive/CONFAB_SOURCES_VERBATIM.md`. Rebuild it with `tools/build_master_doc.py`. | It is generated. |
 | 10 | Do not change frozen behaviour that existing labels depend on: the S8b selector (`scripts/confab_lib.py::choose_non_arbitrated_answer`) and the any-number fallback at `confab/evaluators.py:165`. Add a new, named variant instead. | Changing them would silently rewrite every past label. |
 | 11 | Treat `literature/` and `notebooks/` as read-only; edit `paper/` only when asked. | |
-| 12 | Do not commit or push unless asked. | |
+| 12 | Commit and push only when asked. Pushkar approved publishing to github.com/pushkar1887/arbitrator_arr- (2026-12-05): code on `master`, the workspace on branch `workspace` (byte-exact; large files as release assets). Never publish key files, third-party PDFs, or audit unblinding keys (`audit_key.csv`) while an audit is open. | The repository is public. |
 | 13 | All 150 FinanceBench items, FinQA test-500 and FinQA dev-200 are exploratory: never use them to confirm a hypothesis. | They were inspected during the redesign. |
 
 ### 0.3 Folder structure
@@ -119,11 +120,13 @@ Secrets live in `C:\Users\PUSHKAR\.secrets\confab\`, outside the workspace. Neve
 
 | Task | Command |
 |---|---|
-| Run all tests (241, about 5 s) | `python -m pytest -q` |
+| Run all tests (260, about 6 s) | `python -m pytest -q` |
 | Normalize TAT-QA (refuses to overwrite) and self-check the golds against the frozen grader | `python -I scripts/prepare_public_data.py --dataset tatqa --split dev --input D:\emnlp_indus\data\raw\tatqa\tatqa_dataset_dev.json --out <all.jsonl> --out_in_scope <numeric.jsonl> --self_check_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Build the FinQA R1 input (untouched items, gold audit; refuses to overwrite) | `python -I scripts/prepare_public_data.py --dataset finqa_r1 --input D:\emnlp_indus\confab\confab_26\artifacts\pilot_v1\results_zip_eval_run\official_data\finqa_test.json --dev_input D:\emnlp_indus\data\raw\finqa\dataset\dev.json --exclusion_list D:\emnlp_indus\data\derived\used_item_ids.csv --retrieval_inspected D:\emnlp_indus\data\derived\retrieval_inspected_ids.csv --out <untouched.jsonl> --out_in_scope <in_scope.jsonl> --strata_out <strata.csv> --self_check_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Mock run (no API calls) | `python scripts/run_confab_experiment.py --config configs/confab_pilot_config.json --input data/smoke/smoke_financebench.jsonl --out outputs/smoke/results.jsonl --systems single_rag,full_arbitration,confab --families qwen --threshold_profile balanced --evidence_regime oracle_gold --protocol_version smoke --mock --limit 3` |
 | Evaluate a run | `python scripts/evaluate_confab_outputs.py --input <results.jsonl> --out_dir <dir>` |
+| R1, primary and cross-family arms (one dataset; TAT-QA: `--input D:/emnlp_indus/data/derived/tatqa_dev_numeric.jsonl --split dev`) | `python -I scripts/run_confab_experiment.py --config configs/r1_v1_1_config.json --input D:/emnlp_indus/data/derived/finqa_r1_in_scope.jsonl --out D:/emnlp_indus/runs/<date>_r1_finqa_untouched/results_primary.jsonl --systems single_rag,self_check,self_consistency_k5,confidence_only_routing,full_arbitration,random_budget_matched,confab,cross_family_confab,cross_family_full_arbitration --families nemotron,minimax --cross_family_pair nemotron,minimax --cross_arbitrator_family nemotron --threshold_profile balanced --evidence_regime retrieved_bm25 --retriever_top_k 8 --protocol_version r1_v1_1 --split test --exclusion_list D:/emnlp_indus/data/derived/used_item_ids.csv --api_key_file C:/Users/PUSHKAR/.secrets/confab/nvidia_keys.txt --key_rpm 600 --workers 32 --resume` |
+| R1, secondary arms | the same with `--out .../results_w2s.jsonl --systems single_rag,full_arbitration --families w2s --cross_arbitrator_family w2s --workers 24`, and `--out .../results_ultra.jsonl --systems single_rag --families ultra --cross_arbitrator_family ultra --workers 16` |
 | E0 fragility analysis | `python -I scripts/analyze_target_fragility.py --stage_a_dir D:\emnlp_indus\runs\2026-09-06_stage_a_repair --out_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Stage 1 analyses (E1, E2, E3, E4, E4b, E5, E6, E7) | the same command with `--analysis e1` (… `e7`); options `--n_boot 2000 --n_sim 2000 --seed 13`. E4 and E4b take about 20 minutes, the others under a minute |
 | Build a paired audit sheet | `python -I scripts/build_paired_audit.py --source <run folder with eval_*/rescored_results.jsonl> --n 250 --overlap 60 --out_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<batch>_sheet` |
@@ -352,7 +355,7 @@ In total there are 94 rescues (5.2% of rows) and 43 harms (2.4%). The events are
 | ID | Problem | Why it matters | Fix | Status |
 |---|---|---|---|---|
 | D1 | The baseline falls back to "answer A" on 69–86% of same-family rows | Every rescue and harm label depends on an arbitrary tie-break | Report sharp bounds (Prop. 2) and policy-invariant targets (Prop. 3) | **done** (E1, `confab/targets.py`) |
-| D2 | Verbalized confidence has only 6–11 distinct values per arm | Confidence routing cannot rank; reviewers will call it a straw man | Token log-probabilities, or agreement across 5 samples, as an **additional** registered policy; the frozen S8b stays primary (section 6) | to do (R1) |
+| D2 | Verbalized confidence has only 6–11 distinct values per arm | Confidence routing cannot rank; reviewers will call it a straw man | Token log-probabilities, or agreement across 5 samples, as an **additional** registered policy; the frozen S8b stays primary (section 6) | **built** (2026-12-05): every R1 call requests log-probabilities; `summarize_logprobs` stores the answer-span and value-span means; `self_consistency_k5` gives sample agreement. Captured in R1 |
 | D3 | Half of FinanceBench rescues are citation repairs | Value repair and evidence repair are mixed into one label | Report them as separate targets, by which check flipped | **done** (E2) |
 | D4 | Value matching accepts any number in the answer text (`confab/evaluators.py:165`) | Suspected false-positive mode inside the events we study | Strict graders as named variants (`supported_no_fallback`, `supported_strict`) | **done** (E2): the fallback alone decides 2 judgments and no event; the strict final-number rule moves 16 events |
 | D5 | The evaluator was certified on only 40 + 15 rows, by one annotator, on final answers only | A grader error of up to 16.5% cannot be ruled out | Paired human audit with a second annotator (A1, A2) | to do |
@@ -372,10 +375,12 @@ In total there are 94 rescues (5.2% of rows) and 43 harms (2.4%). The events are
 | D18 | The June "FinQA test-500" and "dev-200" are both drawn from the official dev split. *Correction (L-2026-11-29-21):* the raw official `test.json` **is** in the workspace, git-tracked at `confab/confab_26/artifacts/pilot_v1/results_zip_eval_run/official_data/finqa_test.json`, byte-identical to the official release; the normalized copy in `runs/2026-06-07_pilot_phase_runs/e2_retrieval_offline_300/` equals its normalization row for row | Call them "FinQA dev-500 / dev-200" in the paper; build the R1 input from the official test and dev files | **done**: `data/derived/finqa_r1_in_scope.jsonl` (1,158); no download needed |
 | D20 | The frozen grader reads a gold with a leading decimal point as an integer (".385" as 385, ".9%" as 9%), so it accepts "385" and rejects the correct "0.385" | Frozen (rule 10). Such items are out of scope by the gold self-acceptance rule (5 in the R1 pool, 1 in Stage A). A gold like ".33%" stays in scope, because "0.33%" is still accepted, although "33%" is wrongly accepted too | documented (F23) |
 | D13 | Old documents carried stale claims (wrong paths, "0.975 agreement", "gate wins") | This file replaces them | **fixed** |
-| D14 | The submitted ARR industry paper reports the wrong FinQA comparison (current numbers: cross-family 70.2 vs persona CONFAB 68.6) | Correct or withdraw | open: Pushkar |
-| D15 | 24 plain-text API keys sat in the project root | Moved to `C:\Users\PUSHKAR\.secrets\confab\`; **rotate all keys** | rotation open: Pushkar |
+| D14 | The ARR industry draft reports the wrong FinQA comparison (current numbers: cross-family 70.2 vs persona CONFAB 68.6) | Correct the draft before any use | **not submitted** (Pushkar, 2026-12-05): nothing to withdraw; `paper/submitted_2026_arr_industry/` holds a draft only |
+| D15 | 24 plain-text API keys sat in the project root | Moved to `C:\Users\PUSHKAR\.secrets\confab\`; **rotate all keys** | checked 2026-12-05 (L-2026-12-05-02): 6 of 24 keys work, 18 are rejected (HTTP 403); the key pool now disables a rejected key and moves the request on (D22). Never committed: the full-history scan is clean |
 | D16 | Single runs at temperature 0; model versions not pinned; some token counts estimated | Run manifest (section 8, item 9); repeat 10% of items | manifest **done** (`<out>.manifest.json`); repeats to do in R1 |
-| D17 | Git has only two commits; Stage A code is uncommitted; 109 MB of artifacts are in history | Commit now (section 2.6) | open: Pushkar |
+| D17 | Git has only two commits; Stage A code is uncommitted; 109 MB of artifacts are in history | Commit now (section 2.6) | **done**: committed and tagged `prereg-v1` (2026-11-29); pushed to github.com/pushkar1887/arbitrator_arr- on 2026-12-05 (code on branch `master`, workspace on branch `workspace`) |
+| D21 | **The pre-registered persona models were retired before the freeze.** NVIDIA NIM ended `qwen/qwen3-next-80b-a3b-instruct` on 2026-07-27 and `meta/llama-3.3-70b-instruct` on 2026-08-26 (HTTP 410 Gone), yet `prereg-v1` (2026-11-29) still named them. Found at the first live probe on 2026-12-05, before any R1 call | R1 cannot run as written. Amendment `prereg-v1.1` (section 6, Amendment 1) remaps the two family slots to served models, chosen by a rule written before a 30-item screen on used items. Everything else stays frozen. Lesson: probe the serving catalog before freezing a protocol that names API models | **amended** (L-2026-12-05-03) |
+| D22 | Two runner bugs that would have damaged R1. (i) The key pool gave HTTP 403 no cooldown and the client did not retry it, so with 18 dead keys about 3 in 4 calls would have failed. (ii) The response cache dropped the log-probability summary, so cache hits (persona A reused by single_rag) lost their confidence signal | (i) A 401/403 disables the key for the run, and the request moves to another key without spending a retry. (ii) The cache keeps `logprobs` when present. June payloads and cache lines are unchanged | **fixed**, with tests (`tests/test_r1_amendment.py`) |
 
 Stale numbers to stop using:
 - The June README's "numeric agreement 0.975" is now 38/40 = 0.950.
@@ -834,7 +839,7 @@ flowchart TD
 |---|---|---|---|
 | Target builder | $R$, $H$ per item for any grader $g$ and policy $\pi$ | `confab/targets.py` | **done** |
 | Grader registry | `value`, `answer` (value + unit + period), `supported` (frozen v3.2), `supported_no_fallback`, `supported_strict`, `value_strict`; optional LLM judge (paid) later. Variants re-run v3.2 with one rule switched off (`targets.evaluator_variant`); `evaluators.py` is untouched | `confab/targets.py` | **done** (unit-strict and evidence-only dropped: neither is a correctness definition anyone uses; the per-check mechanism split replaces evidence-only) |
-| Policy registry | `s8b_tieA` (frozen), `s8b_tieB`, `s8b_tie_random`, `evidence_first`, `calc_first`, `oracle`, `anti_oracle` | `confab/targets.py` | **done** |
+| Policy registry | `s8b_tieA` (frozen), `s8b_tieB`, `s8b_tie_random`, `evidence_first`, `calc_first`, `s8b_logprob` (Amendment 1), `oracle`, `anti_oracle` | `confab/targets.py` | **done** |
 | Bounds and decomposition | Prop. 2 and Prop. 3; headroom identity | `confab/targets.py` | **done** |
 | Noise model | Prop. 1 bracket | `confab/fragility.py::observed_event_rates` | done; checked by E3 |
 | Estimators | stratified PPI, Dawid–Skene, matrix correction, Rogan–Gladen, Neyman allocation, sign-test power | `confab/fragility.py` | **done** |
@@ -864,6 +869,19 @@ The format follows Model Cards (Mitchell et al., 2019) and Datasheets (Gebru et 
 ## 6. Hypotheses (pre-registration draft)
 
 These are fixed before any confirmation data is loaded. **Frozen on 2026-11-29 at the git tag `prereg-v1`** (L-2026-11-29-23); any later change is a logged deviation.
+
+> **Amendment 1 (`prereg-v1.1`, 2026-12-05; D21, L-2026-12-05-03).** Made, committed, tagged and pushed before any R1 item was sent to any model. The frozen text below stands; where it names models, this amendment replaces it.
+> - *Why.* NVIDIA NIM retired both persona models of section 7.2 before the freeze: `qwen/qwen3-next-80b-a3b-instruct` on 2026-07-27 and `meta/llama-3.3-70b-instruct` on 2026-08-26 (HTTP 410). No free endpoint serves either. A quantized self-hosted copy (the only option on Kaggle GPUs) would change the policy more than a clean model swap, and would still not be the June system.
+> - *Family slots.* "Llama" becomes `nemotron`: `nvidia/nemotron-3.5-super-vl-120b-a12b` (served as `nemotron-3.5-super-120b-a12b`) for both personas and the arbitrator. "Qwen" becomes `minimax`: `minimaxai/minimax-m3.1-flash` for both personas and the arbitrator. The cross-family arm is A = nemotron, B = minimax, arbitrator nemotron. The primary arms are FinQA and TAT-QA × {nemotron, minimax}. Config: `configs/r1_v1_1_config.json`, which inherits the pinned pilot config and replaces only `model_families`.
+> - *How they were chosen.* The candidates were the NIM chat models that answered within 60 s and returned token log-probabilities (L-2026-12-05-02). A selection rule was written into `runs/2026-12-05_r1_model_screen/report.md` before a 30-item screen on used FinQA dev items. Accuracy was not a criterion. Both models passed.
+> - *Decoding.* Thinking is off for personas and same-tier arbitrators (`chat_template_kwargs.enable_thinking = false`; MiniMax does not think in `json_object` mode), so the frozen temperatures and `max_tokens` stay valid. Both families use the generation ladder `json_object` → `prompt_only` (the June Qwen setting). Every call requests token log-probabilities.
+> - *Unchanged.* Data, scope rules and sensitivity splits; hypotheses H1–H6 and their thresholds; the primary policy (frozen S8b with verbalized confidence); the primary grader (v3.2 supported); prompts, answer contract and schema repair; gate v7; retrieval (BM25, top 8); the decision rule and its date.
+> - *Added, registered now, outside the decision rule.*
+>   - Policy `s8b_logprob` (`confab/targets.py`): S8b with each persona's mean token log-probability over its `answer` string in place of verbalized confidence (higher wins; exact equality falls to answer A; if either log-probability is missing, the frozen choice stands). Reported with how much it narrows the Prop. 2 interval (section 8, item 11).
+>   - Secondary arm `w2s` (weak→strong): personas `nvidia/nemotron-3.5-lightning-30b-a3b` with thinking off; arbitrator `nvidia/nemotron-3-ultra-550b-a55b` with thinking on (`max_tokens` 8,192).
+>   - Strong baselines, all exploratory: the strongest single model (`ultra`: Nemotron-3-Ultra-550B, thinking on, `max_tokens` 8,192); self-consistency with k = 5 at temperature 0.7 (replaces June's k = 3); and confidence cascades computed offline from the exhaustive logs. A cascade escalates when the persona's log-probability, its verbalized confidence or its 5-sample agreement is below a threshold. The threshold matches the gate's escalation rate in the same arm, so the comparison is budget-matched.
+> - *Expected effect, stated before R1.* In the screen the new personas split on 1–3 of 30 items, against about 9% discordance in June. By Prop. 3, tie-break fragility can live only in split items. The primary arms will therefore carry fewer policy-sensitive events than June, and H2 is harder to meet. The power figures of section 4.8 assumed June rates; R1 reports the realized discordant counts and the smallest detectable ψ.
+> - *Not allowed.* Choosing weaker models to buy events; changing anything above after R1 rows are read.
 - **Confirmation data**, from run R1:
   - **FinQA: the 1,158 in-scope untouched items** (official test 1,025 + official dev 133; F19, F23), `data/derived/finqa_r1_in_scope.jsonl`, SHA-256 `e92a5965…288e`; per-item flags in `data/derived/finqa_r1_strata.csv` (`14fd80a2…b6ab`).
   - **TAT-QA: the 1,018 numeric dev questions** (arithmetic, count, and spans that are only a number), `data/derived/tatqa_dev_numeric.jsonl`, SHA-256 `b0817dec…f836`.
@@ -935,6 +953,19 @@ Null results are reported in every case.
 | Self-consistency baseline | the same model, k = 3 | NIM | temperature 0.7 | |
 | Weak→strong control arm | to choose (section 2.6) | NIM | — | small model answers, 70B arbitrates |
 
+**From R1 on (Amendment 1, `prereg-v1.1`).** The June models above were retired by NIM (D21); they describe Stage A only.
+
+| Role | Model | Access | Decoding | Notes |
+|---|---|---|---|---|
+| Personas and arbitrator, family `nemotron` (primary) | `nvidia/nemotron-3.5-super-vl-120b-a12b` (served as `nemotron-3.5-super-120b-a12b`) | NIM, free tier | temperature 0; thinking off; `json_object`; log-probabilities | replaces Llama-3.3-70B |
+| Personas and arbitrator, family `minimax` (primary) | `minimaxai/minimax-m3.1-flash` | NIM | temperature 0; `json_object`; log-probabilities | replaces Qwen3-Next-80B |
+| Cross-family arm (secondary) | A = nemotron, B = minimax; arbitrator nemotron | NIM | as above | |
+| Weak→strong arm `w2s` (secondary) | personas `nvidia/nemotron-3.5-lightning-30b-a3b` (thinking off); arbitrator `nvidia/nemotron-3-ultra-550b-a55b` (thinking on, `max_tokens` 8,192) | NIM | temperature 0 | 47-point accuracy gap on the screen |
+| Strongest single model `ultra` (baseline) | `nvidia/nemotron-3-ultra-550b-a55b`, thinking on | NIM | temperature 0; `max_tokens` 8,192 | |
+| Self-consistency baseline | the family's persona model, k = 5 | NIM | temperature 0.7 | replaces k = 3 |
+
+Six of the 24 keys work (D15). With them, 120 burst calls returned 120 HTTP 200s in 1.9 s, so throughput is not the constraint.
+
 The June runs did not pin model versions (D16). Every new run records the model id, the version or date, and the decoding settings in `manifest.json`.
 
 ### 7.3 Runs
@@ -963,6 +994,7 @@ All runs are under `D:\emnlp_indus\runs\` and are write-once.
 | `2026-11-29_tatqa_mock_10` | Nov 29 | `--mock` run on the first 10 in-scope TAT-QA items: 5 systems × 2 families (80 rows), BM25, then `evaluate_confab_outputs.py` | item 10 "done when" | `results.jsonl`, `results.manifest.json`, `eval/` | pipeline passes; no model answers |
 | `2026-11-29_finqa_r1_input` | Nov 29 | FinQA R1 pool from the official test and dev files: exclusion, scope rule, strata, gold audit | D18; F23 | `program_inconsistent_golds.csv` (72), `summary.json`, `report.md`, `manifest.json` | R1 input built (third build; the first two are in `archive/superseded/`, L-2026-11-29-21) |
 | `2026-11-29_finqa_r1_mock_10` | Nov 29 | `--mock` run on the first 10 in-scope FinQA R1 items: 5 systems × 2 families (80 rows), BM25 top-8, exclusion list, then `evaluate_confab_outputs.py` | check the R1 file end to end | `results.jsonl`, `results.manifest.json`, `eval/` | pipeline passes; no model answers |
+| `2026-12-05_r1_model_screen` | Dec 5 | Exploratory screen of the replacement models on 30 used FinQA dev items: primary, cross-family, w2s and ultra families, BM25 top-8; selection rule written before the run | choose the R1 models without touching R1 items (D21) | `report.md`, `screen_*.jsonl`, `eval_*/`, `screen_scores.txt` | both primary models eligible; the new personas split on 1–3 of 30 items |
 | `2026-11-29_e7_gold_noise` | Nov 29 | E7: Stage A FinQA events and persona judgments on golds that disagree with their own program; fragility without them | Axis C; reviewer question "is it just label noise?" | `gold_consistency_by_arm.csv`, `inconsistent_items.csv`, `robustness_without_gold_noise.csv`, `report.md` | F24 (second run; the first, without the robustness table, is in `archive/superseded/`) |
 
 **Naming for new runs.** Use `runs/YYYY-MM-DD_<stage>_<what>/`, for example `2026-11-29_e1_policy_bounds`. Each folder holds a `report.md` (what, how, results), a `manifest.json` (command, input and code SHA-256, git commit and dirty flag, seed), and the CSV or JSONL outputs. The analysis script and the audit builder refuse a non-empty output folder. Model runs write `<results stem>.manifest.json` next to their results.
@@ -1032,6 +1064,7 @@ These are the changes to CONFAB, in build order. Nothing in the frozen pipeline 
 | 11 | Real confidence (paid runs) | verbalized confidence has 6–11 values (D2) | token log-probabilities if NIM exposes them; otherwise agreement across 5 samples at temperature 0.7 | runner | captured in R1 | 4 h |
 | 12 | Format-only control (paid, optional) | arbitration might "rescue" by re-emitting the JSON contract (the format confound found in Statistical Scouting) | the arbitrator re-emits the contract without being asked to decide again; compare flip rates | runner prompt variant | flip rate reported | 2 h + runs |
 | 13 | Deterministic arithmetic probe for agree-but-wrong items | agreement signals cannot see them (G7) | recompute the formula from the quoted operands, in the spirit of Program of Thoughts and FinBalance's ledger replay | `confab/formula_engine.py` (exists) | probe flags reported on the slice (E6) | 3 h |
+| 15 | R1 amendment support | the June models were retired (D21); dead keys and cache gaps would have damaged R1 (D22) | per-family `request_extra`, `request_extra_by_role` and `decoding_overrides` in the config; `--cross_family_pair`; `self_consistency_k5`; `summarize_logprobs` on every completion; key pool disables 401/403 keys; cache keeps log-probabilities. June payloads, cache keys and run keys are unchanged | `scripts/confab_lib.py`, `scripts/run_confab_experiment.py`, `confab/keypool.py`, `configs/r1_v1_1_config.json` | 19 tests in `tests/test_r1_amendment.py`; the screen runs with 0 failed calls | 3 h |
 | 14 | FinQA R1 input and gold audit | confirmation needs the untouched FinQA items in the runner's format, and only items the frozen grader can score (D18) | normalize the official test and dev files; drop excluded ids; scope = gold accepted as written and in canonical form; flag retrieval-inspected and program-inconsistent golds | `scripts/prepare_public_data.py --dataset finqa_r1`; `gold_audit` in `confab/targets.py` | mock run on 10 R1 items works | 3 h |
 
 **Status on 2026-11-29.**
@@ -1048,7 +1081,8 @@ These are the changes to CONFAB, in build order. Nothing in the frozen pipeline 
 - **Done (item 14, 2026-11-29):** `build_finqa_r1` in `scripts/prepare_public_data.py`.
   - *Pool:* 1,178 untouched items, 1,158 in scope. Rows are the unmodified output of `normalize_finqa`, the June normalizer: the June test copy equals the normalization of the official test file row for row, and the June dev copy (`runs/2026-06-11_v7_clean_certification/data/finqa_dev_norm.jsonl`) equals that of the dev file.
   - *Checks:* the R1 mock run passes (80 rows, 10 test items, top-k 8 recorded, evidence only from retrieved chunks, both persona evaluations on all 60 exhaustive rows, `confab/targets.py` builds 20 items in 10 filing clusters). The runner's exclusion guard accepts the file.
-- **With R1:** items 11 and 12.
+- **Done (items 11 and 15, 2026-12-05):** log-probabilities on every call and in the cache; sample agreement through `self_consistency_k5`; the amendment runner support (item 15).
+- **With R1:** item 12 (optional).
 
 ### 8.2 What stays frozen
 
@@ -1068,7 +1102,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 | 0 | Nov 29 | none | E0 | [x] |
 | 1 | Nov 29 – Dec 4 | none | build section 8 items 1–10 and 14; E1–E7 on Stage A rows (exploratory); freeze section 6 | [x] code and E1–E6 (Nov 29); [x] TAT-QA download, adapter and mock run (Nov 29); [x] FinQA R1 input, gold audit, mock run and E7 (Nov 29); [x] scope approval, commit and `prereg-v1` tag (Nov 29) |
 | 2 | Dec 1 – Dec 17 | none (human) | A1 pilot audit (30 pairs); A2 main paired audit (about 250 pairs + 60 overlap) | [ ] |
-| 3 | Dec 4 – Dec 10 | **paid, needs approval** | R1 confirmation runs; R2 repeated verdicts (optional); R3 RouterBench (stretch) | [ ] |
+| 3 | Dec 4 – Dec 10 | free NIM tier (approved 2026-12-05) | R1 confirmation runs; R2 repeated verdicts (optional); R3 RouterBench (stretch) | [x] models retired → amendment `prereg-v1.1`, screen (Dec 5); [ ] R1 running (Dec 5) |
 | 4 | Dec 11 – Dec 17 | none | C1 confirmatory analysis; **go / no-go on Dec 14**; H3 and H5 when A2 ends | [ ] |
 | 5 | Dec 14 – Jan 4 | none | writing, figures, release, submission | [ ] |
 
@@ -1228,9 +1262,10 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 
 **R1. Confirmation runs.**
 - *What:*
-  - *Data and arms:* the 1,158 in-scope untouched FinQA items (F19, F23) and the 1,018 in-scope TAT-QA dev questions (F21), with Llama and Qwen same-family arms and the cross-family arm.
+  - *Data and arms:* the 1,158 in-scope untouched FinQA items (F19, F23) and the 1,018 in-scope TAT-QA dev questions (F21), with the `nemotron` and `minimax` same-family arms (Amendment 1; they replace Llama and Qwen) and the cross-family arm. Secondary: the `w2s` arm and the `ultra` single model.
   - *Exhaustive:* both personas and the arbitrator on every item, plus the single-model baseline.
-  - *Confidence:* real confidence (section 8 item 11).
+  - *Confidence:* real confidence (section 8 item 11): token log-probabilities on every call, and 5-sample agreement from `self_consistency_k5`.
+  - *Commands:* section 0.5 ("R1, primary and cross-family arms"; "R1, secondary arms"). Three processes per dataset; `--resume` makes a restart safe; the response cache makes it free.
   - *Size:* about 5,500 runs, about 80 model-hours, about 7 hours wall-clock with 16 workers. This is the earlier 7,600 / 110 estimate scaled by the smaller pool (2,176 of 2,998 items).
   - *Retrieval, as in June:* `--evidence_regime retrieved_bm25 --retriever_top_k 8`. The June rows record `retriever_top_k_requested: 8`; the archived Kaggle runbook's `6` is stale. Always pass `--exclusion_list D:\emnlp_indus\data\derived\used_item_ids.csv`.
   - *Inputs:* TAT-QA `data/derived/tatqa_dev_numeric.jsonl` (`--split dev`); FinQA `data/derived/finqa_r1_in_scope.jsonl` (each row carries its own split, test or dev). Both passed a 10-item mock run.
@@ -1486,6 +1521,69 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-05-04 · Runner fixes before R1: dead keys and lost log-probabilities  [fix]
+- **What:** two bugs, found by the probe and the screen, fixed before R1 (D22).
+- **Where:** `confab/keypool.py` (`KeyPool.report`, `acquire`, `n_usable`; `ResponseCache.put`), `scripts/confab_lib.py` (`NimClient.chat`), `tests/test_r1_amendment.py`.
+- **How:**
+  - A 401 or 403 now disables the key for the rest of the run. The client moves the request to another key without spending a retry, up to the pool size. With one key and no pool, the June behaviour is unchanged (one call, then failure).
+  - `ResponseCache.put` keeps `logprobs` when present. June cache lines have no such field and are unchanged.
+- **Why:** with 18 of 24 keys rejected, about 3 in 4 R1 calls would have failed, because a 403 had no cooldown and no retry. In the screen, all 33 response-cache hits lacked log-probabilities. Persona A is reused by `single_rag` through the cache, so a large share of persona answers would have lost the confidence signal that item 11 registers.
+- **Result:** 260 tests pass. In the screen, the 18 dead keys were each hit once, disabled, and their requests rerouted; 0 calls failed.
+
+### L-2026-12-05-03 · Amendment `prereg-v1.1`: replacement models, strong baselines, screen  [decision, run]
+- **What:** section 6 amended (Amendment 1) because the June persona models are retired (D21). The two family slots move to `nemotron` (Nemotron-3.5-Super-120B) and `minimax` (MiniMax-M3.1-flash). Added, all outside the decision rule: the policy `s8b_logprob`, the `w2s` arm (Lightning-30B → Ultra-550B), the `ultra` single model, self-consistency k = 5, and offline confidence cascades. Committed, tagged `prereg-v1.1` and pushed before any R1 call.
+- **Where:** `CONFAB_MASTER.md` sections 6, 7.2, 8.1 (item 15) and 9.5; `configs/r1_v1_1_config.json`; `runs/2026-12-05_r1_model_screen/`.
+- **How:**
+  - The candidates came from the live NIM catalog (L-2026-12-05-02).
+  - A selection rule was written into the screen's `report.md` before the run: schema validity, error rate, latency, log-probabilities; never accuracy.
+  - The screen used 30 seeded FinQA official-dev items from the June test-500. They are on the exclusion list and none is in R1. Scoring used the frozen evaluator and `confab/targets.py`.
+- **Why these baselines.** The obvious objection to a fragility paper is "your systems are weak". The answer is to add the strongest systems available and test whether fragility survives them:
+  - the frontier model alone (the "just call the big model" baseline of RouteLLM, Ong et al., 2024);
+  - a weak→strong cascade, the deployment pattern of FrugalGPT (Chen et al., 2023) and AutoMix (Aggarwal et al., 2024);
+  - self-consistency at k = 5 (Wang et al., 2023), which Smit et al. (2024) found to match multi-agent debate;
+  - log-probability confidence, which removes the ties that drive H2 by construction. Registering it as an extra policy measures how much a real confidence signal narrows the Prop. 2 interval.
+- **Result (screen):**
+  - Every model ran the frozen pipeline with 0 failed calls and 30/30 schema-valid finals.
+  - Supported accuracy on the 30 items: single nemotron 26, minimax 23, ultra 24, lightning 10.
+  - The primary personas split on 3 (nemotron) and 1 (minimax) of 30 items; S8b ties are 25 and 20 of 30.
+  - The w2s arm rescues 14 of 30.
+  - One deviation from the screen rule: the Ultra arbitrator's median latency is 63.2 s against a 60 s limit. It is kept, because the limit was set for throughput and throughput does not bind.
+- **Meaning:** the replacement is clean, and every choice was fixed before R1. The big change is scientific: strong 2026 personas disagree far less, so Prop. 3 predicts less policy fragility in the primary arms. H2 may fail on R1 for a reason the theory explains. The `w2s` arm is where a modern cascade's events live. Nothing from n = 30 is a result.
+
+### L-2026-12-05-02 · NVIDIA keys and model catalog probed: 6 of 24 keys work; June models retired  [run]
+- **What:** a health check of every key, and the live NIM catalog. Every probe used throwaway arithmetic prompts and no dataset item.
+- **Where:** scratch scripts (not kept); results summarized here and in D15, D21.
+- **How:**
+  - Keys were loaded in-process from the secrets file with `load_api_keys(key_file=...)`; only labels and HTTP status were printed.
+  - Each key was probed with a 1-token call to a served model.
+  - The catalog came from the public `/v1/models` endpoint (31 models). Each candidate was then called in plain, `json_object` and log-probability modes, and with thinking toggles.
+  - A burst test sent 120 calls over the 6 live keys.
+- **Result:**
+  - **Keys:** 6 of 24 work (labels `keyfile_6–8`, `keyfile_21–23` in local logs only); 18 return 403 "Authorization failed".
+  - **Retired models:** `meta/llama-3.3-70b-instruct` (end of life 2026-08-26), `qwen/qwen3-next-80b-a3b-instruct` (2026-07-27) and `meta/llama-3.1-8b-instruct` all return 410 Gone.
+  - **Usable:** the Nemotron family (Super-120B, Ultra-550B, Lightning-30B, Nano-Omni-30B, Bolt-e4b) and MiniMax-M3.1-flash. All are fast, and all but Bolt return log-probabilities.
+  - **Too slow or unstable:** GLM-5.3-flash (about 150 s per call), Inkling-2 (120–170 s), Mistral-Large-4 (35–63 s, timeouts), Kimi-K3.1 (503 overload, no log-probabilities). Step-5 is a preview, so its end-of-life risk is high.
+  - **Thinking:** `chat_template_kwargs.enable_thinking = false` turns reasoning off on every Nemotron model. Without it, the frozen `max_tokens = 1024` is spent on reasoning and the answer comes back empty.
+  - **Throughput:** 120/120 HTTP 200 in 1.9 s; no rate limit was visible.
+- **Meaning:** R1 as frozen cannot run (D21). The keys are enough. Thinking must be controlled explicitly, or the frozen decoding breaks.
+
+### L-2026-12-05-01 · Code and workspace published on GitHub  [decision]
+- **What:** at Pushkar's request ("put all there except the nvidia keys file"), the code repository and the workspace were published to the public repository github.com/pushkar1887/arbitrator_arr-.
+- **Where:**
+  - branch `master` = `confab/confab_26` (commit `cefc89f`, tag `prereg-v1`);
+  - branch `workspace` = a byte-exact snapshot of `D:\emnlp_indus` (1,179 files, 1.02 GB);
+  - release `workspace-large-files-v1` = the 9 files over 50 MB, gzip, with `LARGE_FILES.tsv` (path, bytes, SHA-256 of the original, asset name).
+- **How:**
+  - Before the push, the full git history and the whole workspace were scanned for key patterns (`nvapi-`, `hf_`, `ghp_`, `sk-`, AWS, private keys, Kaggle keys): 0 hits.
+  - The workspace branch is built from a separate git directory with `core.autocrlf = false` and `* -text`, so every file keeps its bytes and the pinned SHA-256 values hold on checkout.
+  - The workspace commits use the GitHub no-reply e-mail address.
+- **Held back, on purpose:**
+  - the keys file (outside the workspace; never committed);
+  - 35 third-party PDFs in `literature/pdfs/` (copyright; the notes are published);
+  - `runs/2026-11-29_a1_audit_pilot_sheet/audit_key.csv` (publishing it would break the blinding of the open A1 audit);
+  - the December runs in progress (pushed when finished).
+- **Meaning:** `prereg-v1` now has a public timestamp, and `prereg-v1.1` gets one before R1. Note: the three June-to-November commits on `master` carry Pushkar's personal e-mail address in their author field.
 
 ### L-2026-11-29-23 · Pre-registration frozen: scopes approved, repository committed, tag `prereg-v1`  [decision]
 - **What:** Pushkar approved both scope decisions (L-2026-11-29-20: TAT-QA 1,018 numeric dev questions, test sealed; L-2026-11-29-22: FinQA 1,158 in-scope untouched items). The repository was then committed on `master`, with section 6 as it stands, and given the annotated tag `prereg-v1`. Nothing was pushed.

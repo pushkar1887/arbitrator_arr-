@@ -52,6 +52,7 @@ class KeyPool:
                 "consecutive_errors": 0,
                 "requests": 0,
                 "errors": 0,
+                "disabled": False,
             }
             for name, _ in keys
         }
@@ -69,10 +70,12 @@ class KeyPool:
             with self._lock:
                 now = time.time()
                 n = len(self._keys)
+                if all(st["disabled"] for st in self._state.values()):
+                    raise RuntimeError("KeyPool: every key was rejected by the endpoint (HTTP 401/403)")
                 for offset in range(n):
                     name, secret = self._keys[(self._cursor + offset) % n]
                     state = self._state[name]
-                    if state["cooldown_until"] > now:
+                    if state["disabled"] or state["cooldown_until"] > now:
                         continue
                     self._refill(state, now)
                     if state["tokens"] >= 1.0:
@@ -94,12 +97,20 @@ class KeyPool:
                 return
             state["errors"] += 1
             state["consecutive_errors"] += 1
+            if status in (401, 403):
+                # A rejected key (revoked or expired) never recovers within a run.
+                state["disabled"] = True
+                return
             if status in (429, 500, 502, 503, 504) or status is None:
                 backoff = min(
                     self._cooldown_max,
                     self._cooldown_base * (2 ** (state["consecutive_errors"] - 1)),
                 )
                 state["cooldown_until"] = time.time() + backoff * (1.0 + random.random() * 0.25)
+
+    def n_usable(self) -> int:
+        with self._lock:
+            return sum(1 for st in self._state.values() if not st["disabled"])
 
     def ledger(self) -> dict[str, dict[str, Any]]:
         """Per-key health snapshot. Local debugging only - never a paper artifact."""
@@ -110,6 +121,7 @@ class KeyPool:
                     "requests": state["requests"],
                     "errors": state["errors"],
                     "cooling_down": state["cooldown_until"] > now,
+                    "disabled": state["disabled"],
                 }
                 for name, state in self._state.items()
             }
@@ -182,6 +194,9 @@ class ResponseCache:
                 "gen_mode",
             )
         }
+        if response.get("logprobs") is not None:
+            # Token log-probability summary (R1 amendment); absent from June caches.
+            slim["logprobs"] = response["logprobs"]
         with self._lock:
             if key in self._mem:
                 return

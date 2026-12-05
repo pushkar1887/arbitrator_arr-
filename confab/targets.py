@@ -83,9 +83,28 @@ def item_from_output(row: Mapping[str, Any], arm: str, cluster: str) -> Item:
         evals={"v3.2": {"answer_a": row.get("answer_a_eval"), "answer_b": row.get("answer_b_eval"),
                         "final_answer": row.get("final_eval")}},
         frozen_source=source, frozen_rule=rule,
+        features=persona_logprobs(row),
         context={"gold": row.get("gold_answer", ""), "question": row.get("question", ""),
                  "evidence": evidence_items(row)},
     )
+
+
+def persona_logprobs(row: Mapping[str, Any]) -> dict[str, float | None]:
+    """Mean token log-probability over each persona's ``answer`` string (R1 amendment).
+
+    The arbitrated runner logs the persona calls first, A then B, both with role
+    ``answerer``. Rows without log-probabilities (all June and Stage A rows) give None.
+    """
+    calls = [c for c in (row.get("calls") or []) if isinstance(c, Mapping)]
+    persona = [c for c in calls[:2] if c.get("role") == "answerer"]
+    out: dict[str, float | None] = {"lp_answer_a": None, "lp_answer_b": None}
+    if len(persona) != 2:
+        return out
+    for key, call in zip(("lp_answer_a", "lp_answer_b"), persona):
+        lp = call.get("logprobs") if isinstance(call.get("logprobs"), Mapping) else None
+        if lp and lp.get("answer_mean") is not None:
+            out[key] = float(lp["answer_mean"])
+    return out
 
 
 # ------------------------------------------------------------------------- graders
@@ -343,6 +362,24 @@ def _after_evidence_rules(item: Item, keyfn: Callable[[Item, str], tuple]) -> st
     return item.frozen_source
 
 
+def _s8b_logprob(item: Item, g: "Grader") -> str:
+    """Registered in Amendment 1 (prereg-v1.1): S8b with the persona's mean answer-span
+    token log-probability in place of verbalized confidence.
+
+    Rules 0-2 (non-abstaining, schema-valid, evidence-supported) as logged; then the
+    higher log-probability; exact equality -> answer A. If either persona lacks a
+    log-probability, the frozen choice stands (so June rows are unchanged).
+    """
+    if item.frozen_rule in EVIDENCE_RULES:
+        return item.frozen_source
+    la, lb = item.features.get("lp_answer_a"), item.features.get("lp_answer_b")
+    if la is None or lb is None:
+        return item.frozen_source
+    if la != lb:
+        return "answer_a" if la > lb else "answer_b"
+    return "answer_a"
+
+
 def _evidence_key(item: Item, src: str) -> tuple:
     ev = item.evals["v3.2"].get(src) or {}
     ans = item.answers.get(src) or {}
@@ -394,6 +431,8 @@ POLICIES: dict[str, Policy] = {
                "S8b rules 0-2, then higher evidence claim coverage, then operand quote rate"),
         Policy("calc_first", lambda it, g: _after_evidence_rules(it, _calc_key), False,
                "S8b rules 0-2, then calculation-consistent, then operand quote rate"),
+        Policy("s8b_logprob", _s8b_logprob, False,
+               "S8b rules 0-2, then higher answer-span mean token log-probability, then A (Amendment 1)"),
         Policy("oracle", _oracle, True, "a correct persona answer whenever one exists (upper bound)"),
         Policy("anti_oracle", _anti_oracle, True, "a wrong persona answer whenever one exists (lower bound)"),
     )

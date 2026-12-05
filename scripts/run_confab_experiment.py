@@ -147,6 +147,7 @@ def build_run_tasks(
     force_ab_order: str | None,
     config_hash: str,
     done: set[str],
+    cross_family_pair: tuple[str, str] = ("llama", "qwen"),
 ) -> list[dict[str, Any]]:
     tasks: list[dict[str, Any]] = []
     for raw_instance in rows:
@@ -158,10 +159,10 @@ def build_run_tasks(
                 # Cross-family pairs llama+qwen as the two answerers; one task per
                 # instance, not one per family. (full_arbitration variant always
                 # arbitrates; confab variant gates.)
-                target_families = ["llama"]
+                target_families = [cross_family_pair[0]]
             for family in target_families:
                 family_label = (
-                    f"llama+qwen|arb={cross_arbitrator_family}"
+                    f"{cross_family_pair[0]}+{cross_family_pair[1]}|arb={cross_arbitrator_family}"
                     if cross_family_system
                     else family
                 )
@@ -194,6 +195,18 @@ def build_run_tasks(
 
 def get_family_model(config: dict[str, Any], family: str, role: str) -> str:
     return str(config["model_families"][family][f"{role}_model"])
+
+
+def family_request_extra(config: dict[str, Any], family: str, role: str) -> dict[str, Any] | None:
+    """Fixed request fields for one family and role (R1 amendment, prereg-v1.1).
+
+    model_families.<family>.request_extra applies to every role, and
+    request_extra_by_role.<role> is merged over it. Absent in the June configs,
+    so June payloads and cache keys are unchanged."""
+    family_cfg = (config.get("model_families") or {}).get(family) or {}
+    merged = dict(family_cfg.get("request_extra") or {})
+    merged.update((family_cfg.get("request_extra_by_role") or {}).get(role) or {})
+    return merged or None
 
 
 def decoding(config: dict[str, Any], role: str) -> dict[str, Any]:
@@ -304,6 +317,8 @@ def call_json(
         )
         return obj, call, warning
     settings = get_decoding_config(config, role)
+    request_extra = family_request_extra(config, family, role)
+    settings.update(((config.get("model_families") or {}).get(family) or {}).get("decoding_overrides", {}).get(role) or {})
     # Ladder resolution: per-family override > run-level config > default.
     # Needed because NIM guided_json latency differs wildly by endpoint
     # (qwen3-next-80b measured ~9-100x slower than llama-3.3-70b under
@@ -323,6 +338,7 @@ def call_json(
         top_p=float(settings.get("top_p", 1.0)),
         max_tokens=int(settings.get("max_tokens", 1400)),
         gen_modes=gen_modes,
+        request_extra=request_extra,
     )
     call.update(
         {
@@ -366,6 +382,7 @@ def call_json(
             top_p=1.0,
             max_tokens=int(settings.get("max_tokens", 1400)),
             gen_modes=gen_modes,
+            request_extra=request_extra,
         )
         repair_call.update(
             {
@@ -555,13 +572,17 @@ def run_self_consistency(
     instance: dict[str, Any],
     family: str,
     mock: bool,
+    k: int | None = None,
+    system_name: str = "self_consistency_k3",
 ) -> dict[str, Any]:
     """self_consistency_k3 (v6 delta 9): k samples at temperature 0.7, majority
-    vote on value_base. The MAD-vs-self-consistency baseline (Smit et al. 2024)."""
+    vote on value_base. The MAD-vs-self-consistency baseline (Smit et al. 2024).
+    k and system_name default to the June behaviour (k from the config)."""
     evidence = select_evidence(instance, config)
     bind_active_evidence(instance, evidence)
     model = get_family_model(config, family, "answerer")
-    k = int((config.get("self_consistency") or {}).get("k", 3))
+    if k is None:
+        k = int((config.get("self_consistency") or {}).get("k", 3))
     samples: list[dict[str, Any]] = []
     calls: list[dict[str, Any]] = []
     warning = None
@@ -581,7 +602,7 @@ def run_self_consistency(
             mock=mock,
             instance=instance,
             family=family,
-            system="self_consistency_k3",
+            system=system_name,
         )
         samples.append(answer)
         calls.append(call)
@@ -589,7 +610,7 @@ def run_self_consistency(
     final, vote_diag = majority_vote(samples, evidence, str(instance.get("question", "")))
     record = finalize_record(
         instance,
-        "self_consistency_k3",
+        system_name,
         family,
         evidence,
         calls,
@@ -908,6 +929,7 @@ def run_task(
     random_escalation_rate: float | None,
     force_ab_order: str | None,
     cross_arbitrator_family: str,
+    cross_family_pair: tuple[str, str] = ("llama", "qwen"),
 ) -> dict[str, Any]:
     instance = copy.deepcopy(task["instance"])
     system = str(task["system"])
@@ -927,6 +949,10 @@ def run_task(
             rec = run_self_check(client, config, instance, family, mock)
         elif system == "self_consistency_k3":
             rec = run_self_consistency(client, config, instance, family, mock)
+        elif system == "self_consistency_k5":
+            # R1 amendment (prereg-v1.1): k = 5 samples at the June temperature;
+            # also the sample-agreement confidence of section 8 item 11.
+            rec = run_self_consistency(client, config, instance, family, mock, k=5, system_name="self_consistency_k5")
         elif system in {"full_arbitration", "confab", "confidence_only_routing"}:
             rec = run_arbitrated(
                 client,
@@ -958,11 +984,11 @@ def run_task(
                 client,
                 config,
                 instance,
-                "llama",
+                cross_family_pair[0],
                 system,
                 threshold_profile,
                 mock,
-                answer_family_b="qwen",
+                answer_family_b=cross_family_pair[1],
                 arbitrator_family=cross_arbitrator_family,
                 force_ab_order=force_ab_order,
             )
@@ -1096,7 +1122,16 @@ def main() -> None:
     parser.add_argument("--systems", default="single_rag,self_check,self_consistency_k3,confidence_only_routing,full_arbitration,random_budget_matched,confab,cross_family_confab")
     parser.add_argument("--families", default="llama,qwen")
     parser.add_argument("--threshold_profile", default="balanced")
-    parser.add_argument("--cross_arbitrator_family", default="llama", choices=["llama", "qwen"])
+    parser.add_argument(
+        "--cross_arbitrator_family",
+        default="llama",
+        help="family whose arbitrator_model arbitrates the cross-family systems (must be in the config)",
+    )
+    parser.add_argument(
+        "--cross_family_pair",
+        default="llama,qwen",
+        help="answerer families A,B of the cross-family systems (R1 amendment; June default llama,qwen)",
+    )
     parser.add_argument(
         "--force_ab_order",
         default=None,
@@ -1165,6 +1200,16 @@ def main() -> None:
             family_cfg.pop("gen_mode_ladder", None)
     systems = [s.strip() for s in args.systems.split(",") if s.strip()]
     families = [f.strip() for f in args.families.split(",") if f.strip()]
+    cross_family_pair = tuple(f.strip() for f in args.cross_family_pair.split(",") if f.strip())
+    if len(cross_family_pair) != 2:
+        raise SystemExit("--cross_family_pair needs exactly two families, e.g. llama,qwen")
+    known_families = set((config.get("model_families") or {}).keys())
+    needed = set(families) | {args.cross_arbitrator_family}
+    if any(s in {"cross_family_confab", "cross_family_full_arbitration"} for s in systems):
+        needed |= set(cross_family_pair)
+    unknown = sorted(needed - known_families)
+    if unknown:
+        raise SystemExit(f"families {unknown} are not in the config's model_families {sorted(known_families)}")
     config["runtime"] = {
         "protocol_version": args.protocol_version,
         "split": args.split,
@@ -1174,6 +1219,9 @@ def main() -> None:
         "systems": systems,
         "families": families,
     }
+    if cross_family_pair != ("llama", "qwen"):
+        # Only recorded when non-default, so June config hashes are reproducible.
+        config["runtime"]["cross_family_pair"] = list(cross_family_pair)
     gate_file = (config.get("gate") or {}).get("file")
     if gate_file:
         from confab.gating import LogisticGate
@@ -1226,6 +1274,7 @@ def main() -> None:
         force_ab_order=args.force_ab_order,
         config_hash=config_hash,
         done=done,
+        cross_family_pair=cross_family_pair,
     )
     write_lock = threading.Lock()
 
@@ -1244,6 +1293,7 @@ def main() -> None:
         "random_escalation_rate": args.random_escalation_rate,
         "force_ab_order": args.force_ab_order,
         "cross_arbitrator_family": args.cross_arbitrator_family,
+        "cross_family_pair": cross_family_pair,
     }
     workers = max(1, int(args.workers))
     if workers == 1 or len(tasks) <= 1:
