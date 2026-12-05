@@ -345,3 +345,21 @@ class TaskOrderTests(unittest.TestCase):
         self.assertEqual([t["system"] for t in inst][:2], ["full_arbitration", "single_rag"])
         self.assertEqual([t["system"] for t in sysm][:3], ["full_arbitration"] * 3)
         self.assertEqual(sorted(t["run_key"] for t in inst), sorted(t["run_key"] for t in sysm))
+
+
+class FinalizeRunTests(unittest.TestCase):
+    def test_latest_clean_row_per_key(self) -> None:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from finalize_run import finalize
+
+        rows = [
+            {"run_key": "a", "v": 1, "calls": [{"ok": False}]},
+            {"run_key": "b", "v": 1, "calls": [{"ok": True}]},
+            {"run_key": "a", "v": 2, "calls": [{"ok": True}]},
+            {"run_key": "c", "v": 1, "error": "x"},
+            {"run_key": "a", "v": 3, "calls": [{"ok": False}]},
+        ]
+        out, summary = finalize(rows)
+        self.assertEqual([(r["run_key"], r["v"]) for r in out], [("a", 2), ("b", 1), ("c", 1)])
+        self.assertEqual(summary["keys_with_repeats"], 1)
+        self.assertEqual(summary["keys_still_failed"], ["c"])
