@@ -5,7 +5,7 @@ updated: 2026-12-05
 status: main-track study of escalation-target fragility; Stage 1 done (E1-E7 exploratory); pre-registration frozen at tag prereg-v1 (2026-11-29) and amended at prereg-v1.1 (2026-12-05) because the June models were retired; R1 launched 2026-12-05
 target: ARR January 2027 cycle (deadline 2027-01-04), then ACL 2027
 next_decision: go / no-go on 2026-12-14 (rule in section 6.3)
-tests: 262 passing
+tests: 264 passing
 api_calls_since_june: 2026-12-05 (free NVIDIA NIM tier): key and catalog probes, a 30-item screen on used items, then R1
 repository: github.com/pushkar1887/arbitrator_arr- (public; code on master, workspace on branch workspace)
 ---
@@ -120,17 +120,18 @@ Secrets live in `C:\Users\PUSHKAR\.secrets\confab\`, outside the workspace. Neve
 
 | Task | Command |
 |---|---|
-| Run all tests (262, about 6 s) | `python -m pytest -q` |
+| Run all tests (264, about 6 s) | `python -m pytest -q` |
 | Normalize TAT-QA (refuses to overwrite) and self-check the golds against the frozen grader | `python -I scripts/prepare_public_data.py --dataset tatqa --split dev --input D:\emnlp_indus\data\raw\tatqa\tatqa_dataset_dev.json --out <all.jsonl> --out_in_scope <numeric.jsonl> --self_check_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Build the FinQA R1 input (untouched items, gold audit; refuses to overwrite) | `python -I scripts/prepare_public_data.py --dataset finqa_r1 --input D:\emnlp_indus\confab\confab_26\artifacts\pilot_v1\results_zip_eval_run\official_data\finqa_test.json --dev_input D:\emnlp_indus\data\raw\finqa\dataset\dev.json --exclusion_list D:\emnlp_indus\data\derived\used_item_ids.csv --retrieval_inspected D:\emnlp_indus\data\derived\retrieval_inspected_ids.csv --out <untouched.jsonl> --out_in_scope <in_scope.jsonl> --strata_out <strata.csv> --self_check_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Mock run (no API calls) | `python scripts/run_confab_experiment.py --config configs/confab_pilot_config.json --input data/smoke/smoke_financebench.jsonl --out outputs/smoke/results.jsonl --systems single_rag,full_arbitration,confab --families qwen --threshold_profile balanced --evidence_regime oracle_gold --protocol_version smoke --mock --limit 3` |
 | Evaluate a run | `python scripts/evaluate_confab_outputs.py --input <results.jsonl> --out_dir <dir>` |
-| R1, primary and cross-family arms (one dataset; TAT-QA: `--input D:/emnlp_indus/data/derived/tatqa_dev_numeric.jsonl --split dev`) | `python -I scripts/run_confab_experiment.py --config configs/r1_v1_1_config.json --input D:/emnlp_indus/data/derived/finqa_r1_in_scope.jsonl --out D:/emnlp_indus/runs/<date>_r1_finqa_untouched/results_primary.jsonl --systems single_rag,self_check,self_consistency_k5,confidence_only_routing,full_arbitration,random_budget_matched,confab,cross_family_confab,cross_family_full_arbitration --families nemotron,minimax --cross_family_pair nemotron,minimax --cross_arbitrator_family nemotron --threshold_profile balanced --evidence_regime retrieved_bm25 --retriever_top_k 8 --protocol_version r1_v1_1 --split test --exclusion_list D:/emnlp_indus/data/derived/used_item_ids.csv --api_key_file C:/Users/PUSHKAR/.secrets/confab/nvidia_keys.txt --key_rpm 600 --workers 32 --resume` |
-| R1, secondary arms | the same with `--out .../results_w2s.jsonl --systems single_rag,full_arbitration --families w2s --cross_arbitrator_family w2s --workers 24`, and `--out .../results_ultra.jsonl --systems single_rag --families ultra --cross_arbitrator_family ultra --workers 16` |
+| R1, primary and cross-family arms (one dataset; TAT-QA: `--input D:/emnlp_indus/data/derived/tatqa_dev_numeric.jsonl --split dev`) | `python -I scripts/run_confab_experiment.py --config configs/r1_v1_1_config.json --input D:/emnlp_indus/data/derived/finqa_r1_in_scope.jsonl --out D:/emnlp_indus/runs/<date>_r1_finqa_untouched/results_primary.jsonl --systems full_arbitration,single_rag,confidence_only_routing,random_budget_matched,confab,cross_family_full_arbitration,cross_family_confab,self_check,self_consistency_k5 --task_order system_major --families nemotron,minimax --cross_family_pair nemotron,minimax --cross_arbitrator_family nemotron --threshold_profile balanced --evidence_regime retrieved_bm25 --retriever_top_k 8 --protocol_version r1_v1_1 --split test --exclusion_list D:/emnlp_indus/data/derived/used_item_ids.csv --api_key_file C:/Users/PUSHKAR/.secrets/confab/nvidia_keys.txt --key_rpm 600 --workers 64 --resume --retry_failed` |
+| R1, secondary arms | the same without `--task_order`, with `--out .../results_w2s.jsonl --systems single_rag,full_arbitration --families w2s --cross_arbitrator_family w2s --workers 24`, and `--out .../results_ultra.jsonl --systems single_rag --families ultra --cross_arbitrator_family ultra --workers 16` |
 | E0 fragility analysis | `python -I scripts/analyze_target_fragility.py --stage_a_dir D:\emnlp_indus\runs\2026-09-06_stage_a_repair --out_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Stage 1 analyses (E1, E2, E3, E4, E4b, E5, E6, E7) | the same command with `--analysis e1` (… `e7`); options `--n_boot 2000 --n_sim 2000 --seed 13`. E4 and E4b take about 20 minutes, the others under a minute |
 | Build a paired audit sheet | `python -I scripts/build_paired_audit.py --source <run folder with eval_*/rescored_results.jsonl> --n 250 --overlap 60 --out_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<batch>_sheet` |
 | Rebuild the exclusion list (refuses to overwrite; write a new dated file) | `python -I tools/build_exclusion_list.py --workspace D:\emnlp_indus --out_used data/derived/used_item_ids_<date>.csv --out_retrieval data/derived/retrieval_inspected_ids_<date>.csv` |
+| Collapse a resumed run to one row per run key (latest clean row; writes `<stem>.final.jsonl`, refuses to overwrite) | `python -I tools/finalize_run.py <results.jsonl> ...`, then evaluate the `.final.jsonl` |
 | Check the 6 pinned Stage A input hashes | `python -I tools/restructure_workspace.py --verify-only` |
 | Rebuild the verbatim archive (after any new `.md` anywhere) | `python -I tools/build_master_doc.py --workspace D:\emnlp_indus` |
 | Undo the 2026-11-29 restructure | `python -I tools/restructure_workspace.py --undo D:\emnlp_indus\archive\restructure\restructure_20261129_001128.jsonl` |
@@ -1521,6 +1522,20 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-05-05 · R1 launched; primary arms restarted in system-major order  [run, fix]
+- **What:** R1 started at 19:24 IST as six processes: FinQA and TAT-QA × {primary + cross-family, `w2s`, `ultra`}.
+  - At 19:29 the two primary processes were stopped and resumed with `--task_order system_major`, 64 workers and `--resume --retry_failed`.
+  - The secondary processes were left running.
+- **Where:** `runs/2026-12-05_r1_finqa_untouched/` and `runs/2026-12-05_r1_tatqa_dev/`: `results_{primary,w2s,ultra}.jsonl`, logs, response caches, one manifest per invocation (the resume manifest is timestamped). Code: `--task_order` in `scripts/run_confab_experiment.py`, `tools/finalize_run.py` (new).
+- **How:** the commands are in section 0.5. After the stop, every line of the results and cache files was checked: all parse and end in a newline, so nothing was truncated. The resume skipped the 62 clean FinQA keys and re-queued the one row hit by HTTP 429.
+- **Why the restart:**
+  - In the June order (instance-major), up to 16 system tasks of one item run at once. They race on the same persona calls before the cache holds them, which duplicates calls about 8 times. Different systems could also receive different persona answers for the same item.
+  - In system-major order, `full_arbitration` runs first on every item. Every later system then reuses those exact persona answers from the cache, so system comparisons share one set of persona answers.
+  - Run keys are unchanged, so resume works across both orders.
+  - The measured rate before the change was about 14 primary tasks per minute, which projects to about 20 h.
+- **Result:** pending. The exhaustive rows are written first. 264 tests pass.
+- **Meaning:** R1 outputs need `tools/finalize_run.py` before evaluation, because a resumed file can hold several rows per run key.
 
 ### L-2026-12-05-04 · Runner fixes before R1: dead keys and lost log-probabilities  [fix]
 - **What:** two bugs, found by the probe and the screen, fixed before R1 (D22).
