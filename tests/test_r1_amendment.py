@@ -457,3 +457,17 @@ class R1LabelTests(unittest.TestCase):
         for family, selected, expected in cases:
             out = ev.arbitrator_preference_table([row(family, selected)])
             self.assertEqual(out[0]["p_selects_same_family"], expected, (family, selected))
+
+    def test_eval_files_follow_present_datasets(self) -> None:
+        import analyze_target_fragility as atf
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaises(SystemExit):
+                atf._eval_files(root)
+            for ds in ("tatqa", "finqa"):
+                d = root / f"eval_{ds}_repaired"
+                d.mkdir()
+                (d / "rescored_results.jsonl").write_text("", encoding="utf-8")
+            self.assertEqual([p.parent.name for p in atf._eval_files(root)],
+                             ["eval_finqa_repaired", "eval_tatqa_repaired"])

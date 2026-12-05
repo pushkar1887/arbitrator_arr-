@@ -106,12 +106,24 @@ def value_key(ans: Any) -> tuple | None:
     return ("text", text) if text else None
 
 
+EVAL_DATASETS = ("finqa", "financebench", "tatqa")  # fixed order keeps Stage A manifests stable
+
+
+def _eval_files(stage_a: Path) -> list[Path]:
+    """`eval_<ds>_repaired/rescored_results.jsonl` for each dataset present: Stage A has
+    finqa and financebench; a C1 folder built from R1 has finqa and tatqa."""
+    paths = [stage_a / f"eval_{ds}_repaired" / "rescored_results.jsonl" for ds in EVAL_DATASETS]
+    found = [p for p in paths if p.exists()]
+    if not found:
+        raise SystemExit(f"no eval_<dataset>_repaired/rescored_results.jsonl under {stage_a}")
+    return found
+
+
 def load(stage_a: Path) -> tuple[list[dict], dict]:
     rows = list(csv.DictReader(open(stage_a / "counterfactual" / "counterfactual_eval.csv", encoding="utf-8")))
     need = {(r["instance_id"], r["system"], r["family"]) for r in rows}
     outputs: dict = {}
-    for ds in ("finqa", "financebench"):
-        path = stage_a / f"eval_{ds}_repaired" / "rescored_results.jsonl"
+    for path in _eval_files(stage_a):
         with open(path, encoding="utf-8") as f:
             for line in f:
                 o = json.loads(line)
@@ -375,17 +387,19 @@ def _fb_csv(args: argparse.Namespace) -> Path:
 
 def _input_files(args: argparse.Namespace) -> list[Path]:
     sa = args.stage_a_dir
-    return [sa / "counterfactual" / "counterfactual_eval.csv",
-            sa / "eval_finqa_repaired" / "rescored_results.jsonl",
-            sa / "eval_financebench_repaired" / "rescored_results.jsonl",
-            _fb_csv(args)]
+    files = [sa / "counterfactual" / "counterfactual_eval.csv", *_eval_files(sa)]
+    if (sa / "eval_financebench_repaired").exists():
+        files.append(_fb_csv(args))
+    return files
 
 
 def build_items(args: argparse.Namespace) -> list[T.Item]:
     """One Item per exhaustive Stage A row; checks that the frozen labels are reproduced."""
     rows, outputs = load(args.stage_a_dir)
-    with open(_fb_csv(args), encoding="utf-8") as f:
-        doc = {r["financebench_id"]: r["doc_name"] for r in csv.DictReader(f)}
+    doc: dict[str, str] = {}
+    if any(r["dataset"] == "financebench" for r in rows):
+        with open(_fb_csv(args), encoding="utf-8") as f:
+            doc = {r["financebench_id"]: r["doc_name"] for r in csv.DictReader(f)}
     items: list[T.Item] = []
     for r in rows:
         o = outputs[(r["instance_id"], r["system"], r["family"])]
@@ -860,12 +874,18 @@ def run_e3(args: argparse.Namespace) -> int:
     eps_grid = (0.01, 0.025, 0.05, 0.10)
     rho_grid = (0.05, 0.10, 0.20)
     prop_rows, lemma_rows, floor_rows = [], [], []
+    skipped: list[str] = []
     for arm, sub in by_arm(items).items():
         n = len(sub)
         yb, yf, ident = _truth(sub)
         true_r = [int(b == 0 and f == 1) for b, f in zip(yb, yf)]
         true_h = [int(b == 1 and f == 0) for b, f in zip(yb, yf)]
         tr_idx = [i for i in range(n) if true_r[i]]
+        if not tr_idx:
+            # AUROC and AP of a rescue predictor are undefined without rescues; on R1 an arm
+            # with none is plausible (few split items, Prop. 3), so report it, do not crash.
+            skipped.append(arm)
+            continue
         caches = {name: RankCache([fn(it.features) for it in sub]) for name, fn in SIGNALS.items()}
         au_true = {s: c.auroc(tr_idx) for s, c in caches.items()}
         prev = len(tr_idx) / n
@@ -966,9 +986,10 @@ def run_e3(args: argparse.Namespace) -> int:
     write_csv(args.out_dir / "jaccard_noise_floor.csv", floor_rows)
 
     # summaries for the report
-    max_dev = max(abs(r["fake_rescue_share_closed"] - r["fake_rescue_share_mc"]) for r in prop_rows)
-    max_dev_h = max(abs(r["fake_harm_share_closed"] - r["fake_harm_share_mc"]) for r in prop_rows
-                    if r["fake_harm_share_mc"] is not None)
+    max_dev = max((abs(r["fake_rescue_share_closed"] - r["fake_rescue_share_mc"]) for r in prop_rows),
+                  default=None)
+    max_dev_h = max((abs(r["fake_harm_share_closed"] - r["fake_harm_share_mc"]) for r in prop_rows
+                     if r["fake_harm_share_mc"] is not None), default=None)
     cor1 = sum(1 for r in prop_rows if r["cor1_harm_noisier_predicted"] == r["cor1_harm_noisier_mc"])
 
     def excess(proc: str, level: float) -> dict[str, float]:
@@ -979,7 +1000,8 @@ def run_e3(args: argparse.Namespace) -> int:
                 out.setdefault(r["signal"], []).append(r["excess_ratio_mc_over_pred"])
         return {s: sum(v) / len(v) for s, v in out.items()}
 
-    summary = {"n_sim": args.n_sim, "max_abs_dev_fake_rescue_share": max_dev, "max_abs_dev_fake_harm_share": max_dev_h,
+    summary = {"n_sim": args.n_sim, "arms_skipped_no_true_rescues": skipped,
+               "max_abs_dev_fake_rescue_share": max_dev, "max_abs_dev_fake_harm_share": max_dev_h,
                "cor1_agreement": f"{cor1}/{len(prop_rows)}",
                "lemma1_excess_ratio_by_signal": {f"{p}@{lv}": excess(p, lv) for p, lv in
                                                  (("judgment_independent", 0.025), ("judgment_protected", 0.025),
