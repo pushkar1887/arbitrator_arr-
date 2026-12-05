@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n_computed,formula_consistency_rate,deterministic_value_accuracy
+financebench,full_arbitration,llama,balanced,oracle_gold,36,0.9444444444444444,0.6111111111111112
+financebench,full_arbitration,qwen,balanced,oracle_gold,30,0.9666666666666667,0.5333333333333333

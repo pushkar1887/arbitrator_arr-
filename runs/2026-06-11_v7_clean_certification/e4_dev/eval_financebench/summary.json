@@ -1,0 +1,243 @@
+{
+  "input": "D:\\emnlp_indus\\confab_runs_v7_clean\\e4_dev\\full_arb_financebench.jsonl",
+  "num_records": 100,
+  "groups": [
+    {
+      "dataset": "financebench",
+      "system": "full_arbitration",
+      "family": "llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "accuracy": 0.26,
+      "supported_accuracy": 0.26,
+      "supported_accuracy_ci_low": 0.14,
+      "supported_accuracy_ci_high": 0.38,
+      "accuracy_ci_low": 0.14,
+      "accuracy_ci_high": 0.38,
+      "numeric_accuracy": 0.54,
+      "numeric_n": 50,
+      "evidence_supported_rate": 0.4,
+      "p_supported_given_numeric_correct": 0.5925925925925926,
+      "p_supported_given_numeric_n": 27,
+      "abstain_rate": 0.02,
+      "supported_accuracy_answered_only": 0.2653061224489796,
+      "answered_n": 49,
+      "unsupported_claim_rate": 0.6,
+      "avg_prompt_tokens": 4680.58,
+      "avg_completion_tokens": 727.1,
+      "avg_total_tokens": 5407.68,
+      "avg_latency_s": 55.57378,
+      "p95_latency_s": 127.32289999999983,
+      "escalation_rate": 1.0,
+      "json_failure_rate": 0.0,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 20798.76923076923,
+      "schema_valid_rate": 1.0,
+      "computed_answer_rate": 0.4,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 0.7297297297297297
+    },
+    {
+      "dataset": "financebench",
+      "system": "full_arbitration",
+      "family": "qwen",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "accuracy": 0.24,
+      "supported_accuracy": 0.24,
+      "supported_accuracy_ci_low": 0.14,
+      "supported_accuracy_ci_high": 0.36,
+      "accuracy_ci_low": 0.14,
+      "accuracy_ci_high": 0.36,
+      "numeric_accuracy": 0.62,
+      "numeric_n": 50,
+      "evidence_supported_rate": 0.36,
+      "p_supported_given_numeric_correct": 0.4838709677419355,
+      "p_supported_given_numeric_n": 31,
+      "abstain_rate": 0.02,
+      "supported_accuracy_answered_only": 0.24489795918367346,
+      "answered_n": 49,
+      "unsupported_claim_rate": 0.64,
+      "avg_prompt_tokens": 5350.96,
+      "avg_completion_tokens": 1368.54,
+      "avg_total_tokens": 6719.5,
+      "avg_latency_s": 381.80935999999997,
+      "p95_latency_s": 1180.699599999999,
+      "escalation_rate": 1.0,
+      "json_failure_rate": 0.04,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 27997.916666666668,
+      "schema_valid_rate": 1.0,
+      "computed_answer_rate": 0.42,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 0.7428571428571429
+    }
+  ],
+  "arbitration": {
+    "cross_family_disagreements": 68,
+    "arbitration_outcome_counts": {
+      "both_correct_no_gain": 22,
+      "both_wrong_fail": 74,
+      "harm": 1,
+      "rescue": 3
+    },
+    "arbitration_outcome_rates": {
+      "both_correct_no_gain": 0.22,
+      "both_wrong_fail": 0.74,
+      "harm": 0.01,
+      "rescue": 0.03
+    }
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [
+    {
+      "dataset": "financebench",
+      "system": "full_arbitration",
+      "family": "llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "both_correct": 10,
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "wrong_agreement": 40,
+      "wrong_agreement_rate": 0.8,
+      "complementarity_rate": 0.0,
+      "automatic_rescue_count": 3,
+      "automatic_harm_count": 0,
+      "automatic_net_rescue": 3
+    },
+    {
+      "dataset": "financebench",
+      "system": "full_arbitration",
+      "family": "qwen",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "both_correct": 12,
+      "a_only_correct": 0,
+      "b_only_correct": 1,
+      "wrong_agreement": 37,
+      "wrong_agreement_rate": 0.74,
+      "complementarity_rate": 0.02,
+      "automatic_rescue_count": 0,
+      "automatic_harm_count": 1,
+      "automatic_net_rescue": -1
+    }
+  ],
+  "oracle_capture": [],
+  "icer_vs_single_rag": [],
+  "arbitrator_preference": [],
+  "order_swap_rate": {
+    "paired_rows": 0,
+    "swaps": 0,
+    "order_swap_rate": null
+  },
+  "calibration": {
+    "n": 100,
+    "ece": 0.6905000000000009,
+    "brier_score": 0.6676330000000005,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 2,
+        "avg_confidence": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "n": 1,
+        "avg_confidence": 0.8,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 9,
+        "n": 97,
+        "avg_confidence": 0.9613402061855679,
+        "accuracy": 0.25773195876288657
+      }
+    ]
+  },
+  "stratified_calibration": [
+    {
+      "dataset": "financebench",
+      "system": "full_arbitration",
+      "family": "llama",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "ece": 0.6682000000000005,
+      "brier_score": 0.6398940000000001
+    },
+    {
+      "dataset": "financebench",
+      "system": "full_arbitration",
+      "family": "qwen",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "ece": 0.7127999999999994,
+      "brier_score": 0.695372
+    }
+  ],
+  "manual_audit": {
+    "n": 0
+  },
+  "recompute": {
+    "recomputed_auto_eval": true,
+    "auto_eval_version": "finqa_operand_support_v2",
+    "rows_rescored": 100,
+    "automatic_supported_correct_changed_rows": 0,
+    "evidence_supported_changed_rows": 0
+  }
+}

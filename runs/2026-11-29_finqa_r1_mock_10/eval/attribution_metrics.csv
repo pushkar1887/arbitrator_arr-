@@ -1,0 +1,9 @@
+dataset,system,family,threshold_profile,evidence_regime,n,citation_precision,citation_recall,source_quote_valid_rate,unsupported_correct_rate,supported_correct_rate
+finqa,confab,llama,balanced,retrieved_bm25,10,0.0,,,0.9,0.1
+finqa,confab,qwen,balanced,retrieved_bm25,10,0.0,,,0.9,0.1
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0.0,,,0.9,0.1
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0.0,,,0.9,0.1
+finqa,full_arbitration,llama,balanced,retrieved_bm25,10,0.0,,,0.9,0.1
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,10,0.0,,,0.9,0.1
+finqa,single_rag,llama,balanced,retrieved_bm25,10,0.0,,,0.6,0.0
+finqa,single_rag,qwen,balanced,retrieved_bm25,10,0.0,,,0.8,0.1

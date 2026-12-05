@@ -1,0 +1,98 @@
+{
+  "finqa_items": 500,
+  "inconsistent": 36,
+  "gold_not_self_accepted": 9,
+  "no_executed_value": 13,
+  "mismatch_classes": {
+    "different_value": 28,
+    "power_of_ten": 3,
+    "sign_flip": 4,
+    "unit_or_format": 1
+  },
+  "by_arm": [
+    {
+      "grader": "value",
+      "arm": "finqa/cross",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 21,
+      "rescues_on_inconsistent": 1,
+      "harms": 15,
+      "harms_on_inconsistent": 1,
+      "both_wrong_on_inconsistent": 18,
+      "persona_answers_wrong_but_matching_program": 19,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "value",
+      "arm": "finqa/llama",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 23,
+      "rescues_on_inconsistent": 2,
+      "harms": 13,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 17,
+      "persona_answers_wrong_but_matching_program": 18,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "value",
+      "arm": "finqa/qwen",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 19,
+      "rescues_on_inconsistent": 3,
+      "harms": 4,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 20,
+      "persona_answers_wrong_but_matching_program": 20,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "supported",
+      "arm": "finqa/cross",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 23,
+      "rescues_on_inconsistent": 2,
+      "harms": 18,
+      "harms_on_inconsistent": 1,
+      "both_wrong_on_inconsistent": 18,
+      "persona_answers_wrong_but_matching_program": 19,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "supported",
+      "arm": "finqa/llama",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 29,
+      "rescues_on_inconsistent": 2,
+      "harms": 14,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 18,
+      "persona_answers_wrong_but_matching_program": 18,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "supported",
+      "arm": "finqa/qwen",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 20,
+      "rescues_on_inconsistent": 3,
+      "harms": 3,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 20,
+      "persona_answers_wrong_but_matching_program": 20,
+      "persona_answers_on_inconsistent": 72
+    }
+  ]
+}

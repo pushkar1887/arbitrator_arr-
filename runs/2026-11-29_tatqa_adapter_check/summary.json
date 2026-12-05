@@ -1,0 +1,76 @@
+{
+  "rows": 1668,
+  "scopes": {
+    "text_span": 370,
+    "numeric": 1018,
+    "multi_span": 217,
+    "year_span": 63
+  },
+  "scope_by_answer_type": {
+    "multi_span:multi-span": 217,
+    "numeric:arithmetic": 718,
+    "numeric:count": 32,
+    "numeric:span": 268,
+    "text_span:span": 370,
+    "year_span:span": 63
+  },
+  "checks": {
+    "numeric:gold_text": {
+      "n": 1018,
+      "accepted": 1018,
+      "not_as_expected": 0
+    },
+    "numeric:gold_structured": {
+      "n": 1018,
+      "accepted": 1018,
+      "not_as_expected": 0
+    },
+    "numeric:gold_with_scale_word": {
+      "n": 1018,
+      "accepted": 1018,
+      "not_as_expected": 0
+    },
+    "numeric:wrong_7pct_plus_1": {
+      "n": 1018,
+      "accepted": 14,
+      "not_as_expected": 14
+    },
+    "numeric:base_units": {
+      "n": 535,
+      "accepted": 4,
+      "not_as_expected": 0
+    },
+    "year_span:gold_text": {
+      "n": 63,
+      "accepted": 63,
+      "not_as_expected": 0
+    },
+    "year_span:neighbour_year": {
+      "n": 63,
+      "accepted": 63,
+      "not_as_expected": 0
+    },
+    "numeric:percent_sign_dropped": {
+      "n": 288,
+      "accepted": 11,
+      "not_as_expected": 0
+    }
+  },
+  "wrong_accepted_ids": [
+    "tatqa/8749fc7b-19fb-4014-8eed-f96a05da50cf/72325ec6-41ad-4648-9798-b22a61122cb4",
+    "tatqa/c3d2669c-a641-4c28-80d3-bda1c847027c/79f06004-f4fc-4e82-a9fe-3c389a2f81b6",
+    "tatqa/e8877535-8ade-4ba3-aae2-cd4db2b5c59c/127264c3-16b9-4324-aff1-722420c93b5d",
+    "tatqa/26d46b77-411e-47aa-b650-5c84ef3e9e21/a1fb1d57-243c-49e0-84ee-43d969cd41b0",
+    "tatqa/e573a09b-3053-4c6e-9766-3cce1d2c087d/ab7c4466-0cd7-4f3b-8d2a-73bb9abf0053",
+    "tatqa/e573a09b-3053-4c6e-9766-3cce1d2c087d/8c6bc2ca-b758-49f8-82e3-c1ede110102b",
+    "tatqa/78b73a25-9328-4177-8f82-0da14f052461/066fbf2d-e3e7-4f55-bbe0-a71ddeaa2685",
+    "tatqa/ee5ecf56-5866-45e3-8fb3-adbb99a9ba3e/4b1ab745-9b93-495b-9c45-ede4e32b7657",
+    "tatqa/808ccf05-6f40-43d5-a71f-154ed45ce499/ed47e72c-c67c-4c61-abfa-9aefcf4caa89",
+    "tatqa/88097457-b056-45fb-bb8d-9106df18df0d/c669a023-261f-4170-a39e-c29b72cb4488",
+    "tatqa/65cffa0c-2ccc-455d-bc8c-5847bb4866e0/8c0bb13b-4ba4-4349-a697-dd2ab11723f8",
+    "tatqa/c962af59-9f65-4db7-9775-32c864045d7f/ac017bd6-9ee5-4d08-b96c-19fc5bb9d1ed",
+    "tatqa/5f71e969-c63e-4b46-ad47-5fce09490ab6/276ac70b-a4ae-4163-bf39-bdb6ed29a4be",
+    "tatqa/2a704bb9-4bd3-4071-b8e6-212957b04ada/8cb754f8-8411-4846-b6f8-8e2467ce08f3"
+  ],
+  "in_scope_percent_golds_below_1pp": 22
+}

@@ -1,0 +1,18 @@
+{
+  "run_jsonl": [
+    "D:\\emnlp_indus\\confab_runs_v7_clean\\e4_dev\\eval_finqa_v31\\rescored_results.jsonl",
+    "D:\\emnlp_indus\\confab_runs_v7_clean\\e4_dev\\eval_financebench_v31\\rescored_results.jsonl"
+  ],
+  "candidate_input": [
+    "D:\\emnlp_indus\\confab_runs_v7_clean\\e4_dev\\finqa_dev_200_excluding_burned30.jsonl",
+    "D:\\emnlp_indus\\confab\\confab_26\\outputs\\data_v7\\financebench_dev_norm.jsonl"
+  ],
+  "top_ks": [
+    5,
+    8,
+    10
+  ],
+  "retrieval_limit": null,
+  "rows_loaded": 500,
+  "candidate_rows_loaded": 250
+}

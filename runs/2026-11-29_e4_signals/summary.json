@@ -1,0 +1,11 @@
+{
+  "h4_cells_with_conclusion_change": 7,
+  "h4_cells": 36,
+  "cells_with_any_sign_flip_incl_nonsignificant": 12,
+  "arms_with_a_conclusion_change": [
+    "financebench/llama",
+    "financebench/qwen",
+    "finqa/llama",
+    "finqa/qwen"
+  ]
+}

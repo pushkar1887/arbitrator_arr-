@@ -1,0 +1,11 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,agreement-but-wrong,32,0.16
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,arbitrator-induced harm,8,0.04
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,operation mismatch,87,0.435
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,other wrong,2,0.01
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,period mismatch,31,0.155
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,retrieval miss,6,0.03
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unit mismatch,17,0.085
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported abstention,3,0.015
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported final claim,7,0.035
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported operand,2,0.01

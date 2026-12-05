@@ -1,0 +1,828 @@
+{
+  "input": "D:\\emnlp_indus\\confab_runs_v8_dev\\xf_financebench.jsonl",
+  "num_records": 50,
+  "groups": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "accuracy": 0.66,
+      "supported_accuracy": 0.66,
+      "supported_accuracy_ci_low": 0.54,
+      "supported_accuracy_ci_high": 0.78,
+      "accuracy_ci_low": 0.54,
+      "accuracy_ci_high": 0.78,
+      "numeric_accuracy": 0.74,
+      "numeric_n": 50,
+      "evidence_supported_rate": 0.86,
+      "p_supported_given_numeric_correct": 0.9459459459459459,
+      "p_supported_given_numeric_n": 37,
+      "abstain_rate": 0.08,
+      "supported_accuracy_answered_only": 0.717391304347826,
+      "answered_n": 46,
+      "unsupported_claim_rate": 0.14,
+      "unsupported_correct_rate": 0.04,
+      "avg_prompt_tokens": 7190.48,
+      "avg_completion_tokens": 1092.58,
+      "avg_total_tokens": 8283.06,
+      "avg_latency_s": 105.02556,
+      "p95_latency_s": 253.4933499999999,
+      "escalation_rate": 1.0,
+      "json_failure_rate": 0.0,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 12550.09090909091,
+      "schema_valid_rate": 1.0,
+      "computed_answer_rate": 0.46,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 0.9117647058823529,
+      "answer_acceptance_rate": 0.84,
+      "operand_role_rate": 0.78,
+      "both_candidates_invalid_rate": 0.1
+    }
+  ],
+  "arbitration": {
+    "cross_family_disagreements": 42,
+    "arbitration_outcome_counts": {
+      "both_correct_no_gain": 28,
+      "both_wrong_fail": 12,
+      "harm": 5,
+      "rescue": 5
+    },
+    "arbitration_outcome_rates": {
+      "both_correct_no_gain": 0.56,
+      "both_wrong_fail": 0.24,
+      "harm": 0.1,
+      "rescue": 0.1
+    }
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "both_correct": 28,
+      "a_only_correct": 4,
+      "b_only_correct": 5,
+      "wrong_agreement": 13,
+      "wrong_agreement_rate": 0.26,
+      "complementarity_rate": 0.18,
+      "automatic_rescue_count": 5,
+      "automatic_harm_count": 5,
+      "automatic_net_rescue": 0
+    }
+  ],
+  "oracle_capture": [],
+  "icer_vs_single_rag": [],
+  "arbitrator_preference": [],
+  "attribution_metrics": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "citation_precision": 0.77,
+      "citation_recall": 1.0,
+      "source_quote_valid_rate": 0.7461538461538462,
+      "unsupported_correct_rate": 0.04,
+      "supported_correct_rate": 0.66
+    }
+  ],
+  "wrong_agreement": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "both_agree_correct": 23,
+      "both_agree_wrong": 6,
+      "disagree_A_correct": 3,
+      "disagree_B_correct": 5,
+      "disagree_both_wrong": 7,
+      "arbitration_rescue_possible": 9,
+      "arbitration_rescue": 5,
+      "arbitration_harm": 5,
+      "both_agree_wrong_rate": 0.12,
+      "arbitration_harm_rate": 0.1,
+      "arbitration_rescue_rate": 0.1
+    }
+  ],
+  "failure_taxonomy": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "agreement-but-wrong",
+      "n": 10,
+      "rate": 0.2
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "arbitrator-induced harm",
+      "n": 5,
+      "rate": 0.1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "operation mismatch",
+      "n": 29,
+      "rate": 0.58
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "other wrong",
+      "n": 1,
+      "rate": 0.02
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "period mismatch",
+      "n": 20,
+      "rate": 0.4
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "retrieval miss",
+      "n": 5,
+      "rate": 0.1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "unit mismatch",
+      "n": 6,
+      "rate": 0.12
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "unsupported final claim",
+      "n": 7,
+      "rate": 0.14
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "failure_bucket": "unsupported operand",
+      "n": 1,
+      "rate": 0.02
+    }
+  ],
+  "gate_ablation": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "gate_policy": "confidence_only",
+      "n": 50,
+      "escalation_rate": 0.12,
+      "supported_accuracy_under_policy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "gate_policy": "numeric_only",
+      "n": 50,
+      "escalation_rate": 0.14,
+      "supported_accuracy_under_policy": 0.62,
+      "rescue_count": 1,
+      "harm_count": 2,
+      "net_rescue": -1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "gate_policy": "full_finance_gate",
+      "n": 50,
+      "escalation_rate": 0.84,
+      "supported_accuracy_under_policy": 0.66,
+      "rescue_count": 3,
+      "harm_count": 2,
+      "net_rescue": 1
+    }
+  ],
+  "gate_calibration": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "brier_score",
+      "bin": null,
+      "n": 50,
+      "avg_score": null,
+      "event_rate": null,
+      "value": 0.17334539411912
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 0,
+      "n": 6,
+      "avg_score": 0.020750166666666667,
+      "event_rate": 0.0,
+      "value": 0.020750166666666667
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 1,
+      "n": 13,
+      "avg_score": 0.1334763846153846,
+      "event_rate": 0.07692307692307693,
+      "value": 0.05655330769230768
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 2,
+      "n": 8,
+      "avg_score": 0.26475662499999997,
+      "event_rate": 0.25,
+      "value": 0.014756624999999968
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 3,
+      "n": 6,
+      "avg_score": 0.3337825,
+      "event_rate": 0.0,
+      "value": 0.3337825
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 4,
+      "n": 8,
+      "avg_score": 0.42341625,
+      "event_rate": 0.375,
+      "value": 0.048416249999999994
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 5,
+      "n": 2,
+      "avg_score": 0.547039,
+      "event_rate": 1.0,
+      "value": 0.45296099999999995
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 6,
+      "n": 4,
+      "avg_score": 0.641084,
+      "event_rate": 0.5,
+      "value": 0.141084
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 7,
+      "n": 1,
+      "avg_score": 0.7475,
+      "event_rate": 0.0,
+      "value": 0.7475
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "metric": "reliability_bin",
+      "bin": 8,
+      "n": 2,
+      "avg_score": 0.8887499999999999,
+      "event_rate": 0.0,
+      "value": 0.8887499999999999
+    }
+  ],
+  "gate_threshold_sweep": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.0,
+      "n": 50,
+      "escalation_rate": 1.0,
+      "supported_accuracy": 0.66,
+      "rescue_count": 3,
+      "harm_count": 2,
+      "net_rescue": 1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.05,
+      "n": 50,
+      "escalation_rate": 0.9,
+      "supported_accuracy": 0.66,
+      "rescue_count": 3,
+      "harm_count": 2,
+      "net_rescue": 1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.1,
+      "n": 50,
+      "escalation_rate": 0.88,
+      "supported_accuracy": 0.66,
+      "rescue_count": 3,
+      "harm_count": 2,
+      "net_rescue": 1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.15,
+      "n": 50,
+      "escalation_rate": 0.76,
+      "supported_accuracy": 0.64,
+      "rescue_count": 2,
+      "harm_count": 2,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.2,
+      "n": 50,
+      "escalation_rate": 0.62,
+      "supported_accuracy": 0.64,
+      "rescue_count": 2,
+      "harm_count": 2,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.25,
+      "n": 50,
+      "escalation_rate": 0.6,
+      "supported_accuracy": 0.64,
+      "rescue_count": 2,
+      "harm_count": 2,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.3,
+      "n": 50,
+      "escalation_rate": 0.46,
+      "supported_accuracy": 0.64,
+      "rescue_count": 1,
+      "harm_count": 1,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.35,
+      "n": 50,
+      "escalation_rate": 0.38,
+      "supported_accuracy": 0.64,
+      "rescue_count": 1,
+      "harm_count": 1,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.4,
+      "n": 50,
+      "escalation_rate": 0.34,
+      "supported_accuracy": 0.64,
+      "rescue_count": 1,
+      "harm_count": 1,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.45,
+      "n": 50,
+      "escalation_rate": 0.2,
+      "supported_accuracy": 0.62,
+      "rescue_count": 0,
+      "harm_count": 1,
+      "net_rescue": -1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.5,
+      "n": 50,
+      "escalation_rate": 0.18,
+      "supported_accuracy": 0.62,
+      "rescue_count": 0,
+      "harm_count": 1,
+      "net_rescue": -1
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.55,
+      "n": 50,
+      "escalation_rate": 0.16,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.6,
+      "n": 50,
+      "escalation_rate": 0.14,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.65,
+      "n": 50,
+      "escalation_rate": 0.1,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.7,
+      "n": 50,
+      "escalation_rate": 0.06,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.75,
+      "n": 50,
+      "escalation_rate": 0.04,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.8,
+      "n": 50,
+      "escalation_rate": 0.04,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.85,
+      "n": 50,
+      "escalation_rate": 0.04,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.9,
+      "n": 50,
+      "escalation_rate": 0.0,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 0.95,
+      "n": 50,
+      "escalation_rate": 0.0,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    },
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "threshold": 1.0,
+      "n": 50,
+      "escalation_rate": 0.0,
+      "supported_accuracy": 0.64,
+      "rescue_count": 0,
+      "harm_count": 0,
+      "net_rescue": 0
+    }
+  ],
+  "deterministic_recompute_ablation": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n_computed": 34,
+      "formula_consistency_rate": 0.9117647058823529,
+      "deterministic_value_accuracy": 0.5588235294117647
+    }
+  ],
+  "cost_decomposition": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "supported_accuracy": 0.66,
+      "avg_prompt_tokens": 7190.48,
+      "avg_completion_tokens": 1092.58,
+      "avg_total_tokens": 8283.06,
+      "avg_latency_s": 105.02556,
+      "p95_latency_s": 253.4933499999999,
+      "escalation_rate": 1.0,
+      "cost_per_supported_correct": 12550.09090909091
+    }
+  ],
+  "baseline_ladder": [
+    {
+      "dataset": "financebench",
+      "family": "llama+qwen|arb=llama",
+      "evidence_regime": "oracle_gold",
+      "system": "cross_family_full_arbitration",
+      "threshold_profile": "balanced",
+      "n": 50,
+      "supported_accuracy": 0.66,
+      "evidence_supported_rate": 0.86,
+      "answer_acceptance_rate": 0.84,
+      "avg_total_tokens": 8283.06,
+      "p95_latency_s": 253.4933499999999,
+      "escalation_rate": 1.0
+    }
+  ],
+  "order_swap_rate": {
+    "paired_rows": 0,
+    "swaps": 0,
+    "order_swap_rate": null
+  },
+  "calibration": {
+    "n": 50,
+    "ece": 0.2331999999999997,
+    "brier_score": 0.24165600000000004,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 3,
+        "avg_confidence": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 1,
+        "avg_confidence": 0.5,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 9,
+        "n": 46,
+        "avg_confidence": 0.9599999999999996,
+        "accuracy": 0.717391304347826
+      }
+    ]
+  },
+  "stratified_calibration": [
+    {
+      "dataset": "financebench",
+      "system": "cross_family_full_arbitration",
+      "family": "llama+qwen|arb=llama",
+      "evidence_regime": "oracle_gold",
+      "n": 50,
+      "ece": 0.2331999999999997,
+      "brier_score": 0.24165600000000004
+    }
+  ],
+  "manual_audit": {
+    "n": 0
+  },
+  "recompute": {
+    "recomputed_auto_eval": true,
+    "auto_eval_version": "finqa_operand_support_v2",
+    "rows_rescored": 50,
+    "automatic_supported_correct_changed_rows": 12,
+    "evidence_supported_changed_rows": 5
+  }
+}

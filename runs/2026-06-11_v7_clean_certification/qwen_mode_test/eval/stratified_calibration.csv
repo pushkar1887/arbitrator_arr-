@@ -1,0 +1,2 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+finqa,single_rag,qwen,retrieved_bm25,5,0.03200000000000003,0.0012400000000000022

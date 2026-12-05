@@ -1,0 +1,4 @@
+dataset,system,family,threshold_profile,evidence_regime,gate_policy,n,escalation_rate,supported_accuracy_under_policy,rescue_count,harm_count,net_rescue
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,confidence_only,200,0.045,0.67,4,0,4
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,numeric_only,200,0.28,0.725,16,1,15
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,full_finance_gate,200,0.56,0.745,20,1,19

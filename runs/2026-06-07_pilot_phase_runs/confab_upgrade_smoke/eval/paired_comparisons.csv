@@ -1,0 +1,5 @@
+dataset,family,threshold_profile,evidence_regime,baseline,n_pairs,supported_accuracy_delta,ci_low,ci_high,confab_wrong_baseline_right,confab_right_baseline_wrong,mcnemar_p,cost_delta_mean,cost_delta_ci_low,cost_delta_ci_high,holm_adjusted_mcnemar_p,holm_reject_0_05
+financebench,llama,balanced,retrieved_bm25,single_rag,3,0.0,0.0,0.0,0,0,1.0,160.0,160.0,160.0,1.0,False
+financebench,llama,balanced,retrieved_bm25,self_check,3,0.0,0.0,0.0,0,0,1.0,0.0,0.0,0.0,1.0,False
+financebench,qwen,balanced,retrieved_bm25,single_rag,3,0.0,0.0,0.0,0,0,1.0,160.0,160.0,160.0,1.0,False
+financebench,qwen,balanced,retrieved_bm25,self_check,3,0.0,0.0,0.0,0,0,1.0,0.0,0.0,0.0,1.0,False

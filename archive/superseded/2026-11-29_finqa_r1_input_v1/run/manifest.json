@@ -1,0 +1,21 @@
+{
+  "command": "python -I scripts/prepare_public_data.py --dataset finqa_r1 --input D:/emnlp_indus/confab/confab_26/artifacts/pilot_v1/results_zip_eval_run/official_data/finqa_test.json --dev_input D:/emnlp_indus/data/raw/finqa/dataset/dev.json --exclusion_list D:/emnlp_indus/data/derived/used_item_ids.csv --retrieval_inspected D:/emnlp_indus/data/derived/retrieval_inspected_ids.csv --out D:/emnlp_indus/data/derived/finqa_r1_untouched.jsonl --out_in_scope D:/emnlp_indus/data/derived/finqa_r1_in_scope.jsonl --strata_out D:/emnlp_indus/data/derived/finqa_r1_strata.csv --self_check_dir D:/emnlp_indus/runs/2026-11-29_finqa_r1_input",
+  "inputs": {
+    "D:\\emnlp_indus\\confab\\confab_26\\artifacts\\pilot_v1\\results_zip_eval_run\\official_data\\finqa_test.json": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+    "D:\\emnlp_indus\\data\\raw\\finqa\\dataset\\dev.json": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+    "D:\\emnlp_indus\\data\\derived\\used_item_ids.csv": "88a4ab4830dd671b6c7a570dd4b3d96044b3bc0d37ed9cbefa26d6bc41d38ab4",
+    "D:\\emnlp_indus\\data\\derived\\retrieval_inspected_ids.csv": "ca3a4b4d2abc66650a5cbf6cbde87fcc271dc7335011cdf6f056d17cf08bb4e1"
+  },
+  "outputs": {
+    "D:\\emnlp_indus\\data\\derived\\finqa_r1_untouched.jsonl": "0036641d0495521f9cb2c345a05559a49586cc2d7e65199a186556e2ac96bfa1",
+    "D:\\emnlp_indus\\data\\derived\\finqa_r1_in_scope.jsonl": "c5753d192aec1e3d5a13cd24c563763e7220e946c34aaa5b2cd07496eb718d90",
+    "D:\\emnlp_indus\\data\\derived\\finqa_r1_strata.csv": "15acc653421b82305725f2e3e7fa4290c17449ad96061e2e60e9b8673decaf63"
+  },
+  "code": {
+    "scripts/prepare_public_data.py": "80f2f20a53bf7cdd588f76b1fe39552b1764920cef48c4e6ed697973e9b72375",
+    "confab/evaluators.py": "7e11d22ecb7b5798d5e55496f7cbdec486f45e9edcac1bec9b8bc2ea67e9f55e",
+    "confab/targets.py": "22777d8542a82aabed2661836797f18eb9b4ce5f9f8ddc21a79e9d7acdcb5bf7"
+  },
+  "git_commit": "4e3170be8d11280ac9af1b03ef6718dbeea0bc61",
+  "git_dirty": true
+}

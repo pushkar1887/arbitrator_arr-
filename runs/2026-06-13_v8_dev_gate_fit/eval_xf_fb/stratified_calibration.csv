@@ -1,0 +1,2 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,oracle_gold,50,0.4331999999999997,0.424456

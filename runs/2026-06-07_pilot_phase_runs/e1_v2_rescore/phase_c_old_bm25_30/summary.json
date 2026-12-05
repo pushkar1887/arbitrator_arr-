@@ -1,0 +1,180 @@
+{
+  "input": "D:\\emnlp_indus\\.codex_tmp\\phase_c_old_bm25_30\\results.jsonl",
+  "num_records": 60,
+  "groups": [
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "llama",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 30,
+      "accuracy": 0.36666666666666664,
+      "supported_accuracy": 0.36666666666666664,
+      "supported_accuracy_ci_low": 0.2,
+      "supported_accuracy_ci_high": 0.5333333333333333,
+      "accuracy_ci_low": 0.2,
+      "accuracy_ci_high": 0.5333333333333333,
+      "numeric_accuracy": 0.5333333333333333,
+      "numeric_n": 30,
+      "evidence_supported_rate": 0.6333333333333333,
+      "unsupported_claim_rate": 0.36666666666666664,
+      "avg_prompt_tokens": 1355.6,
+      "avg_completion_tokens": 197.56666666666666,
+      "avg_total_tokens": 1553.1666666666667,
+      "avg_latency_s": 22.655933333333333,
+      "p95_latency_s": 62.88094999999994,
+      "escalation_rate": 0.0,
+      "json_failure_rate": 0.0,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 4235.909090909091,
+      "schema_valid_rate": 1.0,
+      "computed_answer_rate": 0.7,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 0.6666666666666666
+    },
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "qwen",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 30,
+      "accuracy": 0.4,
+      "supported_accuracy": 0.4,
+      "supported_accuracy_ci_low": 0.23333333333333334,
+      "supported_accuracy_ci_high": 0.5666666666666667,
+      "accuracy_ci_low": 0.23333333333333334,
+      "accuracy_ci_high": 0.5666666666666667,
+      "numeric_accuracy": 0.5333333333333333,
+      "numeric_n": 30,
+      "evidence_supported_rate": 0.8,
+      "unsupported_claim_rate": 0.2,
+      "avg_prompt_tokens": 1499.3666666666666,
+      "avg_completion_tokens": 298.9,
+      "avg_total_tokens": 1798.2666666666667,
+      "avg_latency_s": 8.9125,
+      "p95_latency_s": 13.098399999999998,
+      "escalation_rate": 0.0,
+      "json_failure_rate": 0.0,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 4495.666666666667,
+      "schema_valid_rate": 0.9666666666666667,
+      "computed_answer_rate": 0.7,
+      "operand_presence_rate": 1.0,
+      "formula_presence_rate": 1.0,
+      "operand_evidence_id_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "calculation_consistency_rate": 0.8846153846153846
+    }
+  ],
+  "arbitration": {
+    "cross_family_disagreements": 0,
+    "arbitration_outcome_counts": {},
+    "arbitration_outcome_rates": {}
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [],
+  "calibration": {
+    "n": 60,
+    "ece": 0.5199999999999996,
+    "brier_score": 0.5147499999999999,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 2,
+        "avg_confidence": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "n": 1,
+        "avg_confidence": 0.2,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "n": 3,
+        "avg_confidence": 0.8000000000000002,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "bin": 9,
+        "n": 54,
+        "avg_confidence": 0.9555555555555552,
+        "accuracy": 0.3888888888888889
+      }
+    ]
+  },
+  "stratified_calibration": [
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "llama",
+      "evidence_regime": "retrieved_bm25",
+      "n": 30,
+      "ece": 0.47666666666666657,
+      "brier_score": 0.47100000000000014
+    },
+    {
+      "dataset": "finqa",
+      "system": "single_rag",
+      "family": "qwen",
+      "evidence_regime": "retrieved_bm25",
+      "n": 30,
+      "ece": 0.5633333333333334,
+      "brier_score": 0.5585
+    }
+  ],
+  "manual_audit": {
+    "n": 0
+  },
+  "recompute": {
+    "recomputed_auto_eval": true,
+    "auto_eval_version": "finqa_operand_support_v2",
+    "rows_rescored": 60,
+    "automatic_supported_correct_changed_rows": 18,
+    "evidence_supported_changed_rows": 34
+  }
+}

@@ -1,0 +1,25 @@
+grader,arm,comparison,delta_pts,ci_low,ci_high,frozen_wrong_new_right,frozen_right_new_wrong,p,holm_p,holm_reject
+supported,financebench/cross,evidence_first - s8b_tieA,-1.0,-3.1,0.0,0,1,1.0,1.0,False
+supported,financebench/cross,calc_first - s8b_tieA,-1.0,-3.1,0.0,0,1,1.0,1.0,False
+supported,financebench/llama,evidence_first - s8b_tieA,0.0,0.0,0.0,0,0,1.0,1.0,False
+supported,financebench/llama,calc_first - s8b_tieA,0.0,0.0,0.0,0,0,1.0,1.0,False
+supported,financebench/qwen,evidence_first - s8b_tieA,1.0,0.0,3.3,1,0,1.0,1.0,False
+supported,financebench/qwen,calc_first - s8b_tieA,0.0,0.0,0.0,0,0,1.0,1.0,False
+supported,finqa/cross,evidence_first - s8b_tieA,0.8,-0.6,2.3,9,5,0.4239501953125,1.0,False
+supported,finqa/cross,calc_first - s8b_tieA,1.8,0.8,3.0,9,0,0.00390625,0.046875,True
+supported,finqa/llama,evidence_first - s8b_tieA,1.0,0.0,2.1,6,1,0.125,1.0,False
+supported,finqa/llama,calc_first - s8b_tieA,1.4,0.4,2.4,7,0,0.015625,0.171875,False
+supported,finqa/qwen,evidence_first - s8b_tieA,0.0,-0.8,0.8,2,2,1.0,1.0,False
+supported,finqa/qwen,calc_first - s8b_tieA,0.6,0.0,1.4,3,0,0.25,1.0,False
+value,financebench/cross,evidence_first - s8b_tieA,-1.0,-3.1,0.0,0,1,1.0,,
+value,financebench/cross,calc_first - s8b_tieA,-1.0,-3.1,0.0,0,1,1.0,,
+value,financebench/llama,evidence_first - s8b_tieA,0.0,0.0,0.0,0,0,1.0,,
+value,financebench/llama,calc_first - s8b_tieA,0.0,0.0,0.0,0,0,1.0,,
+value,financebench/qwen,evidence_first - s8b_tieA,1.0,0.0,3.3,1,0,1.0,,
+value,financebench/qwen,calc_first - s8b_tieA,0.0,0.0,0.0,0,0,1.0,,
+value,finqa/cross,evidence_first - s8b_tieA,0.2,-1.2,1.6,7,6,1.0,,
+value,finqa/cross,calc_first - s8b_tieA,1.2,0.2,2.4,7,1,0.0703125,,
+value,finqa/llama,evidence_first - s8b_tieA,0.4,-0.4,1.2,3,1,0.625,,
+value,finqa/llama,calc_first - s8b_tieA,0.8,0.2,1.6,4,0,0.125,,
+value,finqa/qwen,evidence_first - s8b_tieA,-0.2,-1.1,0.6,2,3,1.0,,
+value,finqa/qwen,calc_first - s8b_tieA,0.4,-0.4,1.2,3,1,0.625,,

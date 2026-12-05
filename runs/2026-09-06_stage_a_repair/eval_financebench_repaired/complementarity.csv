@@ -1,0 +1,13 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_correct,a_only_correct,b_only_correct,wrong_agreement,wrong_agreement_rate,complementarity_rate,automatic_rescue_count,automatic_harm_count,automatic_net_rescue
+financebench,confab,llama,balanced,oracle_gold,100,54,12,6,28,0.28,0.18,23,2,21
+financebench,confab,qwen,balanced,oracle_gold,100,70,5,2,23,0.23,0.07,13,1,12
+financebench,confidence_only_routing,llama,balanced,oracle_gold,100,53,14,5,28,0.28,0.19,14,5,9
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,100,69,6,2,23,0.23,0.08,6,2,4
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,100,59,9,11,21,0.21,0.2,20,5,15
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,100,60,7,11,22,0.22,0.18,18,4,14
+financebench,full_arbitration,llama,balanced,oracle_gold,100,57,7,5,31,0.31,0.12,20,2,18
+financebench,full_arbitration,qwen,balanced,oracle_gold,100,68,5,3,24,0.24,0.08,11,3,8
+financebench,random_budget_matched,llama,balanced,oracle_gold,100,54,10,8,28,0.28,0.18,15,7,8
+financebench,random_budget_matched,qwen,balanced,oracle_gold,100,69,5,2,24,0.24,0.07,9,1,8
+financebench,self_consistency_k3,llama,balanced,oracle_gold,100,56,7,0,37,0.37,0.07,8,1,7
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,100,63,5,7,25,0.25,0.12,6,6,0

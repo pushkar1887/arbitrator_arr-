@@ -1,0 +1,3 @@
+dataset,family,threshold_profile,evidence_regime,confab_accuracy,confab_avg_total_tokens,full_arbitration_accuracy,quality_gap_vs_full_arbitration,token_savings_vs_full_arbitration
+tatqa,llama,balanced,retrieved_bm25,0.1,480.0,0.1,0.0,0.0
+tatqa,qwen,balanced,retrieved_bm25,0.1,464.0,0.1,0.0,0.033333333333333326

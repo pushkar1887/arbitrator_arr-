@@ -1,0 +1,12 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+finqa,confab,llama,retrieved_bm25,100,0.8962000000000003,0.8505840000000008
+finqa,confab,qwen,retrieved_bm25,100,0.9540000000000005,0.9270180000000003
+finqa,cross_family_confab,llama+qwen|arb=llama,retrieved_bm25,100,0.9201000000000005,0.8782705000000007
+finqa,full_arbitration,llama,retrieved_bm25,100,0.8865000000000002,0.8401125000000007
+finqa,full_arbitration,qwen,retrieved_bm25,100,0.9571000000000002,0.9338170000000006
+finqa,random_budget_matched,llama,retrieved_bm25,100,0.8982500000000003,0.8618312500000006
+finqa,random_budget_matched,qwen,retrieved_bm25,100,0.9647000000000003,0.9432910000000002
+finqa,self_check,llama,retrieved_bm25,100,0.8835000000000002,0.8343250000000006
+finqa,self_check,qwen,retrieved_bm25,100,0.9545000000000001,0.9291650000000002
+finqa,single_rag,llama,retrieved_bm25,100,0.8860000000000001,0.8317500000000009
+finqa,single_rag,qwen,retrieved_bm25,99,0.9035353535353539,0.8666616161616165

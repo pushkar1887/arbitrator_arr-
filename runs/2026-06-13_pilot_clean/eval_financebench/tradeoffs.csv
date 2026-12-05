@@ -1,0 +1,3 @@
+dataset,family,threshold_profile,evidence_regime,confab_accuracy,confab_avg_total_tokens,full_arbitration_accuracy,quality_gap_vs_full_arbitration,token_savings_vs_full_arbitration
+financebench,llama,balanced,oracle_gold,0.72,5275.4,0.68,-0.039999999999999925,0.07394859443954882
+financebench,qwen,balanced,oracle_gold,0.72,4996.5,0.66,-0.05999999999999994,0.18657163509439123

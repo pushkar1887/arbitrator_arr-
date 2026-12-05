@@ -1,0 +1,3 @@
+dataset,family,evidence_regime,system,threshold_profile,n,supported_accuracy,evidence_supported_rate,answer_acceptance_rate,avg_total_tokens,p95_latency_s,escalation_rate
+financebench,llama,oracle_gold,full_arbitration,balanced,50,0.6,0.84,0.86,7958.9,329.2073,1.0
+financebench,qwen,oracle_gold,full_arbitration,balanced,50,0.52,0.78,0.86,8683.5,926.0983999999999,1.0

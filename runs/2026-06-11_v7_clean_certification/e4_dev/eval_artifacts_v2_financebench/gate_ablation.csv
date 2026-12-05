@@ -1,0 +1,7 @@
+dataset,system,family,threshold_profile,evidence_regime,gate_policy,n,escalation_rate,supported_accuracy_under_policy,rescue_count,harm_count,net_rescue
+financebench,full_arbitration,llama,balanced,oracle_gold,confidence_only,50,0.08,0.5,1,0,1
+financebench,full_arbitration,llama,balanced,oracle_gold,numeric_only,50,0.16,0.5,1,0,1
+financebench,full_arbitration,llama,balanced,oracle_gold,full_finance_gate,50,0.68,0.54,3,0,3
+financebench,full_arbitration,qwen,balanced,oracle_gold,confidence_only,50,0.04,0.48,0,0,0
+financebench,full_arbitration,qwen,balanced,oracle_gold,numeric_only,50,0.08,0.48,0,0,0
+financebench,full_arbitration,qwen,balanced,oracle_gold,full_finance_gate,50,0.68,0.48,1,1,0

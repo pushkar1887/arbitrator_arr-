@@ -1,0 +1,9 @@
+dataset,family,threshold_profile,evidence_regime,baseline,n_pairs,supported_accuracy_delta,ci_low,ci_high,confab_wrong_baseline_right,confab_right_baseline_wrong,mcnemar_p,cost_delta_mean,cost_delta_ci_low,cost_delta_ci_high,holm_adjusted_mcnemar_p,holm_reject_0_05
+financebench,qwen,balanced,oracle_gold,single_rag,50,0.058769999999999996,0.0,0.14,0,3,0.25,3149.06865,2779.9400000000005,3516.76,1.0,False
+financebench,qwen,balanced,oracle_gold,self_check,50,0.01943,-0.040000000000000036,0.08000000000000007,1,2,1.0,1494.90145,848.2399999999998,2015.5600000000004,1.0,False
+financebench,qwen,balanced,oracle_gold,random_budget_matched,50,0.03902,0.0,0.09999999999999998,0,2,0.5,305.03161,-267.90000000000055,854.3200000000006,1.0,False
+financebench,qwen,balanced,oracle_gold,full_arbitration,50,0.05896,0.0,0.12000000000000005,0,3,0.25,-1148.94215,-1605.3000000000002,-722.8999999999996,1.0,False
+financebench,llama,balanced,oracle_gold,single_rag,50,0.11812,0.020000000000000018,0.22000000000000003,1,7,0.0703125,3473.68203,3118.0,3866.94,0.4921875,False
+financebench,llama,balanced,oracle_gold,self_check,50,0.16011999999999998,0.040000000000000036,0.27999999999999997,1,9,0.021484375,2071.27191,1677.7399999999998,2491.6000000000004,0.171875,False
+financebench,llama,balanced,oracle_gold,random_budget_matched,50,0.05903,-0.020000000000000018,0.14,1,4,0.375,633.91586,103.83999999999924,1143.9400000000005,1.0,False
+financebench,llama,balanced,oracle_gold,full_arbitration,50,0.0411,-0.039999999999999925,0.12,1,3,0.625,-421.21401,-771.6799999999994,-96.32000000000062,1.0,False

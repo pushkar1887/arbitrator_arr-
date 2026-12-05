@@ -1,0 +1,43 @@
+{
+  "test_rows": 1147,
+  "dev_rows": 883,
+  "test_excluded": 104,
+  "dev_excluded": 748,
+  "pool": 1178,
+  "in_scope": 1158,
+  "in_scope_by_split": {
+    "test": 1025,
+    "dev": 133
+  },
+  "out_of_scope_reasons": {
+    "empty_gold": 15,
+    "canonical_form_rejected": 5
+  },
+  "gold_kinds": {
+    "percent": 667,
+    "yes_no": 20,
+    "number": 465,
+    "other": 11,
+    "empty": 15
+  },
+  "gold_units": {
+    "percent": 668,
+    "none": 497,
+    "shares": 1,
+    "usd": 7,
+    "usd_million": 4,
+    "usd_thousand": 1
+  },
+  "retrieval_inspected_in_scope": 275,
+  "program_consistent_in_scope": {
+    "True": 1067,
+    "": 19,
+    "False": 72
+  },
+  "mismatch_classes": {
+    "different_value": 51,
+    "sign_flip": 11,
+    "power_of_ten": 9,
+    "gold_not_a_number": 1
+  }
+}

@@ -1,0 +1,5 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+finqa,confab,llama,retrieved_bm25,6,0.44166666666666676,0.4370833333333333
+finqa,confab,qwen,retrieved_bm25,6,0.30833333333333346,0.3207499999999999
+finqa,single_rag,llama,retrieved_bm25,6,0.27500000000000013,0.2870833333333333
+finqa,single_rag,qwen,retrieved_bm25,6,0.30833333333333346,0.3207499999999999

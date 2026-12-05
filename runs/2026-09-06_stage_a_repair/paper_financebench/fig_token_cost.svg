@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="614" viewBox="0 0 920 614">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="28" font-family="Arial" font-size="18" font-weight="700">Average total tokens by system</text>
+<text x="20" y="75" font-family="Arial" font-size="12">financebench confab llama</text>
+<rect x="260" y="58" width="476" height="20" fill="#4467c4"/>
+<text x="744" y="73" font-family="Arial" font-size="12">6695.840</text>
+<text x="20" y="109" font-family="Arial" font-size="12">financebench confab qwen</text>
+<rect x="260" y="92" width="466" height="20" fill="#4467c4"/>
+<text x="734" y="107" font-family="Arial" font-size="12">6553.400</text>
+<text x="20" y="143" font-family="Arial" font-size="12">financebench confidence_only_routing llama</text>
+<rect x="260" y="126" width="357" height="20" fill="#4467c4"/>
+<text x="625" y="141" font-family="Arial" font-size="12">5024.630</text>
+<text x="20" y="177" font-family="Arial" font-size="12">financebench confidence_only_routing qwen</text>
+<rect x="260" y="160" width="358" height="20" fill="#4467c4"/>
+<text x="626" y="175" font-family="Arial" font-size="12">5033.490</text>
+<text x="20" y="211" font-family="Arial" font-size="12">financebench cross_family_confab llama+qwen|arb=</text>
+<rect x="260" y="194" width="511" height="20" fill="#4467c4"/>
+<text x="779" y="209" font-family="Arial" font-size="12">7174.480</text>
+<text x="20" y="245" font-family="Arial" font-size="12">financebench cross_family_full_arbitration llama</text>
+<rect x="260" y="228" width="544" height="20" fill="#4467c4"/>
+<text x="812" y="243" font-family="Arial" font-size="12">7640.200</text>
+<text x="20" y="279" font-family="Arial" font-size="12">financebench full_arbitration llama</text>
+<rect x="260" y="262" width="550" height="20" fill="#4467c4"/>
+<text x="818" y="277" font-family="Arial" font-size="12">7733.660</text>
+<text x="20" y="313" font-family="Arial" font-size="12">financebench full_arbitration qwen</text>
+<rect x="260" y="296" width="580" height="20" fill="#4467c4"/>
+<text x="848" y="311" font-family="Arial" font-size="12">8142.680</text>
+<text x="20" y="347" font-family="Arial" font-size="12">financebench random_budget_matched llama</text>
+<rect x="260" y="330" width="417" height="20" fill="#4467c4"/>
+<text x="685" y="345" font-family="Arial" font-size="12">5858.780</text>
+<text x="20" y="381" font-family="Arial" font-size="12">financebench random_budget_matched qwen</text>
+<rect x="260" y="364" width="432" height="20" fill="#4467c4"/>
+<text x="700" y="379" font-family="Arial" font-size="12">6069.010</text>
+<text x="20" y="415" font-family="Arial" font-size="12">financebench self_check llama</text>
+<rect x="260" y="398" width="305" height="20" fill="#4467c4"/>
+<text x="573" y="413" font-family="Arial" font-size="12">4287.200</text>
+<text x="20" y="449" font-family="Arial" font-size="12">financebench self_check qwen</text>
+<rect x="260" y="432" width="333" height="20" fill="#4467c4"/>
+<text x="601" y="447" font-family="Arial" font-size="12">4681.570</text>
+<text x="20" y="483" font-family="Arial" font-size="12">financebench self_consistency_k3 llama</text>
+<rect x="260" y="466" width="529" height="20" fill="#4467c4"/>
+<text x="797" y="481" font-family="Arial" font-size="12">7427.740</text>
+<text x="20" y="517" font-family="Arial" font-size="12">financebench self_consistency_k3 qwen</text>
+<rect x="260" y="500" width="559" height="20" fill="#4467c4"/>
+<text x="827" y="515" font-family="Arial" font-size="12">7848.860</text>
+<text x="20" y="551" font-family="Arial" font-size="12">financebench single_rag llama</text>
+<rect x="260" y="534" width="184" height="20" fill="#4467c4"/>
+<text x="452" y="549" font-family="Arial" font-size="12">2583.940</text>
+<text x="20" y="585" font-family="Arial" font-size="12">financebench single_rag qwen</text>
+<rect x="260" y="568" width="184" height="20" fill="#4467c4"/>
+<text x="452" y="583" font-family="Arial" font-size="12">2595.540</text>
+</svg>

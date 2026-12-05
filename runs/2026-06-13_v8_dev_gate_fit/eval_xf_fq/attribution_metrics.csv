@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n,citation_precision,citation_recall,source_quote_valid_rate,unsupported_correct_rate,supported_correct_rate
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,200,0.9606365159128978,1.0,0.772020725388601,0.01,0.73

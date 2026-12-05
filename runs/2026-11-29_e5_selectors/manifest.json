@@ -1,0 +1,26 @@
+{
+  "analysis": "e5",
+  "command": "scripts/analyze_target_fragility.py --analysis e5 --stage_a_dir D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair --out_dir D:\\emnlp_indus\\runs\\2026-11-29_e5_selectors",
+  "api_calls": 0,
+  "status": "exploratory (Stage A rows were inspected during the redesign)",
+  "python": "3.10.9",
+  "seed": 13,
+  "n_boot": 2000,
+  "n_sim": 2000,
+  "git_commit": "4e3170be8d11280ac9af1b03ef6718dbeea0bc61",
+  "git_dirty": true,
+  "inputs": {
+    "D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair\\counterfactual\\counterfactual_eval.csv": "e4d0c1e1114e4e7f05b3f7380cd93deab72b6127f1b66ae5f021e1cda2690f56",
+    "D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair\\eval_finqa_repaired\\rescored_results.jsonl": "4e3883d078cfd03b9e16459f35ab27a9dc84996d0282017236e2ffe0c55c78e6",
+    "D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair\\eval_financebench_repaired\\rescored_results.jsonl": "427a3a5e309fc1285e81f2b962a69b5cb7b751095d676cae285b570fef816fe9",
+    "D:\\emnlp_indus\\data\\derived\\financebench_sample_150.csv": "be9619e268155cc4c0912fe82d4ccc1f52e66a1b1ec4da6650900e3c7ad94eb8"
+  },
+  "code": {
+    "scripts/analyze_target_fragility.py": "e5a43f714d694252c5f0f6a314aac6f6383a219b2d2f891d33638fa8bf443423",
+    "confab/targets.py": "c22e2500b9395868949b0302653cbe16555b9f66996477c9a3657b2e5458937a",
+    "confab/fragility.py": "7a4dfc73b3dbca6a6d79c1a77591505d618860b3af4db21de9218dfb2916b0eb",
+    "confab/evaluators.py": "7e11d22ecb7b5798d5e55496f7cbdec486f45e9edcac1bec9b8bc2ea67e9f55e",
+    "confab/counterfactuals.py": "61ea9fff04b9a31b23d36a8079007f2792916deb80ee9ffd8880b999d6970f33",
+    "confab/significance.py": "9793dc2661bf2643cf0bdf66960aed031eb749cd2095a8cf50fe3dcdd50afbe1"
+  }
+}

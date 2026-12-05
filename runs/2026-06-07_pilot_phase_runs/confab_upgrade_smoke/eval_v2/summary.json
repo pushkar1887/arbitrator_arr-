@@ -1,0 +1,85 @@
+{
+  "input": "D:\\emnlp_indus\\.codex_tmp\\confab_upgrade_smoke\\results.jsonl",
+  "num_records": 0,
+  "groups": [],
+  "arbitration": {
+    "cross_family_disagreements": 0,
+    "arbitration_outcome_counts": {},
+    "arbitration_outcome_rates": {}
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [],
+  "calibration": {
+    "n": 0,
+    "ece": null,
+    "brier_score": null,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 9,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      }
+    ]
+  },
+  "stratified_calibration": [],
+  "manual_audit": {
+    "n": 0
+  }
+}

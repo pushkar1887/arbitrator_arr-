@@ -1,0 +1,3 @@
+system,family,threshold_profile,evidence_regime,n,escalation_rate,supported_accuracy,avg_tokens,cost_per_supported_correct,screening_only
+confab,llama,aggressive,retrieved_bm25,2,0.0,0.0,320.0,,True
+confab,llama,balanced,retrieved_bm25,2,0.0,0.0,320.0,,True

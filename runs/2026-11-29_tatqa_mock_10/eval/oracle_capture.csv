@@ -1,0 +1,10 @@
+system,source_system,dataset,family,threshold_profile,evidence_regime,paired_instances,oracle_rescues,captured_rescues,oracle_capture,escalation_rate,realized_harms,validity_scope
+historical_confidence,cross_family_full_arbitration,tatqa,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0,0,,0.4,0,same_row_exhaustive_replay
+hard_rules_only,cross_family_full_arbitration,tatqa,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0,0,,0.7,0,same_row_exhaustive_replay
+always,cross_family_full_arbitration,tatqa,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0,0,,1.0,0,same_row_exhaustive_replay
+historical_confidence,full_arbitration,tatqa,llama,balanced,retrieved_bm25,10,0,0,,0.2,0,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,tatqa,llama,balanced,retrieved_bm25,10,0,0,,0.7,0,same_row_exhaustive_replay
+always,full_arbitration,tatqa,llama,balanced,retrieved_bm25,10,0,0,,1.0,0,same_row_exhaustive_replay
+historical_confidence,full_arbitration,tatqa,qwen,balanced,retrieved_bm25,10,0,0,,0.1,0,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,tatqa,qwen,balanced,retrieved_bm25,10,0,0,,0.8,0,same_row_exhaustive_replay
+always,full_arbitration,tatqa,qwen,balanced,retrieved_bm25,10,0,0,,1.0,0,same_row_exhaustive_replay

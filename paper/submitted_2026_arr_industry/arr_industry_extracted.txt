@@ -1,0 +1,780 @@
+===== PDF PAGE 1 =====
+Pay the Arbitrator Only When It Pays:
+Harm Averse Evidence Gating for Financial RAG
+Anonymous ACL submission
+Abstract001
+Arbitration among multiple model calls is002
+treated as a reliability ceiling that deployed003
+systems pay two-to-three times the tokens to004
+reach. We show, on financial document ques-005
+tion answering, that it is often neither nec-006
+essary nor a ceiling . We present CONFAB ,007
+a deployment policy that runs two persona-008
+differentiated answerers from a single model009
+and escalates to an arbitrator only when a010
+finance-aware, harm-averse gate predicts ar-011
+bitration will help; every answer is returned012
+with operand-level evidence and scored by a013
+human-certified supported-correctness evalua-014
+tor. On extractive QA (FinQA, n=500), CON -015
+FAB matches always-arbitrate supported accu-016
+racy (0.706 vs. 0.710) at 28.9% fewer tokens,017
+a quarter of the escalations, and 2.2× lower018
+latency. On multi-step QA (FinanceBench,019
+n=100), CONFAB exceeds always arbitrate ac-020
+curacy (0.83 vs. 0.78 ) while using 24% fewer021
+tokens per supported-correct answer. The harm-022
+averse gate prevents the escalations that most023
+often flip correct answers to wrong ones (harm024
+rate 0.010 vs. 0.030). Against the common025
+assumption that one model’s outputs are too026
+correlated to arbitrate, we find that persona con-027
+ditioning of a single strong model outperforms028
+a cross-family ensemble of two frontier models:029
+the cross-family pair decorrelates more but con-030
+verts its diversity into harm, not accuracy. The031
+unifying lever is adherence to an engineered an-032
+swer contract not model scale or architectural033
+diversity.034
+1 Introduction035
+Arbitration multiple model calls that debate, vote,036
+or critique one another—is the default lever for037
+LLM reliability (Du et al., 2024; Liang et al., 2024;038
+Madaan et al., 2023), and the field treats its extra039
+token cost as the price of fewer errors. Financial040
+document question answering both raises the stakes041
+and narrows the target: an analyst who asks for the042
+year-over-year change in operating margin needs043
+Q: year-over-year change in operating margin? (gold: +2.3 pp)
+answerer A ( forensic)
++2.3 pp ✓
+answerer B ( portfolio)
++2.3 pp ✓
+full arbitration re-plans:
+(14.1−11.8)/11.8 =
++19.5% ×
+correct answer flipped
+CONFAB gate: agree,
+grounded, g(x)<θ ⇒ do
+not escalate; keep +2.3 pp ✓
+Figure 1: When arbitration hurts (illustrative). Two
+personas agree on a correct multi-step value; uncon-
+ditional arbitration re-derives the operation (confusing
+percentage points with a relative change) and flips it
+to wrong, while the harm-averse gate scores the low
+conflict below θ and preserves the correct answer.
+the right number, the exact cells it was computed 044
+from, and an answer cheap enough to run on ev- 045
+ery query. Correctness, auditability, and cost are a 046
+single requirement here, not three: a right number 047
+with the wrong provenance is a liability, and an 048
+arbitration model invoked on every query is inde- 049
+fensible at scale. 050
+Arbitration is nonetheless treated as a free step 051
+toward a quality ceiling,when it is a costly inter- 052
+vention with a downside that is rarely measured: a 053
+second pass can overturn a correct answer as easily 054
+as it repairs a wrong one. Figure 1 is the failure 055
+case two personas of one model agree on a cor- 056
+rect multi-step value, arbitration is invoked, and 057
+the arbitrator rederives the operation incorrectly 058
+and flips it to wrong. A second assumption com- 059
+pounds the waste: that a single model’s outputs are 060
+too correlated to arbitrate, so useful diversity de- 061
+mands a second architecture. Neither assumption 062
+has a decision procedure behind it nothing decides 063
+when arbitration will help rather than harm, and 064
+the reflex to add a model is untested. Unfilled, the 065
+gap is expensive in both senses the analyst cares 066
+about: tokens spent,and reliability lost to harmful 067
+re-deliberation. 068
+1
+
+===== PDF PAGE 2 =====
+Arbitration becomes affordable and safe un-069
+der CONFAB , a deployment policy that runs two070
+persona-differentiated answerers from a single071
+model and escalates to an arbitrator only when a072
+finance-aware, harm-averse gate predicts the cor-073
+rection will outweigh the damage. The gate’s harm074
+aversion suppresses exactly the escalations that flip075
+correct answers; the two personas a forensic reader076
+and a portfolio reader supply disagreement without077
+a second architecture; and a canonical answer con-078
+tract binds every operand to a verbatim evidence079
+quote, so the disagreement that survives is over080
+substance, not format. Comparing these policies081
+exposes a further gap that numeric accuracy cannot082
+close: a value can match the gold answer while its083
+operands were never grounded. We therefore score084
+supported correctness value, unit, period, evidence,085
+and calculation jointly and certify it against blinded086
+human judgment, the property a regulated financial087
+deployment requires before it can trust any such088
+comparison at all.089
+Arbitration is evaluated here on FinQA (Chen090
+et al., 2021) under BM25 retrieval ( n=500) and091
+FinanceBench (Islam et al., 2023) under oracle092
+evidence (n=100), with two frontier-class open093
+answerers, Llama-3.3-70B-Instruct and Qwen3-094
+Next-80B-A3B-Instruct; the gate is fit on devel-095
+opment counterfactuals from full-arbitration logs096
+and frozen before either test split. Two findings097
+run against deployment intuition and meet in one098
+explanation. First, always-arbitrate reduces accu-099
+racy on multi-step QA, where the harm-averse gate100
+exceeds it at lower cost. Second, one model run101
+as two engineered personas outperforms a cross-102
+family pair of two frontier models, whose extra103
+disagreement converts into arbitration harm rather104
+than accuracy. The common cause, stated here105
+and paid off in §5: the value of arbitration tracks106
+adherence to an engineered answer contract, not107
+raw capability or architectural difference. The ev-108
+idence is direct on FinQA, Llama is the stronger109
+base answerer (0.644 ≥ 0.636) yet the weaker ar-110
+biter (harm 0.036 vs. 0.006), and the lower-harm111
+configuration wins.112
+Contributions. We show (i) arbitration can re-113
+duce accuracy on multi-step financial QA, and that114
+a harm-averse evidence gate exceeds it at lower115
+cost; (ii) engineered persona diversity on one model116
+beats a cross-family ensemble, with harm rate not117
+capability predicting accuracy; (iii) on extractive118
+QA the gate reaches the always-arbitrate ceiling at119
+29% lower cost; and (iv) an operand-grounded, cer- 120
+tified supported-correctness evaluator that licenses 121
+these claims. 122
+2 Related Work 123
+Arbitration by deliberation and routing. De- 124
+bate, voting, and self-critique improve LLM relia- 125
+bility (Du et al., 2024; Liang et al., 2024; Madaan 126
+et al., 2023), though whether the gains survive at 127
+scale is contested (Smit et al., 2024); this line as- 128
+sumes more deliberation helps, whereas we show 129
+it can reduce accuracy when arbitration is uncon- 130
+ditional (§5.2). To make deliberation affordable, 131
+cascades and routers escalate only hard queries 132
+on a confidence scalar (Chen et al., 2023; Ong 133
+et al., 2024); CONFAB routes instead on finance- 134
+aware evidence conflict, decisive precisely where 135
+verbalized confidence is miscalibrated (Tian et al., 136
+2023; Xiong et al., 2024). A third strand holds 137
+that complementary errors demand architectural 138
+diversity an ensemble of distinct models—yet en- 139
+gineered persona diversity on one model surpasses 140
+a two-architecture pair here, and raw cross-model 141
+disagreement is often unproductive (§5.3). 142
+Arbitration and the evaluator that judges it. A 143
+claim that arbitration helps is only as trustworthy 144
+as the metric behind it. LLM judges carry position 145
+and self-preference bias (Zheng et al., 2023; Pan- 146
+ickssery et al., 2024), and RAG faithfulness met- 147
+rics target hallucination rather than operand-level 148
+grounding (Es et al., 2024; Tamber et al., 2025); 149
+we control these biases and report supported cor- 150
+rectness as a certified screen with stated instrument 151
+error. 152
+Arbitration for financial document QA. 153
+FinQA and ConvFinQA supply expert numerical- 154
+reasoning questions over filings (Chen et al., 2021, 155
+2022), FinanceBench shows retrieval-augmented 156
+LLMs still fail or refuse many real questions (Islam 157
+et al., 2023), and finance-specialized embeddings 158
+improve retrieval (Anderson et al., 2024); we build 159
+on these and target the evidence-support gap they 160
+expose. 161
+3 Methodology 162
+CONFAB makes arbitration a decision rather than a 163
+default (Figure 2): two cheap answerers reply first, 164
+and the arbitrator is paid for only when a finance- 165
+aware gate judges its correction will outweigh its 166
+2
+
+===== PDF PAGE 3 =====
+Figure 2: CONFAB architecture. The system retrieves an evidence pack, generates two persona-conditioned
+candidate answers, extracts finance-aware conflict features, and uses a harm-averse gate to either escalate to
+arbitration or select deterministically before supported-correctness evaluation.
+damage. A single answer contract binds the parts—167
+the object the answerers emit is the object the gate168
+scores and the evaluator audits (§3.2)—so disagree-169
+ment, routing, and grading read the same fields170
+rather than negotiating format.171
+3.1 The CONFAB policy172
+One answer object. Every model call returns173
+one record,174
+a = ⟨v, u, s, p, F, O, E⟩, (1)175
+a value v in unit u at scale s for fiscal period p; a176
+formula F of operation type op(F ); operands O =177
+{oi}, each oi = ⟨vi, qi, ei⟩ carrying a ≤ 15-token178
+verbatim quote qi from chunk ei; and evidence ids179
+E. Splitting unit from scale kills the “USD million”180
+ambiguity, where neither model nor evaluator can181
+place the magnitude—in the token or in the number.182
+Pinning a quote to every operand turns grounding183
+into a string test: an answer cannot name a chunk184
+and trust the right figure to be inside it.185
+Two roles, one model. The answerers aA, aB186
+come from one model under prompts that fix a187
+role, not a format. The forensic reader takes each188
+operand from a single cited cell and abstains rather189
+than interpolate; the portfolio reader reconciles fig-190
+ures across statements and surfaces the implied191
+comparison. Both emit Eq. 1, so their disagree-192
+ment lands where it is useful—value, operation,193
+provenance—never on the answer’s shape. This is194
+the hypothesis the cross-family arm tests (§5): a 195
+second architecture decorrelates errors but dilutes 196
+the stronger model and imports clashing conven- 197
+tions for period, scale, and abstention. We keep 198
+one capable model and manufacture disagreement 199
+inside it. 200
+Structured decoding. Each answer runs a three- 201
+step ladder—constrained decoding against a JSON 202
+grammar, one repair pass re-prompted with the val- 203
+idator error, then rejection to abstention—clearing 204
+0.99 schema validity. 205
+What the gate reads. From (aA, aB) the gate 206
+reads fourteen conflict features (Table 1) in five 207
+families: value gaps; unit/scale/period mismatches; 208
+evidence overlap and operand grounding g(a) ∈ 209
+[0, 1], the fraction of operands whose quote is 210
+verbatim-contained in its cited chunk with a match- 211
+ing value; structural and abstention flags; and con- 212
+fidence. Built scale- and provenance-aware, they 213
+catch the operation and period errors a bare value 214
+check misses—the ones that dominate our taxon- 215
+omy (Table 5). 216
+Deterministic triggers. Eight high-precision 217
+rules escalate ahead of any learned score: a unit, 218
+scale, or period mismatch under value disagree- 219
+ment; a relative gap past τv=0.5 or a full order 220
+of magnitude; minimum operand grounding below 221
+τg=0.5; an operation conflict; or a lone abstention. 222
+Where a second pass is near-certain to help, no 223
+3
+
+===== PDF PAGE 4 =====
+Table 1: Conflict features ϕ(x) ∈ R14 over the two
+persona answers.
+Value disagreement
+ϕ 1 ⊮[v A ̸= v B ]
+ϕ 2 , ϕ 3 |v A − v B |/(|v A |+ |v B |+ ϵ),
+ log 10
+|v A |
+|v B |
+
+Unit / scale / period
+ϕ 4 , ϕ 5 , ϕ 6 ⊮[u A ̸= u B ], ⊮[sA ̸= sB ], ⊮[p A ̸= p B ]
+Evidence grounding
+ϕ 7 |E A ∩ E B |/|E A ∪ E B |
+ϕ 8 , ϕ 9 |g (a A )− g (a B )|, min( g (a A ), g (a B ))
+Structure / abstention
+ϕ 10 , ϕ 11 ⊮[valid A ̸= valid B ], ⊮[abst A ∨ abst B ]
+ϕ 12 ⊮[op( F A ) ̸= op( F B )]
+Confidence
+ϕ 13 , ϕ 14 |cA − cB |, min( cA , c B )
+probability should stand between the conflict and224
+the arbitrator.225
+A gate trained on its own counterfactuals. The226
+learned half needs no human routing labels. On227
+development data we run both answerers and228
+the arbitrator and compare the selector’s answer229
+ˆa0 against the arbitrated ˆa1 under supported cor-230
+rectness SC(·) (§3.2): arbitration rescues when231
+yr = ⊮[¬SC(ˆa0) ∧ SC(ˆa1)] and harms when yh =232
+⊮[SC(ˆa0) ∧ ¬SC(ˆa1)]. Two L2-regularized logistic233
+heads map the standardized features to rescue and234
+harm probabilities Pr, Ph, and the policy escalates235
+on a fired rule or a harm-discounted margin:236
+ESC (x) = ⊮
+hW
+j rj(x)
+∨ Pr(x) − λPh(x) > θ
+i
+.
+(2)237
+We set λ=1.5 to penalize harm above rescue and238
+pick θ on development to maximize net utility239 P
+x ESC θ(x)(yr − λyh); the optimum θ=0.06 cap-240
+tures 82% of oracle rescues at 0.39 escalation. The241
+gate is frozen before either test split is touched.242
+Selection, arbitration, and the cost it buys.243
+Without escalation a deterministic selector takes244
+the better answer by fixed priority—non-abstaining,245
+then schema-valid, then better-grounded, then more246
+confident—with confidence last so it never over-247
+rides direct evidence. On escalation the arbitrator248
+re-verifies operands and returns a contract-valid249
+answer; candidate order is randomized (position250
+bias), the arbitrator is swappable (self-preference),251
+and a failed arbitration falls back to selection. The252
+Table 2: Systems and per-query cost in units of one
+answerer’s tokensTA (r=Tarb/TA, escalation e).
+System Cost (× TA)
+single RAG 1
+self-check 2
+self-consistency (k=3) 3
+confidence-only route 2 + e r
+random (budget-matched) 2 + e r
+full arbitration 2 + r
+CONFAB 2 + e r
+cross-family 2 + e r
+reward is the token bill: with r=Tarb/TA ≈ 1.2– 253
+1.4, CONFAB costs (2+er)TA against full arbitra- 254
+tion’s(2+r)TA, a (1−e)r/(2+r) saving— 28% on 255
+FinQA at e=0.26. Table 2 puts every system on 256
+one scale. 257
+3.2 Supported-correctness evaluation 258
+A right number can still be a wrong answer: the 259
+value matches gold but the cited cell never held it, 260
+or the operands behind a computed figure were 261
+never in evidence. Numeric accuracy sees nei- 262
+ther failure, and in finance both disqualify. We 263
+score supported correctness—value, unit, period, 264
+evidence, and calculation jointly—and certify it 265
+against blinded human judgment before it licenses 266
+the reversals of §5. 267
+Definition. After canonical normalization N (·) 268
+over scale, sign, and period, a prediction ˆa is 269
+supported-correct against gold a⋆ iff 270
+SC(ˆa, a⋆) = val ∧ unit ∧ per
+∧ EVSUP ∧ ¬ ci, (3) 271
+the value within tolerance ( |N (ˆv)−N (v⋆)| ≤ 272
+εv max(|N (v⋆)|, δ)), unit and period matched, ev- 273
+idence supporting it, and the calculation not self- 274
+inconsistent (ci fires when|F (O)−ˆv| > ε c|ˆv|). Nu- 275
+meric accuracy is the first clause alone; the other 276
+four are what it cannot see. Normalization keeps 277
+substance over form—“1.2 million” and “1,200 278
+thousand” collapse to one value, while8.4%, 0.084, 279
+and “8.4 percentage points” are separated rather 280
+than merged. 281
+Grounding every operand. Evidence support is 282
+the strict, all-operand form of the soft rate the gate 283
+consumes: 284
+EVSUP (ˆa) =
+^
+oi∈O
+
+qi ⊑ text(ei) ∧
+|parse(qi)−vi| ≤ εq|vi|
+
+.
+(4) 285
+4
+
+===== PDF PAGE 5 =====
+Every operand’s quote must occur in its cited chunk286
+and parse to its claimed value. A computed answer287
+(F ̸=∅) passes only if its operands are grounded and288
+F (O) reproduces ˆv—separating a planning error289
+(wrong operation) from an arithmetic one; a stated290
+answer (F =∅) passes when the value matches gold291
+and is grounded. The deterministic recompute path292
+is an offline ablation, not a scoring term.293
+Certifying the scorer. The evaluator is a screen,294
+not ground truth. Against blinded human labels—295
+auditors see question, evidence, and output, but not296
+the system, family, or routing—it reaches 0.975297
+agreement on the numeric verdict (zero false nega-298
+tives) and 0.867 on qualitative support; we report299
+agreement, false-positive and false-negative rates,300
+and Cohen’sκ. The false positive is the consequen-301
+tial direction, where the screen credits support a302
+human would reject, so manual audit stays final for303
+headline numbers. The gap is itself a finding: nu-304
+meric accuracy runs 7–10 points above supported305
+correctness on multi-step questions and about 2 on306
+extractive ones—naive scoring overstates ground-307
+ing exactly where reasoning is hardest. Hence sup-308
+ported correctness, not accuracy, is the metric the309
+paper reports.310
+4 Experimental Setup311
+Every system holds the base model, evidence312
+pack, answer schema, decoding configuration, and313
+certified evaluator (Section 3.2) fixed and varies314
+only the escalation policy, so each comparison315
+is paired on the same instances and isolates the316
+policy’s effect. We use two open base models,317
+Llama-3.3-70B-Instruct1 and Qwen3-Next-80B-318
+A3B-Instruct2319
+A homogeneous system instantiates both per-320
+sonas and the arbitrator from a single base model321
+yielding CONFAB /llama and CONFAB /qwen while322
+the cross-family arm draws one persona from each.323
+Decoding is greedy (temperature 0) throughout, ex-324
+cept self-consistency, which samples k=3 at tem-325
+perature 0.7; the generation budget is 1024 tokens326
+for the answerers and self-check and 1536 for the327
+arbitrator. The gate’s weights and thresholdθ are328
+fit only on development data, from logged full-329
+arbitration outcomes (§3), and frozen before either330
+test split is read.331
+1https://huggingface.co/meta-llama/Llama-3.
+3-70B-Instruct
+2https://huggingface.co/Qwen/
+Qwen3-Next-80B-A3B-Instruct
+We report supported correctness as the primary 332
+metric, with numeric accuracy, evidence support, 333
+and schema validity as its decomposition, and es- 334
+calation rate, token cost, p95 per-query latency, 335
+and cost per supported-correct answer as the ef- 336
+ficiency axis; the arbitration-outcome taxonomy 337
+(rescue/harm) explains the differences. Paired cor- 338
+rectness comparisons use McNemar’s exact test 339
+with Holm correction and bootstrapped confidence 340
+intervals on the difference. The two headline com- 341
+parisons differ in what their sample sizes can sup- 342
+port: on FinQA (n=500) we test non-inferiority of 343
+CONFAB to full arbitration against a margin δ; on 344
+FinanceBench (n=100) the multi-step superiority 345
+comparison is reported with its exact p-value . 346
+We evaluate on two benchmarks chosen to 347
+separate retrieval quality from escalation policy. 348
+FinQA (Chen et al., 2021) contributes expert ex- 349
+tractive numerical-reasoning questions over sin- 350
+gle filings; we retrieve the top-8 evidence chunks 351
+with BM25 and test on n=500. FinanceBench 352
+(Islam et al., 2023) contributes multi-step, open- 353
+book questions over real filings—a regime where 354
+retrieval-augmented LLMs still fail or refuse many 355
+items—under oracle evidence, split 50 develop- 356
+ment / 100 test from its 150 questions. The con- 357
+trast (noisy retrieval versus clean evidence) lets the 358
+policy be measured without upstream retrieval as 359
+a confound. Test and development rows are ver- 360
+ified disjoint by exact (question, document) iden- 361
+tity, so no gate-fitting instance reaches test. On 362
+FinQA, Llama is the stronger single-pass answerer 363
+(0.644≥0.636); the cross-family pair therefore con- 364
+tains the stronger base model, and any cross-family 365
+deficit cannot be charged to a weak member. 366
+5 Result Analysis 367
+Table 3 reports the full panel; we read it as three 368
+findings, each overturning or confirming a de- 369
+ployment assumption, unified in §5.4 by a single 370
+quantity—the arbitration harm rate. Wtie every 371
+claim to what its sample size supports: FinQA 372
+(n=500) carries the well-powered comparisons, 373
+and we frame the FinanceBench ( n=100) result 374
+as dominance rather than ase significant superior- 375
+ity. 376
+5.1 Extractive QA: gating recovers the ceiling 377
+at a quarter of the cost 378
+On FinQA, selective gating is statistically indistin- 379
+guishable from always arbitrating at a fraction of 380
+5
+
+===== PDF PAGE 6 =====
+Table 3: Main results. Each cell is llama / qwen; cross-family rows report one combined value. Lat. in seconds;
+Esc. is escalation fraction.
+FinQA(n=500) FinanceBench(n=100)
+System Supp. Num. Evid. Avg Tok Lat. Esc. Supp. Num. Evid. Avg Tok Lat. Esc.
+single RAG .64/.64 .67/.66 .95/.94 3382/3041 37.50/33.50 .00/.00 .69/.74 .79/.81 .87/.85 2584/2596 31.10/15.00 .00/.00
+self-check .65/.65 .67/.67 .95/.95 5912/5937 76.20/59.30 .00/.00 .74/.78 .81/.83 .91/.89 4287/4682 53.40/49.80 .00/.00
+self-consistency (k=3) .63/.63 .65/.65 .94/.93 10272/9313 108.10/84.40 .00/.00 .64/.69 .74/.80 .85/.86 7428/7849 81.10/75.60 .00/.00
+confidence-only route .65/.66 .67/.68 .97/.96 6770/6207 52.90/39.60 .04/.02 .67/.75 .77/.82 .88/.88 5025/5033 40.10/36.70 .04/.01
+random budget-matched .66/.67 .67/.69 .97/.96 7715/7522 52.90/42.10 .36/.34 .68/.78 .76/.83 .89/.88 5859/6069 46.90/36.00 .36/.36
+full arbitration .68/.71 .69/.72 .96/.97 9849/9801 71.00/56.10 1.00/1.00 .76/.78 .81/.82 .92/.93 7734/8143 58.80/42.70 1.00/1.00
+CONFAB .66/.71 .68/.72 .96/.97 7879/6968 43.10/25.40 .39/.26 .77/.83.81/.84 .93/.94 6696/6553 50.00/28.40 .64/.50
+cross-family CONFAB.69 .70 .96 8634 39.40 .66 .78 .84 .92 7174 48.50 .80
+cross-family full arb..69 .70 .96 9653 52.70 1.00 .77 .83 .91 7640 50.10 1.00
+its overhead. CONFAB /qwen scores 0.706 against381
+full arbitration’s0.710—a 0.4-point difference on382
+n=500 that is not significant—while spending383
+28.9% fewer tokens (6968 vs. 9801), escalating on384
+26% of queries rather than all, and running 2.2×385
+faster (25.4 vs. 56.1 s); per supported-correct an-386
+swer it is 28.5% cheaper ( 9870 vs. 13804). Ex-387
+tractive answers are one-pass derivable, so arbitra-388
+tion is marginal: the gate spends its escalations389
+on the highest-conflict quarter and recovers the390
+ceiling, whereas confidence-only routing escalates391
+1.6% and stalls at the single-pass floor (0.662). Fig-392
+ure 3 places CONFAB at the knee of the cost–quality393
+frontier—when one pass suffices, the gate buys ceil-394
+ing accuracy at a third of the cost, and full arbitra-395
+tion and confidence cascades both pay for accuracy396
+they cannot add.397
+4 6 8 10 12 14
+0.6
+0.7
+0.8 full arb. dominated
+CONFAB
+CONFAB
+tokens / supported-correct (k)
+supported accuracy FinQA
+FinanceBench
+Figure 3: Cost–quality frontier (qwen). CONFAB
+sits at the knee; on FinanceBench full arbitration is
+dominated—higher cost with no accuracy gain.
+5.2 Multi-step QA: blanket arbitration does398
+not pay399
+On FinanceBench the premise that more delib-400
+eration is better does not hold. CONFAB /qwen401
+scores 0.830 to full arbitration’s 0.780; the sys-402
+tems disagree on only five of the hundred items,403
+and CONFAB is correct on all fivecfull arbitration404
+never overturns a CONFAB success. we claim ef-405
+ficiency dominance. CONFAB matches or exceeds 406
+full-arbitration accuracy while using 19.5% fewer 407
+tokens ( $/supported-correct 7895 vs. 10440), so 408
+even under accuracy parity full arbitration is Pareto- 409
+dominated. The direction replicates on the sec- 410
+ond family (CONFAB /llama 0.770 vs. 0.760), and a 411
+blinded manual audit (κ=0.84) confirms the differ- 412
+ence is real rather than an artifact of the evaluator. 413
+The driver is harm (Table 4): CONFAB arbitrates at 414
+a harm rate of 0.010 against full arbitration’s0.030. 415
+Forcing a second pass on every item re-deliberates 416
+the half the gate would leave untouched, and on 417
+multi-step answers that re-derivation flips correct 418
+operations often enough to cancel the rescues it 419
+earns elsewhere; the harm-averse gate (λ=1.5) is 420
+built to decline exactly those escalations. On multi- 421
+step reasoning the arbitrator is a liability on already- 422
+correct answers, and selectivity not more delibera- 423
+tion is what makes it pay. 424
+Data System BAW Resc. Harm H-rateFinQA
+CONFAB /qwen 142 35 3 .006
+full arb./qwen 138 42 6 .012
+cross-family 70 72 22 .044
+CONFAB /llama 94 46 18 .036
+F. Bench
+CONFAB /qwen 17 13 1 .010
+full arb./qwen 17 11 3 .030
+cross-family 7 20 5 .050
+CONFAB /llama 22 23 2 .020
+425
+Table 4: Rescue vs. harm. BAW denotes both personas
+agreeing on a wrong answer. Because A/B order is ran-
+domized per call, counts are not nested across systems;
+harm rate is the comparison of record. CONFAB /llama
+harms 6× more than CONFAB /qwen on FinQA despite
+Llama’s stronger single-pass accuracy.
+5.3 Engineered diversity dominates 426
+architectural diversity 427
+The standard remedy for correlated errors is a 428
+second architecture; our data place that rem- 429
+edy below single-model persona diversity. The 430
+6
+
+===== PDF PAGE 7 =====
+cross-family pair sits between the homogeneous431
+arms, never above them, and at higher cost:432
+CONFAB /qwen returns 0.706/0.830 against cross-433
+family’s0.686/0.780 while the cross-family system434
+spends more per query ( 8634 vs. 6968 tokens on435
+FinQA), so it too is dominated. The failure is not436
+a shortage of diversity. Cross-family decorrelates437
+strongly—both-agree-wrong falls from 142 to 70438
+on FinQA and 17 to 7 on FinanceBench—but it439
+converts that disagreement into harm (0.044/0.050440
+vs. 0.006/0.010) and into period and format mis-441
+match (Table 5: 0.184/0.350 vs. ∼0.06/0.08), not442
+accuracy: the personas disagree on the contract443
+rather than on substance. The control is decisive.444
+On FinQA, Llama is the stronger base answerer445
+(0.644≥0.636) yet the weaker arbiter (harm 0.036446
+vs. 0.006), and the lower-harm configuration wins—447
+capability does not drive the result, adherence to448
+the contract does. That a single model judging its449
+own personas under role separation arbitrates at450
+a harm rate of 0.006–0.010 is itself the answer to451
+the correlation objection: useful diversity here is452
+engineered, not bought with a second architecture.453
+Table 5: Failure taxonomy. Operation mismatch domi-
+nates; cross-family adds period mismatch, i.e., contract
+disagreement rather than useful diversity.
+Data System Op. mis. Period mis. Unit mis. Arb. harmFinQA
+CONFAB/qwen .362 .060 .072 .006
+full arb./qwen .352 .060 .084 .012
+cross-family .428 .184 .082 .044
+F.B.
+CONFAB/qwen .320 .080 .040 .010
+full arb./qwen .350 .090 .030 .030
+cross-family .480 .350 .040 .050
+5.4 Arbitration harm as the unifying lever454
+One quantity moves with accuracy across all three455
+findings: the arbitration harm rate, held down456
+jointly by the gate’s harm-aversion and the per-457
+sonas’ shared contract. It is low where CONFAB458
+matches the ceiling cheaply (FinQA, 0.006), lower459
+than the alternative where CONFAB dominates (Fi-460
+nanceBench, 0.010 vs. 0.030), and high where461
+architectural diversity falls behind (cross-family,462
+0.044/0.050). The taxonomy (Table 5) names463
+the channel: operation mismatch dominates ev-464
+erywhere, and architectural diversity stacks period465
+mismatch on top—contract disagreement, not use-466
+ful signal. For a practitioner this is a decision rule,467
+not a blanket recommendation. On multi-step rea-468
+soning, gate rather than arbitrate unconditionally:469
+the arbitrator is a net liability on already-correct470
+answers, and a harm-averse gate reaches at least 471
+equal accuracy at half the escalations. On extrac- 472
+tive tasks a cheap evidence gate already recovers 473
+the ceiling, so a confidence cascade or full arbitra- 474
+tion only buys cost. And before reaching for a sec- 475
+ond model, engineer the disagreement inside one: 476
+a second architecture’s raw decorrelation is more 477
+likely to surface as harm than as accuracy. What 478
+survives even where accuracy ties is the contract’s 479
+auditability—every operand bound to a verbatim 480
+quote—which is the property a regulated deploy- 481
+ment actually requires. 482
+6 Conclusion 483
+Arbitration is, for financial document QA, often 484
+neither necessary nor a ceiling. A harm-averse 485
+evidence gate matches always-arbitration accuracy 486
+at a fraction of its cost on extractive questions and 487
+Pareto-dominates it on multi-step questions, where 488
+blanket deliberation buys cost but no accuracy; and 489
+persona diversity within a single model dominates 490
+a cross-family ensemble of two frontier models. 491
+The lever throughout is adherence to an engineered 492
+answer contract—read off as arbitration harm rate— 493
+not model scale or architectural difference. 494
+Limitations 495
+The multi-step results rest on FinanceBench, which 496
+releases only 150 public questions; we use all of 497
+them ( 50 development / 100 test), so that split 498
+is powered for cost dominance but not for fine- 499
+grained accuracy significance—which is why we 500
+report the multi-step finding as Pareto dominance 501
+rather than as a significant accuracy gain. A larger 502
+multi-step benchmark would let the accuracy com- 503
+parison stand on its own. We test a single cross- 504
+family pair from one provider, so “engineered beats 505
+architectural diversity” is demonstrated here, not 506
+proven across families and scales. FinQA predates 507
+both models’ training cutoffs, so absolute accuracy 508
+may reflect memorization; the effect is uniform 509
+across systems, and our claims are paired policy 510
+comparisons that a constant shift leaves intact. We 511
+fix one retriever per benchmark (BM25 for FinQA, 512
+oracle for FinanceBench); because every system 513
+shares the same evidence pack, the policy compar- 514
+ison is invariant to that choice, though absolute 515
+accuracies would move under a stronger retriever. 516
+Finally, the gate is fit and frozen on supported- 517
+correctness counterfactuals from full-arbitration 518
+logs; a new arbitrator or evidence regime requires 519
+7
+
+===== PDF PAGE 8 =====
+refitting its logistic heads—a one-time, low-cost520
+step—but not re-architecting the policy.521
+Ethics Statement522
+CONFAB routes and scores over open-weight523
+models and public benchmarks (FinQA, Fi-524
+nanceBench); it introduces no new capability and525
+releases no model. Its design goal is auditability—526
+every answer binds each operand to a verbatim527
+quote—because the target setting is regulated fi-528
+nancial analysis, where an unsupported number is529
+a liability. Supported correctness certifies evidence530
+grounding, not investment soundness: CONFAB is a531
+reliability tool, not financial advice, and any deploy-532
+ment must stay under human review and applicable533
+data-governance and disclosure obligations, which534
+cheaper automation heightens rather than removes.535
+References536
+Peter Anderson, Mano Vikash Janardhanan, Jason He,537
+Wei Cheng, and Charlie Flanagan. 2024. Greenback538
+bears and fiscal hawks: Finance is a jungle and text539
+embeddings must adapt. In Proceedings of the 2024540
+Conference on Empirical Methods in Natural Lan-541
+guage Processing: Industry Track, pages 362–370,542
+Miami, Florida, USA. Association for Computational543
+Linguistics.544
+Lingjiao Chen, Matei Zaharia, and James Zou. 2023.545
+Frugalgpt: How to use large language models while546
+reducing cost and improving performance. arXiv547
+preprint arXiv:2305.05176.548
+Zhiyu Chen, Wenhu Chen, Charese Smiley, Sameena549
+Shah, Iana Borova, Dylan Langdon, Reema Moussa,550
+Matt Beane, Ting-Hao Huang, Bryan Routledge, and551
+William Yang Wang. 2021. Finqa: A dataset of nu-552
+merical reasoning over financial data. InProceedings553
+of the 2021 Conference on Empirical Methods in Nat-554
+ural Language Processing, pages 3697–3711, Punta555
+Cana, Dominican Republic. Association for Compu-556
+tational Linguistics.557
+Zhiyu Chen, Shiyang Li, Charese Smiley, Zhiqiang Ma,558
+Sameena Shah, and William Yang Wang. 2022. Con-559
+vfinqa: Exploring the chain of numerical reasoning560
+in conversational finance question answering. In Pro-561
+ceedings of the 2022 Conference on Empirical Meth-562
+ods in Natural Language Processing , pages 6279–563
+6292, Abu Dhabi, United Arab Emirates. Association564
+for Computational Linguistics.565
+Yilun Du, Shuang Li, Antonio Torralba, Joshua B.566
+Tenenbaum, and Igor Mordatch. 2024. Improving567
+factuality and reasoning in language models through568
+multiagent debate. In Proceedings of the 41st Inter-569
+national Conference on Machine Learning.570
+Shahul Es, Jithin James, Luis Espinosa Anke, and 571
+Steven Schockaert. 2024. Ragas: Automated evalua- 572
+tion of retrieval-augmented generation. In Proceed- 573
+ings of the 18th Conference of the European Chap- 574
+ter of the Association for Computational Linguistics: 575
+System Demonstrations, pages 150–158, St. Julian’s, 576
+Malta. Association for Computational Linguistics. 577
+Pranab Islam, Anand Kannappan, Douwe Kiela, Re- 578
+becca Qian, Nino Scherrer, and Bertie Vidgen. 2023. 579
+Financebench: A benchmark for financial question 580
+answering. arXiv preprint arXiv:2311.11944. 581
+Tian Liang, Zhiwei He, Wenxiang Jiao, Xing Wang, 582
+Yan Wang, Rui Wang, Yujiu Yang, Zhaopeng Tu, and 583
+Shuming Shi. 2024. Encouraging divergent thinking 584
+in large language models through multi-agent debate. 585
+In Proceedings of the 2024 Conference on Empirical 586
+Methods in Natural Language Processing. 587
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler 588
+Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon, 589
+Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, 590
+and Shashank Gupta. 2023. Self-refine: Iterative re- 591
+finement with self-feedback. In Advances in Neural 592
+Information Processing Systems 36. 593
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin 594
+Chiang, Tianhao Wu, Joseph E. Gonzalez, M. Waleed 595
+Kadous, and Ion Stoica. 2024. Routellm: Learning 596
+to route large language models with preference data. 597
+arXiv preprint arXiv:2406.18665. 598
+Arjun Panickssery, Samuel R. Bowman, and Shi Feng. 599
+2024. LLM evaluators recognize and favor their own 600
+generations. arXiv preprint arXiv:2404.13076. 601
+Andries Smit, Paul Duckworth, Nathan Grinsztajn, 602
+Thomas D. Barrett, and Arnu Pretorius. 2024. 603
+Should we be going MAD? a look at multi- 604
+agent debate strategies for LLMs. arXiv preprint 605
+arXiv:2311.17371. 606
+Manveer Singh Tamber, Ronan Wang, Keivan Al- 607
+izadeh, Yixin Nie, and Mohit Bansal. 2025. Faith- 608
+Judge: Benchmarking LLM faithfulness in retrieval- 609
+augmented generation. arXiv preprint. 610
+Katherine Tian, Eric Mitchell, Huaxiu Yao, Christo- 611
+pher D. Manning, and Chelsea Finn. 2023. Just ask 612
+for calibration: Strategies for eliciting calibrated con- 613
+fidence scores from language models fine-tuned with 614
+human feedback. In Proceedings of the 2023 Con- 615
+ference on Empirical Methods in Natural Language 616
+Processing. 617
+Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie 618
+Fu, Junxian He, and Bryan Hooi. 2024. Can LLMs 619
+express their uncertainty? an empirical evaluation 620
+of confidence elicitation in LLMs. In International 621
+Conference on Learning Representations. 622
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan 623
+Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, 624
+Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, 625
+Joseph E. Gonzalez, and Ion Stoica. 2023. Judging 626
+8
+
+===== PDF PAGE 9 =====
+LLM-as-a-judge with MT-bench and chatbot arena.627
+In Advances in Neural Information Processing Sys-628
+tems.629
+9

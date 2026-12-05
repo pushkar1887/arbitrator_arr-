@@ -1,0 +1,13 @@
+dataset,family,threshold_profile,evidence_regime,system,compared,errors_fixed_vs_single_rag,avg_extra_tokens_vs_single_rag,tokens_per_corrected_answer
+finqa,qwen,balanced,retrieved_bm25,confab,500,25,4092.382,81847.64
+finqa,qwen,balanced,retrieved_bm25,confidence_only_routing,500,15,3166.894,105563.13333333333
+finqa,qwen,balanced,retrieved_bm25,full_arbitration,500,29,6760.666,116563.20689655172
+finqa,qwen,balanced,retrieved_bm25,random_budget_matched,500,20,4481.758,112043.95
+finqa,qwen,balanced,retrieved_bm25,self_check,500,16,2896.014,90500.4375
+finqa,qwen,balanced,retrieved_bm25,self_consistency_k3,500,8,6272.686,392042.875
+finqa,llama,balanced,retrieved_bm25,confab,500,28,4496.786,80299.75
+finqa,llama,balanced,retrieved_bm25,confidence_only_routing,500,17,3388.526,99662.5294117647
+finqa,llama,balanced,retrieved_bm25,full_arbitration,500,37,6466.94,87391.08108108108
+finqa,llama,balanced,retrieved_bm25,random_budget_matched,500,23,4333.63,94209.34782608696
+finqa,llama,balanced,retrieved_bm25,self_check,500,32,2530.034,39531.78125
+finqa,llama,balanced,retrieved_bm25,self_consistency_k3,500,23,6890.406,149791.4347826087

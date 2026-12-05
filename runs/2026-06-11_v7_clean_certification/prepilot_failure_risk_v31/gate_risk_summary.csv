@@ -1,0 +1,5 @@
+dataset,family,n,rescue_n,harm_n,neutral_n,rescue_rate,harm_rate
+financebench,llama,50,3,1,46,0.06,0.02
+financebench,qwen,50,1,1,48,0.02,0.02
+finqa,llama,200,23,1,176,0.115,0.005
+finqa,qwen,200,9,4,187,0.045,0.02

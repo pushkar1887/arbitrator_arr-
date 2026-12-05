@@ -1,0 +1,12 @@
+dataset,system,family,threshold_profile,evidence_regime,metric,bin,n,avg_score,event_rate,value
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,brier_score,,200,,,0.13318653397635
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,0,40,0.02525905,0.0,0.02525905
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,1,50,0.14932266,0.06,0.08932266
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,2,26,0.25602007692307693,0.07692307692307693,0.179097
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,3,27,0.35510733333333333,0.2222222222222222,0.13288511111111112
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,4,17,0.4352449411764706,0.5294117647058824,0.09416682352941175
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,5,16,0.550387375,0.5,0.05038737500000001
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,6,4,0.64209675,0.5,0.14209675
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,7,8,0.768337625,0.625,0.14333762500000002
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,8,5,0.844072,1.0,0.15592799999999996
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,reliability_bin,9,7,0.9789858571428571,0.42857142857142855,0.5504144285714285

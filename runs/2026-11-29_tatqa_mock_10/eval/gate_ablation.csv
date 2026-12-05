@@ -1,0 +1,16 @@
+dataset,system,family,threshold_profile,evidence_regime,gate_policy,validity_scope,n,escalations,escalation_rate,correct,supported_accuracy,rescues,harms,total_available_rescues,total_available_harms,rescue_capture,arbitrator_tokens,arbitrator_latency_ms,kappa,net_utility,supported_accuracy_under_policy,rescue_count,harm_count,net_rescue
+tatqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,never,same_row_exhaustive_replay,10,0,0.0,1,0.1,0,0,0,0,,0,0.0,1.5,0.0,0.1,0,0,0
+tatqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,always,same_row_exhaustive_replay,10,10,1.0,1,0.1,0,0,0,0,,1600,100.0,1.5,0.0,0.1,0,0,0
+tatqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,10,4,0.4,1,0.1,0,0,0,0,,640,40.0,1.5,0.0,0.1,0,0,0
+tatqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,10,0,0.0,1,0.1,0,0,0,0,,0,0.0,1.5,0.0,0.1,0,0,0
+tatqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,10,7,0.7,1,0.1,0,0,0,0,,1120,70.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,llama,balanced,retrieved_bm25,never,same_row_exhaustive_replay,10,0,0.0,1,0.1,0,0,0,0,,0,0.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,llama,balanced,retrieved_bm25,always,same_row_exhaustive_replay,10,10,1.0,1,0.1,0,0,0,0,,1600,100.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,llama,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,10,2,0.2,1,0.1,0,0,0,0,,320,20.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,llama,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,10,0,0.0,1,0.1,0,0,0,0,,0,0.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,llama,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,10,7,0.7,1,0.1,0,0,0,0,,1120,70.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,qwen,balanced,retrieved_bm25,never,same_row_exhaustive_replay,10,0,0.0,1,0.1,0,0,0,0,,0,0.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,qwen,balanced,retrieved_bm25,always,same_row_exhaustive_replay,10,10,1.0,1,0.1,0,0,0,0,,1600,100.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,qwen,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,10,1,0.1,1,0.1,0,0,0,0,,160,10.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,qwen,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,10,0,0.0,1,0.1,0,0,0,0,,0,0.0,1.5,0.0,0.1,0,0,0
+tatqa,full_arbitration,qwen,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,10,8,0.8,1,0.1,0,0,0,0,,1280,80.0,1.5,0.0,0.1,0,0,0

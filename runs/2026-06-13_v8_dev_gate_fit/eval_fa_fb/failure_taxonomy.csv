@@ -1,0 +1,18 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+financebench,full_arbitration,llama,balanced,oracle_gold,agreement-but-wrong,15,0.3
+financebench,full_arbitration,llama,balanced,oracle_gold,arbitrator-induced harm,3,0.06
+financebench,full_arbitration,llama,balanced,oracle_gold,operation mismatch,21,0.42
+financebench,full_arbitration,llama,balanced,oracle_gold,other wrong,1,0.02
+financebench,full_arbitration,llama,balanced,oracle_gold,period mismatch,7,0.14
+financebench,full_arbitration,llama,balanced,oracle_gold,retrieval miss,8,0.16
+financebench,full_arbitration,llama,balanced,oracle_gold,unit mismatch,9,0.18
+financebench,full_arbitration,llama,balanced,oracle_gold,unsupported final claim,8,0.16
+financebench,full_arbitration,llama,balanced,oracle_gold,unsupported operand,2,0.04
+financebench,full_arbitration,qwen,balanced,oracle_gold,agreement-but-wrong,24,0.48
+financebench,full_arbitration,qwen,balanced,oracle_gold,arbitrator-induced harm,2,0.04
+financebench,full_arbitration,qwen,balanced,oracle_gold,operation mismatch,27,0.54
+financebench,full_arbitration,qwen,balanced,oracle_gold,period mismatch,10,0.2
+financebench,full_arbitration,qwen,balanced,oracle_gold,retrieval miss,10,0.2
+financebench,full_arbitration,qwen,balanced,oracle_gold,unit mismatch,15,0.3
+financebench,full_arbitration,qwen,balanced,oracle_gold,unsupported final claim,11,0.22
+financebench,full_arbitration,qwen,balanced,oracle_gold,unsupported operand,1,0.02

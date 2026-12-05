@@ -1,0 +1,100 @@
+{
+  "input": "D:\\emnlp_indus\\confab_runs_v7_clean\\e4_dev\\full_arb_combined.jsonl",
+  "num_records": 0,
+  "groups": [],
+  "arbitration": {
+    "cross_family_disagreements": 0,
+    "arbitration_outcome_counts": {},
+    "arbitration_outcome_rates": {}
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [],
+  "oracle_capture": [],
+  "icer_vs_single_rag": [],
+  "arbitrator_preference": [],
+  "order_swap_rate": {
+    "paired_rows": 0,
+    "swaps": 0,
+    "order_swap_rate": null
+  },
+  "calibration": {
+    "n": 0,
+    "ece": null,
+    "brier_score": null,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 9,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      }
+    ]
+  },
+  "stratified_calibration": [],
+  "manual_audit": {
+    "n": 0
+  },
+  "recompute": {
+    "recomputed_auto_eval": true,
+    "auto_eval_version": "finqa_operand_support_v2",
+    "rows_rescored": 0,
+    "automatic_supported_correct_changed_rows": 0,
+    "evidence_supported_changed_rows": 0
+  }
+}

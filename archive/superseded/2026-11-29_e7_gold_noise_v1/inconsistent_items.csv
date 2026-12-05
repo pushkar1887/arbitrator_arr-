@@ -1,0 +1,37 @@
+instance_id,gold_answer,executed_value,mismatch_class,finqa/cross_supported_event,finqa/cross_supported_state,finqa/llama_supported_event,finqa/llama_supported_state,finqa/qwen_supported_event,finqa/qwen_supported_state
+AAP/2012/page_12.pdf-3,101 stores created per year,112.5,different_value,0,both_right,0,both_right,0,both_right
+AAPL/2014/page_38.pdf-1,2014,155239.0,different_value,0,both_right,0,both_right,0,both_right
+ABMD/2009/page_88.pdf-1,5583331,16750002.0,different_value,-1,split,0,both_wrong,1,split
+AMAT/2014/page_18.pdf-1,22.2%,0.21154,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+AMT/2008/page_32.pdf-2,11456267981.5,13764217.57366,different_value,0,both_right,0,both_right,0,both_right
+AMT/2012/page_125.pdf-1,1798334,180041.58004,power_of_ten,0,both_wrong,0,both_wrong,0,both_wrong
+APD/2016/page_57.pdf-2,42.32%,-0.42327,sign_flip,0,both_wrong,0,both_wrong,0,both_wrong
+BDX/2019/page_45.pdf-1,44.4%,-44.6,sign_flip,0,both_wrong,0,both_wrong,0,both_wrong
+BLL/2007/page_35.pdf-2,56864176,58864176.24,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+CDNS/2012/page_30.pdf-4,-41.0%,-0.04097,power_of_ten,0,split,0,both_right,0,both_wrong
+CDNS/2018/page_31.pdf-1,1877,18770.0,power_of_ten,0,both_wrong,0,both_wrong,0,both_wrong
+CMCSA/2015/page_64.pdf-3,317.7,478.0,different_value,0,both_right,0,both_right,0,both_right
+DRE/2007/page_59.pdf-3,73.7%,5929.17,different_value,0,both_right,0,both_right,0,both_right
+ETR/2002/page_24.pdf-2,2 net mw in operation at december 31 3955 3445 2475\\n3 generation in gwh for the year 29953,0.13204,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+ETR/2011/page_324.pdf-3,11378.75,-16402.0,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+ETR/2011/page_324.pdf-4,4.7,249.98125,different_value,0,both_right,0,both_right,0,both_right
+ETR/2011/page_376.pdf-3,29542.3,-1386.93301,different_value,0,both_wrong,0,both_wrong,1,both_wrong
+FBHS/2017/page_76.pdf-2,5.34%,76.5,different_value,0,both_right,0,both_right,0,both_right
+GS/2013/page_152.pdf-3,29,25.66667,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+HIG/2011/page_188.pdf-1,58.6%,-0.58621,sign_flip,0,both_wrong,0,split,0,both_wrong
+ILMN/2007/page_78.pdf-4,9.7,1e-05,different_value,0,split,0,both_wrong,0,both_right
+IP/2005/page_19.pdf-3,1899,2850.0,different_value,0,both_right,0,both_right,0,both_right
+IPG/2008/page_21.pdf-2,243574,47016.82,different_value,1,split,0,split,1,both_wrong
+JPM/2007/page_147.pdf-1,2.1%,20460.0,different_value,0,both_right,0,both_right,0,both_right
+LMT/2013/page_74.pdf-1,331.6,498.9,different_value,0,both_right,0,both_right,0,both_right
+LMT/2016/page_48.pdf-2,40.7,0.98491,different_value,0,both_wrong,1,split,0,both_wrong
+MAS/2018/page_35.pdf-2,-.6%,-0.006,unit_or_format,0,both_wrong,0,both_wrong,0,both_wrong
+MSI/2006/page_61.pdf-2,$ 193 million,85.0,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+MSI/2006/page_61.pdf-4,232,349.5,different_value,0,both_right,0,both_right,0,both_right
+PM/2015/page_127.pdf-4,-6806,-4088.33333,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+PM/2018/page_24.pdf-1,2.1%,-0.021,sign_flip,0,both_wrong,0,both_wrong,0,both_wrong
+RE/2017/page_159.pdf-1,36.2%,1446527.0,different_value,0,both_right,0,both_right,0,both_right
+TSCO/2017/page_31.pdf-2,73.4%,0.7446,different_value,0,both_wrong,0,both_wrong,0,both_wrong
+UNP/2013/page_54.pdf-2,9.6%,0.0001,different_value,0,both_right,0,both_right,0,both_right
+UNP/2014/page_25.pdf-2,23688,22560.05,different_value,1,split,1,split,0,both_right
+UNP/2015/page_24.pdf-2,-27%,-0.27866,different_value,0,both_wrong,0,both_wrong,0,both_wrong

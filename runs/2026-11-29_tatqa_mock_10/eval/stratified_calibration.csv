@@ -1,0 +1,9 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+tatqa,confab,llama,retrieved_bm25,10,0.7800000000000001,0.6984
+tatqa,confab,qwen,retrieved_bm25,10,0.774,0.7001999999999999
+tatqa,cross_family_confab,llama+qwen|arb=llama,retrieved_bm25,10,0.774,0.7001999999999999
+tatqa,cross_family_full_arbitration,llama+qwen|arb=llama,retrieved_bm25,10,0.7800000000000001,0.6984
+tatqa,full_arbitration,llama,retrieved_bm25,10,0.7800000000000001,0.6984
+tatqa,full_arbitration,qwen,retrieved_bm25,10,0.7800000000000001,0.6984
+tatqa,single_rag,llama,retrieved_bm25,10,0.659,0.52721
+tatqa,single_rag,qwen,retrieved_bm25,10,0.6320000000000001,0.4902199999999999

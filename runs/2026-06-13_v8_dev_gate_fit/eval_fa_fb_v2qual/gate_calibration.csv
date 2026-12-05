@@ -1,0 +1,17 @@
+dataset,system,family,threshold_profile,evidence_regime,metric,bin,n,avg_score,event_rate,value
+financebench,full_arbitration,llama,balanced,oracle_gold,brier_score,,50,,,0.22215582282835997
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,0,25,0.004567160000000001,0.16,0.15543284000000002
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,1,10,0.1295048,0.3,0.17049519999999999
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,2,2,0.2446265,0.5,0.25537350000000003
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,3,6,0.33237466666666665,0.6666666666666666,0.334292
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,4,3,0.4144216666666667,1.0,0.5855783333333333
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,5,3,0.554805,0.3333333333333333,0.22147166666666668
+financebench,full_arbitration,llama,balanced,oracle_gold,reliability_bin,6,1,0.605,0.0,0.605
+financebench,full_arbitration,qwen,balanced,oracle_gold,brier_score,,50,,,0.09865121800284
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,0,26,0.0034511923076923075,0.07692307692307693,0.07347188461538462
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,1,9,0.13216677777777777,0.0,0.13216677777777777
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,2,5,0.2598784,0.2,0.0598784
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,3,1,0.35,0.0,0.35
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,4,6,0.42911533333333335,0.6666666666666666,0.23755133333333328
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,5,1,0.55584,0.0,0.55584
+financebench,full_arbitration,qwen,balanced,oracle_gold,reliability_bin,9,2,0.9583459999999999,1.0,0.04165400000000008

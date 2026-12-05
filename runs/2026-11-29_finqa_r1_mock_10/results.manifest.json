@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-11-29T11:16:00Z",
+  "command": "scripts/run_confab_experiment.py --config configs/confab_pilot_config.json --input D:/emnlp_indus/data/derived/finqa_r1_in_scope.jsonl --out D:/emnlp_indus/runs/2026-11-29_finqa_r1_mock_10/results.jsonl --systems single_rag,full_arbitration,confab,cross_family_confab,cross_family_full_arbitration --families llama,qwen --threshold_profile balanced --evidence_regime retrieved_bm25 --retriever_top_k 8 --protocol_version finqa_r1_mock --split test --mock --limit 10 --exclusion_list D:/emnlp_indus/data/derived/used_item_ids.csv",
+  "mock": true,
+  "models": {
+    "llama": {
+      "answerer_model": "meta/llama-3.3-70b-instruct",
+      "arbitrator_model": "meta/llama-3.3-70b-instruct",
+      "router_model": "meta/llama-3.1-8b-instruct",
+      "fallback_model": "meta/llama-3.1-70b-instruct"
+    },
+    "qwen": {
+      "answerer_model": "qwen/qwen3-next-80b-a3b-instruct",
+      "arbitrator_model": "qwen/qwen3-next-80b-a3b-instruct",
+      "router_model": "qwen/qwq-32b",
+      "thinking_arbitrator_model": "qwen/qwen3-next-80b-a3b-thinking",
+      "fallback_model": "qwen/qwen3-next-80b-a3b-instruct"
+    }
+  },
+  "model_version_note": "NIM model ids carry no version; the run date pins the served version",
+  "decoding": {
+    "answerer": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    },
+    "arbitrator": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1536
+    },
+    "self_check": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    },
+    "self_consistency": {
+      "temperature": 0.7,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    }
+  },
+  "systems": [
+    "single_rag",
+    "full_arbitration",
+    "confab",
+    "cross_family_confab",
+    "cross_family_full_arbitration"
+  ],
+  "families": [
+    "llama",
+    "qwen"
+  ],
+  "evidence_regime": "retrieved_bm25",
+  "protocol_version": "finqa_r1_mock",
+  "split": "test",
+  "config_file": "configs/confab_pilot_config.json",
+  "config_sha256": "b5024483fe2d65f388000cd3988a3710c77c5776c4f822fe5cde2b12ed949e70",
+  "config_hash_effective": "c9c910cb9a8b14f1",
+  "gate_file_sha256": "d4e7b6d7f41f34bdfbda34f08b9d2350f47169940d710f469d54f1a32fcc6e9c",
+  "input_file": "D:/emnlp_indus/data/derived/finqa_r1_in_scope.jsonl",
+  "input_sha256": "e92a59651893dfcccf5e2f4de8297716395c77dc3e3436e8da83ab6788fd288e",
+  "n_items": 10,
+  "item_list_sha256": "9c6078a86a107e3b0590655dfe34948e8a774d1a92e70b082f6bd6a43af69e09",
+  "exclusion_list": "D:/emnlp_indus/data/derived/used_item_ids.csv",
+  "exclusion_list_sha256": "88a4ab4830dd671b6c7a570dd4b3d96044b3bc0d37ed9cbefa26d6bc41d38ab4",
+  "git_commit": "4e3170be8d11280ac9af1b03ef6718dbeea0bc61",
+  "git_dirty": true,
+  "python": "3.10.9"
+}

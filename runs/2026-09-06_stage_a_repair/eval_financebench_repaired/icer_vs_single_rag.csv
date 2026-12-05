@@ -1,0 +1,13 @@
+system,dataset,family,threshold_profile,evidence_regime,supported_accuracy_delta_vs_single,avg_tokens_delta_vs_single,icer_tokens_per_supported_correct
+confab,financebench,llama,balanced,oracle_gold,0.08000000000000007,4111.9,51398.74999999995
+confab,financebench,qwen,balanced,oracle_gold,0.08999999999999997,3957.8599999999997,43976.22222222223
+confidence_only_routing,financebench,llama,balanced,oracle_gold,-0.019999999999999907,2440.69,-122034.50000000057
+confidence_only_routing,financebench,qwen,balanced,oracle_gold,0.010000000000000009,2437.95,243794.99999999977
+full_arbitration,financebench,llama,balanced,oracle_gold,0.07000000000000006,5149.719999999999,73567.42857142849
+full_arbitration,financebench,qwen,balanced,oracle_gold,0.040000000000000036,5547.14,138678.49999999988
+random_budget_matched,financebench,llama,balanced,oracle_gold,-0.009999999999999898,3274.8399999999997,-327484.0000000033
+random_budget_matched,financebench,qwen,balanced,oracle_gold,0.040000000000000036,3473.4700000000003,86836.74999999993
+self_check,financebench,llama,balanced,oracle_gold,0.050000000000000044,1703.2599999999998,34065.19999999997
+self_check,financebench,qwen,balanced,oracle_gold,0.040000000000000036,2086.0299999999997,52150.74999999995
+self_consistency_k3,financebench,llama,balanced,oracle_gold,-0.04999999999999993,4843.799999999999,-96876.00000000012
+self_consistency_k3,financebench,qwen,balanced,oracle_gold,-0.050000000000000044,5253.32,-105066.3999999999

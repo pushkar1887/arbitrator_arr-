@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n,supported_accuracy,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens,avg_latency_s,p95_latency_s,escalation_rate,cost_per_supported_correct
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,200,0.73,8606.2,1045.955,9652.155,94.966955,250.4580999999998,1.0,13222.130136986301

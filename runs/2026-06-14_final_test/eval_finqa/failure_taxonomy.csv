@@ -1,0 +1,157 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+finqa,confab,llama,balanced,retrieved_bm25,agreement-but-wrong,100,0.2
+finqa,confab,llama,balanced,retrieved_bm25,arbitrator-induced harm,18,0.036
+finqa,confab,llama,balanced,retrieved_bm25,operation mismatch,172,0.344
+finqa,confab,llama,balanced,retrieved_bm25,other wrong,22,0.044
+finqa,confab,llama,balanced,retrieved_bm25,period mismatch,34,0.068
+finqa,confab,llama,balanced,retrieved_bm25,retrieval miss,14,0.028
+finqa,confab,llama,balanced,retrieved_bm25,unit mismatch,27,0.054
+finqa,confab,llama,balanced,retrieved_bm25,unsupported abstention,4,0.008
+finqa,confab,llama,balanced,retrieved_bm25,unsupported final claim,19,0.038
+finqa,confab,llama,balanced,retrieved_bm25,unsupported operand,2,0.004
+finqa,confab,qwen,balanced,retrieved_bm25,agreement-but-wrong,143,0.286
+finqa,confab,qwen,balanced,retrieved_bm25,arbitrator-induced harm,3,0.006
+finqa,confab,qwen,balanced,retrieved_bm25,operation mismatch,181,0.362
+finqa,confab,qwen,balanced,retrieved_bm25,other wrong,4,0.008
+finqa,confab,qwen,balanced,retrieved_bm25,period mismatch,30,0.06
+finqa,confab,qwen,balanced,retrieved_bm25,retrieval miss,5,0.01
+finqa,confab,qwen,balanced,retrieved_bm25,unit mismatch,36,0.072
+finqa,confab,qwen,balanced,retrieved_bm25,unsupported abstention,23,0.046
+finqa,confab,qwen,balanced,retrieved_bm25,unsupported final claim,15,0.03
+finqa,confab,qwen,balanced,retrieved_bm25,unsupported operand,1,0.002
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,agreement-but-wrong,105,0.21
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,arbitrator-induced harm,24,0.048
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,operation mismatch,180,0.36
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,other wrong,15,0.03
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,period mismatch,40,0.08
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,retrieval miss,13,0.026
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,unit mismatch,27,0.054
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,unsupported abstention,4,0.008
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,unsupported final claim,16,0.032
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,unsupported operand,2,0.004
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,agreement-but-wrong,139,0.278
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,arbitrator-induced harm,12,0.024
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,operation mismatch,179,0.358
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,other wrong,5,0.01
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,period mismatch,28,0.056
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,retrieval miss,10,0.02
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,unit mismatch,35,0.07
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,unsupported abstention,17,0.034
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,unsupported final claim,18,0.036
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,unsupported operand,1,0.002
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,agreement-but-wrong,71,0.142
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,arbitrator-induced harm,22,0.044
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,operation mismatch,214,0.428
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,other wrong,11,0.022
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,period mismatch,92,0.184
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,retrieval miss,12,0.024
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,unit mismatch,41,0.082
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported abstention,10,0.02
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported final claim,17,0.034
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported operand,6,0.012
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,agreement-but-wrong,69,0.138
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,arbitrator-induced harm,28,0.056
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,operation mismatch,213,0.426
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,other wrong,14,0.028
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,period mismatch,89,0.178
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,retrieval miss,11,0.022
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unit mismatch,42,0.084
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported abstention,8,0.016
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported final claim,18,0.036
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,unsupported operand,1,0.002
+finqa,full_arbitration,llama,balanced,retrieved_bm25,agreement-but-wrong,108,0.216
+finqa,full_arbitration,llama,balanced,retrieved_bm25,arbitrator-induced harm,19,0.038
+finqa,full_arbitration,llama,balanced,retrieved_bm25,operation mismatch,176,0.352
+finqa,full_arbitration,llama,balanced,retrieved_bm25,other wrong,17,0.034
+finqa,full_arbitration,llama,balanced,retrieved_bm25,period mismatch,37,0.074
+finqa,full_arbitration,llama,balanced,retrieved_bm25,retrieval miss,15,0.03
+finqa,full_arbitration,llama,balanced,retrieved_bm25,unit mismatch,29,0.058
+finqa,full_arbitration,llama,balanced,retrieved_bm25,unsupported abstention,5,0.01
+finqa,full_arbitration,llama,balanced,retrieved_bm25,unsupported final claim,20,0.04
+finqa,full_arbitration,llama,balanced,retrieved_bm25,unsupported operand,3,0.006
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,agreement-but-wrong,140,0.28
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,arbitrator-induced harm,6,0.012
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,operation mismatch,176,0.352
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,other wrong,5,0.01
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,period mismatch,30,0.06
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,retrieval miss,7,0.014
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,unit mismatch,42,0.084
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,unsupported abstention,14,0.028
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,unsupported final claim,19,0.038
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,unsupported operand,2,0.004
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,agreement-but-wrong,105,0.21
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,arbitrator-induced harm,23,0.046
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,operation mismatch,176,0.352
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,other wrong,21,0.042
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,period mismatch,35,0.07
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,retrieval miss,10,0.02
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,unit mismatch,25,0.05
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,unsupported abstention,6,0.012
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,unsupported final claim,13,0.026
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,unsupported operand,2,0.004
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,agreement-but-wrong,137,0.274
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,arbitrator-induced harm,10,0.02
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,invalid evidence ID,2,0.004
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,operation mismatch,181,0.362
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,other wrong,5,0.01
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,period mismatch,36,0.072
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,retrieval miss,9,0.018
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,unit mismatch,40,0.08
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,unsupported abstention,19,0.038
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,unsupported final claim,21,0.042
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,unsupported operand,1,0.002
+finqa,self_check,llama,balanced,retrieved_bm25,agreement-but-wrong,2,0.004
+finqa,self_check,llama,balanced,retrieved_bm25,arbitrator-induced harm,4,0.008
+finqa,self_check,llama,balanced,retrieved_bm25,operation mismatch,140,0.28
+finqa,self_check,llama,balanced,retrieved_bm25,other wrong,85,0.17
+finqa,self_check,llama,balanced,retrieved_bm25,period mismatch,6,0.012
+finqa,self_check,llama,balanced,retrieved_bm25,retrieval miss,20,0.04
+finqa,self_check,llama,balanced,retrieved_bm25,unit mismatch,14,0.028
+finqa,self_check,llama,balanced,retrieved_bm25,unsupported abstention,14,0.028
+finqa,self_check,llama,balanced,retrieved_bm25,unsupported final claim,25,0.05
+finqa,self_check,llama,balanced,retrieved_bm25,unsupported operand,8,0.016
+finqa,self_check,qwen,balanced,retrieved_bm25,agreement-but-wrong,1,0.002
+finqa,self_check,qwen,balanced,retrieved_bm25,arbitrator-induced harm,7,0.014
+finqa,self_check,qwen,balanced,retrieved_bm25,operation mismatch,156,0.312
+finqa,self_check,qwen,balanced,retrieved_bm25,other wrong,73,0.146
+finqa,self_check,qwen,balanced,retrieved_bm25,period mismatch,12,0.024
+finqa,self_check,qwen,balanced,retrieved_bm25,retrieval miss,15,0.03
+finqa,self_check,qwen,balanced,retrieved_bm25,unit mismatch,18,0.036
+finqa,self_check,qwen,balanced,retrieved_bm25,unsupported abstention,24,0.048
+finqa,self_check,qwen,balanced,retrieved_bm25,unsupported final claim,25,0.05
+finqa,self_check,qwen,balanced,retrieved_bm25,unsupported operand,3,0.006
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,agreement-but-wrong,126,0.252
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,arbitrator-induced harm,17,0.034
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,operation mismatch,142,0.284
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,other wrong,22,0.044
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,period mismatch,6,0.012
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,retrieval miss,25,0.05
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,unit mismatch,14,0.028
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,unsupported abstention,8,0.016
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,unsupported final claim,32,0.064
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,unsupported operand,6,0.012
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,agreement-but-wrong,140,0.28
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,arbitrator-induced harm,18,0.036
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,operation mismatch,166,0.332
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,other wrong,8,0.016
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,period mismatch,13,0.026
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,retrieval miss,19,0.038
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,unit mismatch,25,0.05
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,unsupported abstention,24,0.048
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,unsupported final claim,34,0.068
+finqa,single_rag,llama,balanced,retrieved_bm25,agreement-but-wrong,500,1.0
+finqa,single_rag,llama,balanced,retrieved_bm25,operation mismatch,141,0.282
+finqa,single_rag,llama,balanced,retrieved_bm25,period mismatch,5,0.01
+finqa,single_rag,llama,balanced,retrieved_bm25,retrieval miss,21,0.042
+finqa,single_rag,llama,balanced,retrieved_bm25,unit mismatch,14,0.028
+finqa,single_rag,llama,balanced,retrieved_bm25,unsupported abstention,6,0.012
+finqa,single_rag,llama,balanced,retrieved_bm25,unsupported final claim,25,0.05
+finqa,single_rag,llama,balanced,retrieved_bm25,unsupported operand,7,0.014
+finqa,single_rag,qwen,balanced,retrieved_bm25,agreement-but-wrong,500,1.0
+finqa,single_rag,qwen,balanced,retrieved_bm25,operation mismatch,162,0.324
+finqa,single_rag,qwen,balanced,retrieved_bm25,period mismatch,11,0.022
+finqa,single_rag,qwen,balanced,retrieved_bm25,retrieval miss,19,0.038
+finqa,single_rag,qwen,balanced,retrieved_bm25,unit mismatch,23,0.046
+finqa,single_rag,qwen,balanced,retrieved_bm25,unsupported abstention,26,0.052
+finqa,single_rag,qwen,balanced,retrieved_bm25,unsupported final claim,30,0.06
+finqa,single_rag,qwen,balanced,retrieved_bm25,unsupported operand,2,0.004

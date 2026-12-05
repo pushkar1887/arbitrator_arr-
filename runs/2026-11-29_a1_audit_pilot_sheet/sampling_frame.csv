@@ -1,0 +1,8 @@
+stratum,N_k,n_k,sigma_prior,inclusion_prob,weight_w_k
+harm,43,5,0.5,0.116279,0.023889
+rescue_evidence,13,5,0.45,0.384615,0.007222
+rescue,81,4,0.4,0.049383,0.045
+grader_sensitive,16,4,0.5,0.25,0.008889
+tie_sensitive,47,4,0.45,0.085106,0.026111
+identical_sanity,262,4,0.1,0.015267,0.145556
+neutral,1338,4,0.15,0.00299,0.743333

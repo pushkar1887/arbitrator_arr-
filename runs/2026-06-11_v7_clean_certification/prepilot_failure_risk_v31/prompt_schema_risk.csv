@@ -1,0 +1,5 @@
+dataset,system,family,n,schema_valid_rate,computed_answer_n,formula_presence_rate,operand_presence_rate,operand_evidence_id_rate,operand_source_quote_rate,valid_citation_rate,row_error_count,parse_warning_counts
+financebench,full_arbitration,llama,50,1.0,20,1.0,1.0,1.0,1.0,1.0,0,"{""schema_repaired"": 1}"
+financebench,full_arbitration,qwen,50,1.0,21,1.0,1.0,1.0,1.0,1.0,0,"{""json_parse_failed"": 2, ""schema_repaired"": 4}"
+finqa,full_arbitration,llama,200,0.995,158,1.0,1.0,1.0,0.9968354430379747,0.99,0,"{""recovered_json_substring"": 3, ""schema_repaired"": 7}"
+finqa,full_arbitration,qwen,200,1.0,157,1.0,1.0,1.0,1.0,1.0,0,"{""schema_repaired"": 9}"

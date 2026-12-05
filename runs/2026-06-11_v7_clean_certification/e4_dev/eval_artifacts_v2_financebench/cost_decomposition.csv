@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n,supported_accuracy,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens,avg_latency_s,p95_latency_s,escalation_rate,cost_per_supported_correct
+financebench,full_arbitration,llama,balanced,oracle_gold,50,0.52,4680.58,727.1,5407.68,55.57378,127.32289999999983,1.0,10399.384615384615
+financebench,full_arbitration,qwen,balanced,oracle_gold,50,0.48,5350.96,1368.54,6719.5,381.80935999999997,1180.699599999999,1.0,13998.958333333334

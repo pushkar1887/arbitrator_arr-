@@ -1,0 +1,4 @@
+dataset,system,family,threshold_profile,evidence_regime,gate_policy,n,escalation_rate,supported_accuracy_under_policy,rescue_count,harm_count,net_rescue
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,confidence_only,4,0.25,0.25,0,0,0
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,numeric_only,4,0.25,0.25,0,0,0
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,full_finance_gate,4,1.0,0.5,1,0,1

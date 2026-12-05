@@ -1,0 +1,13 @@
+arm,grader,rescues_lost,rescues_gained,harms_lost,harms_gained
+financebench/cross,supported_no_fallback,0,0,0,0
+financebench/cross,supported_strict,0,0,1,0
+financebench/llama,supported_no_fallback,0,0,0,0
+financebench/llama,supported_strict,1,0,0,0
+financebench/qwen,supported_no_fallback,0,0,0,0
+financebench/qwen,supported_strict,0,0,0,1
+finqa/cross,supported_no_fallback,0,1,0,0
+finqa/cross,supported_strict,1,2,2,1
+finqa/llama,supported_no_fallback,0,0,0,0
+finqa/llama,supported_strict,1,0,0,1
+finqa/qwen,supported_no_fallback,0,0,0,0
+finqa/qwen,supported_strict,1,3,0,1

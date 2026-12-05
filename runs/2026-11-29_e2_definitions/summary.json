@@ -1,0 +1,251 @@
+{
+  "v32_regrade_mismatches": 0,
+  "judgments": 5400,
+  "positive_value_judgments": 3753,
+  "fallback_only_acceptances": 2,
+  "strict_value_losses": 89,
+  "events_changed": [
+    {
+      "arm": "financebench/cross",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "financebench/cross",
+      "grader": "supported_strict",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 1,
+      "harms_gained": 0
+    },
+    {
+      "arm": "financebench/llama",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "financebench/llama",
+      "grader": "supported_strict",
+      "rescues_lost": 1,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "financebench/qwen",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "financebench/qwen",
+      "grader": "supported_strict",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 1
+    },
+    {
+      "arm": "finqa/cross",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 1,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "finqa/cross",
+      "grader": "supported_strict",
+      "rescues_lost": 1,
+      "rescues_gained": 2,
+      "harms_lost": 2,
+      "harms_gained": 1
+    },
+    {
+      "arm": "finqa/llama",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "finqa/llama",
+      "grader": "supported_strict",
+      "rescues_lost": 1,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 1
+    },
+    {
+      "arm": "finqa/qwen",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "finqa/qwen",
+      "grader": "supported_strict",
+      "rescues_lost": 1,
+      "rescues_gained": 3,
+      "harms_lost": 0,
+      "harms_gained": 1
+    }
+  ],
+  "mechanisms": [
+    {
+      "arm": "financebench/cross",
+      "event": "rescue",
+      "total": 5,
+      "value": 2,
+      "evidence_only": 3,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 2
+    },
+    {
+      "arm": "financebench/cross",
+      "event": "harm",
+      "total": 4,
+      "value": 2,
+      "evidence_only": 2,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 1,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "financebench/llama",
+      "event": "rescue",
+      "total": 11,
+      "value": 4,
+      "evidence_only": 5,
+      "unit_or_period": 0,
+      "calc_only": 2,
+      "other_non_value": 0,
+      "value_unchanged_E0": 5,
+      "value_unchanged_and_evidence_only": 5
+    },
+    {
+      "arm": "financebench/llama",
+      "event": "harm",
+      "total": 2,
+      "value": 1,
+      "evidence_only": 1,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 0,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "financebench/qwen",
+      "event": "rescue",
+      "total": 6,
+      "value": 3,
+      "evidence_only": 3,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 3,
+      "value_unchanged_and_evidence_only": 2
+    },
+    {
+      "arm": "financebench/qwen",
+      "event": "harm",
+      "total": 2,
+      "value": 1,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 1,
+      "other_non_value": 0,
+      "value_unchanged_E0": 0,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/cross",
+      "event": "rescue",
+      "total": 23,
+      "value": 20,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 3,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/cross",
+      "event": "harm",
+      "total": 18,
+      "value": 14,
+      "evidence_only": 2,
+      "unit_or_period": 0,
+      "calc_only": 2,
+      "other_non_value": 0,
+      "value_unchanged_E0": 3,
+      "value_unchanged_and_evidence_only": 1
+    },
+    {
+      "arm": "finqa/llama",
+      "event": "rescue",
+      "total": 29,
+      "value": 23,
+      "evidence_only": 0,
+      "unit_or_period": 1,
+      "calc_only": 5,
+      "other_non_value": 0,
+      "value_unchanged_E0": 3,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/llama",
+      "event": "harm",
+      "total": 14,
+      "value": 12,
+      "evidence_only": 1,
+      "unit_or_period": 0,
+      "calc_only": 1,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 1
+    },
+    {
+      "arm": "finqa/qwen",
+      "event": "rescue",
+      "total": 20,
+      "value": 17,
+      "evidence_only": 2,
+      "unit_or_period": 1,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 1
+    },
+    {
+      "arm": "finqa/qwen",
+      "event": "harm",
+      "total": 3,
+      "value": 3,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 0,
+      "value_unchanged_and_evidence_only": 0
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n_computed,formula_consistency_rate,deterministic_value_accuracy
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,190,0.9842105263157894,0.7421052631578947

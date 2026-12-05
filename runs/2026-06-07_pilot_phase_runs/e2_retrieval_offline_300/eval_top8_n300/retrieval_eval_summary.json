@@ -1,0 +1,124 @@
+{
+  "config": {
+    "input": "D:\\emnlp_indus\\.codex_tmp\\e2_retrieval_offline_300\\finqa_test_norm.jsonl",
+    "out_dir": "D:\\emnlp_indus\\.codex_tmp\\e2_retrieval_offline_300\\eval_top8_n300",
+    "top_k": 8,
+    "chunk_words": 260,
+    "chunk_overlap_words": 40,
+    "variants": "old_bm25,hybrid_safe",
+    "limit": 300
+  },
+  "summary": {
+    "n_instances": 300,
+    "variants": {
+      "old_bm25": {
+        "n": 300,
+        "gold_inds_in_corpus_rate": 0.9933333333333333,
+        "gold_inds_in_corpus_rate_n": 300,
+        "gold_inds_retrieved_at_k": 0.9933333333333333,
+        "gold_inds_retrieved_at_k_n": 300,
+        "operand_recall_at_k": 1.0,
+        "operand_recall_at_k_n": 286,
+        "all_operands_present_at_k": 1.0,
+        "all_operands_present_at_k_n": 286,
+        "unit_context_present_at_k": 0.3711340206185567,
+        "unit_context_present_at_k_n": 194,
+        "period_present_at_k": 0.987012987012987,
+        "period_present_at_k_n": 231
+      },
+      "hybrid_safe": {
+        "n": 300,
+        "gold_inds_in_corpus_rate": 0.9933333333333333,
+        "gold_inds_in_corpus_rate_n": 300,
+        "gold_inds_retrieved_at_k": 0.9725,
+        "gold_inds_retrieved_at_k_n": 300,
+        "operand_recall_at_k": 1.0,
+        "operand_recall_at_k_n": 286,
+        "all_operands_present_at_k": 1.0,
+        "all_operands_present_at_k_n": 286,
+        "unit_context_present_at_k": 0.3711340206185567,
+        "unit_context_present_at_k_n": 194,
+        "period_present_at_k": 0.987012987012987,
+        "period_present_at_k_n": 231
+      }
+    }
+  },
+  "paired_deltas": [
+    {
+      "metric": "gold_inds_in_corpus_rate",
+      "n_paired": 300,
+      "old_bm25_mean": 0.9933333333333333,
+      "hybrid_safe_mean": 0.9933333333333333,
+      "delta_challenger_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "gold_inds_retrieved_at_k",
+      "n_paired": 300,
+      "old_bm25_mean": 0.9933333333333333,
+      "hybrid_safe_mean": 0.9725,
+      "delta_challenger_minus_baseline": -0.020805999999999995,
+      "ci_low": -0.03749999999999998,
+      "ci_high": -0.00666666666666671,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "operand_recall_at_k",
+      "n_paired": 286,
+      "old_bm25_mean": 1.0,
+      "hybrid_safe_mean": 1.0,
+      "delta_challenger_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "all_operands_present_at_k",
+      "n_paired": 286,
+      "old_bm25_mean": 1.0,
+      "hybrid_safe_mean": 1.0,
+      "delta_challenger_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "unit_context_present_at_k",
+      "n_paired": 194,
+      "old_bm25_mean": 0.3711340206185567,
+      "hybrid_safe_mean": 0.3711340206185567,
+      "delta_challenger_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "period_present_at_k",
+      "n_paired": 231,
+      "old_bm25_mean": 0.987012987012987,
+      "hybrid_safe_mean": 0.987012987012987,
+      "delta_challenger_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_excludes_zero": false
+    }
+  ],
+  "decision": {
+    "primary_metric": "all_operands_present_at_k",
+    "old_bm25_all_operands_present_at_k": 1.0,
+    "verdict": "freeze_old_bm25_retrieval_not_the_ceiling",
+    "challenger_paired_delta": {
+      "metric": "all_operands_present_at_k",
+      "n_paired": 286,
+      "old_bm25_mean": 1.0,
+      "hybrid_safe_mean": 1.0,
+      "delta_challenger_minus_baseline": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_excludes_zero": false
+    },
+    "rule": "v7 section 6: >=0.85 freeze old BM25; <=0.70 targeted C3 components; challenger replaces baseline only on paired CI excluding zero plus live non-inferiority"
+  }
+}

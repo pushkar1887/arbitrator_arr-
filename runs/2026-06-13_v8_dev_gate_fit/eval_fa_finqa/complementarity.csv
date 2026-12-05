@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_correct,a_only_correct,b_only_correct,wrong_agreement,wrong_agreement_rate,complementarity_rate,automatic_rescue_count,automatic_harm_count,automatic_net_rescue
+finqa,full_arbitration,llama,balanced,retrieved_bm25,200,128,7,9,56,0.28,0.08,15,5,10
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,200,123,6,9,62,0.31,0.075,18,3,15

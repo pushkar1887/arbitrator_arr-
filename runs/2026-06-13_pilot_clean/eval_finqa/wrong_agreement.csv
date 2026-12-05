@@ -1,0 +1,13 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_agree_correct,both_agree_wrong,disagree_A_correct,disagree_B_correct,disagree_both_wrong,arbitration_rescue_possible,arbitration_rescue,arbitration_harm,both_agree_wrong_rate,arbitration_harm_rate,arbitration_rescue_rate
+finqa,confab,llama,balanced,retrieved_bm25,100,61,20,3,3,9,9,4,5,0.2,0.05,0.04
+finqa,confab,qwen,balanced,retrieved_bm25,100,56,30,3,4,3,9,8,2,0.3,0.02,0.08
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,100,60,23,3,3,8,9,6,3,0.23,0.03,0.06
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,100,55,28,3,4,3,12,9,3,0.28,0.03,0.09
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,100,52,17,6,5,12,13,10,5,0.17,0.05,0.1
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,100,51,18,7,5,11,14,12,4,0.18,0.04,0.12
+finqa,full_arbitration,llama,balanced,retrieved_bm25,100,63,24,2,2,8,5,3,5,0.24,0.05,0.03
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,100,56,28,3,5,3,11,11,2,0.28,0.02,0.11
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,100,61,23,2,4,8,8,4,4,0.23,0.04,0.04
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,100,56,28,3,6,2,12,10,4,0.28,0.04,0.1
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,100,49,28,3,3,12,8,7,2,0.28,0.02,0.07
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,100,55,33,0,1,6,3,4,1,0.33,0.01,0.04

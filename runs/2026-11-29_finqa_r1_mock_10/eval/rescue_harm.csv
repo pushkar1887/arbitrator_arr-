@@ -1,0 +1,7 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_agree_correct,both_agree_wrong,disagree_A_correct,disagree_B_correct,disagree_both_wrong,arbitration_rescue_possible,arbitration_rescue,arbitration_harm,both_agree_wrong_rate,arbitration_harm_rate,arbitration_rescue_rate
+finqa,confab,llama,balanced,retrieved_bm25,10,1,9,0,0,0,0,0,0,0.9,0.0,0.0
+finqa,confab,qwen,balanced,retrieved_bm25,10,1,9,0,0,0,0,0,0,0.9,0.0,0.0
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0,6,0,1,3,1,1,0,0.6,0.0,0.1
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,10,0,7,0,0,3,0,1,0,0.7,0.0,0.1
+finqa,full_arbitration,llama,balanced,retrieved_bm25,10,1,9,0,0,0,0,0,0,0.9,0.0,0.0
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,10,0,10,0,0,0,0,1,0,1.0,0.0,0.1

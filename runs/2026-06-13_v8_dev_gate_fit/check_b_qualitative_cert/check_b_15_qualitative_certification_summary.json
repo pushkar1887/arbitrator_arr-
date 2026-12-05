@@ -1,0 +1,52 @@
+{
+  "labeled_rows": 15,
+  "manual_final_correct_true": 12,
+  "manual_final_correct_false": 3,
+  "manual_correct_rate": 0.8,
+  "final_agreement_n": 15,
+  "final_agreement_count": 9,
+  "final_agreement_rate": 0.6,
+  "evidence_agreement_n": 15,
+  "evidence_agreement_count": 12,
+  "evidence_agreement_rate": 0.8,
+  "auto_false_positive_count": 0,
+  "auto_false_negative_count": 6,
+  "auto_false_positive_ids": [],
+  "auto_false_negative_ids": [
+    "d16981338c54",
+    "6a710ee47732",
+    "52f23d085905",
+    "5d2455d62ff8",
+    "cd435af4ed9e",
+    "1d1244dc0356"
+  ],
+  "error_category_counts": {
+    "ARBITRATION_HARM": 1,
+    "CORRECT": 12,
+    "MODEL_YEAR_PERIOD_ERROR": 1,
+    "UNSUPPORTED_FINAL_CLAIM": 1
+  },
+  "by_system_family": {
+    "cross_family_full_arbitration::llama+qwen|arb=llama": {
+      "n": 9,
+      "manual_true": 8,
+      "auto_true": 4,
+      "agree": 5
+    },
+    "full_arbitration::qwen": {
+      "n": 5,
+      "manual_true": 3,
+      "auto_true": 1,
+      "agree": 3
+    },
+    "full_arbitration::llama": {
+      "n": 1,
+      "manual_true": 1,
+      "auto_true": 1,
+      "agree": 1
+    }
+  },
+  "pass_final_agreement_ge_0_85": false,
+  "pass_manual_correct_ge_0_85": false,
+  "scored_csv": "D:\\emnlp_indus\\confab_runs_v8_dev\\check_b_qualitative_cert\\check_b_15_qualitative_blind_labeled_unblinded_scored.csv"
+}

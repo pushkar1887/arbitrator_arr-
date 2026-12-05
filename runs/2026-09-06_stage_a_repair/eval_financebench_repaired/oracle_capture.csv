@@ -1,0 +1,16 @@
+system,source_system,dataset,family,threshold_profile,evidence_regime,paired_instances,oracle_rescues,captured_rescues,oracle_capture,escalation_rate,realized_harms,validity_scope
+historical_confidence,cross_family_full_arbitration,financebench,llama+qwen|arb=llama,balanced,oracle_gold,100,5,0,0.0,0.02,0,same_row_exhaustive_replay
+hard_rules_only,cross_family_full_arbitration,financebench,llama+qwen|arb=llama,balanced,oracle_gold,100,5,4,0.8,0.66,3,same_row_exhaustive_replay
+always,cross_family_full_arbitration,financebench,llama+qwen|arb=llama,balanced,oracle_gold,100,5,5,1.0,1.0,4,same_row_exhaustive_replay
+legacy_learned_only,cross_family_full_arbitration,financebench,llama+qwen|arb=llama,balanced,oracle_gold,100,5,4,0.8,0.45,2,same_row_exhaustive_replay
+legacy_union,cross_family_full_arbitration,financebench,llama+qwen|arb=llama,balanced,oracle_gold,100,5,4,0.8,0.79,4,same_row_exhaustive_replay
+historical_confidence,full_arbitration,financebench,llama,balanced,oracle_gold,100,11,0,0.0,0.03,1,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,financebench,llama,balanced,oracle_gold,100,11,8,0.7272727272727273,0.44,2,same_row_exhaustive_replay
+always,full_arbitration,financebench,llama,balanced,oracle_gold,100,11,11,1.0,1.0,2,same_row_exhaustive_replay
+legacy_learned_only,full_arbitration,financebench,llama,balanced,oracle_gold,100,11,9,0.8181818181818182,0.47,2,same_row_exhaustive_replay
+legacy_union,full_arbitration,financebench,llama,balanced,oracle_gold,100,11,10,0.9090909090909091,0.68,2,same_row_exhaustive_replay
+historical_confidence,full_arbitration,financebench,qwen,balanced,oracle_gold,100,6,0,0.0,0.02,0,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,financebench,qwen,balanced,oracle_gold,100,6,5,0.8333333333333334,0.32,1,same_row_exhaustive_replay
+always,full_arbitration,financebench,qwen,balanced,oracle_gold,100,6,6,1.0,1.0,2,same_row_exhaustive_replay
+legacy_learned_only,full_arbitration,financebench,qwen,balanced,oracle_gold,100,6,4,0.6666666666666666,0.33,1,same_row_exhaustive_replay
+legacy_union,full_arbitration,financebench,qwen,balanced,oracle_gold,100,6,5,0.8333333333333334,0.51,1,same_row_exhaustive_replay

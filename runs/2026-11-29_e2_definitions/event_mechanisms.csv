@@ -1,0 +1,13 @@
+arm,event,total,value,evidence_only,unit_or_period,calc_only,other_non_value,value_unchanged_E0,value_unchanged_and_evidence_only
+financebench/cross,rescue,5,2,3,0,0,0,2,2
+financebench/cross,harm,4,2,2,0,0,0,1,0
+financebench/llama,rescue,11,4,5,0,2,0,5,5
+financebench/llama,harm,2,1,1,0,0,0,0,0
+financebench/qwen,rescue,6,3,3,0,0,0,3,2
+financebench/qwen,harm,2,1,0,0,1,0,0,0
+finqa/cross,rescue,23,20,0,0,3,0,2,0
+finqa/cross,harm,18,14,2,0,2,0,3,1
+finqa/llama,rescue,29,23,0,1,5,0,3,0
+finqa/llama,harm,14,12,1,0,1,0,2,1
+finqa/qwen,rescue,20,17,2,1,0,0,2,1
+finqa/qwen,harm,3,3,0,0,0,0,0,0

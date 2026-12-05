@@ -1,0 +1,5 @@
+dataset,family,threshold_profile,evidence_regime,system,compared,errors_fixed_vs_single_rag,avg_extra_tokens_vs_single_rag,tokens_per_corrected_answer
+finqa,llama,balanced,retrieved_bm25,confab,10,1,320.0,3200.0
+finqa,llama,balanced,retrieved_bm25,full_arbitration,10,1,320.0,3200.0
+finqa,qwen,balanced,retrieved_bm25,confab,10,0,320.0,
+finqa,qwen,balanced,retrieved_bm25,full_arbitration,10,0,320.0,

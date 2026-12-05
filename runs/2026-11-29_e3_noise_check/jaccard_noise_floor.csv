@@ -1,0 +1,13 @@
+arm,process,eps,jaccard_formula,jaccard_mc_mean
+financebench/cross,judgment_independent,0.025,0.479,0.507
+financebench/cross,judgment_protected,0.025,0.739,0.77
+financebench/llama,judgment_independent,0.025,0.653,0.671
+financebench/llama,judgment_protected,0.025,0.853,0.86
+financebench/qwen,judgment_independent,0.025,0.518,0.545
+financebench/qwen,judgment_protected,0.025,0.79,0.802
+finqa/cross,judgment_independent,0.025,0.458,0.469
+finqa/cross,judgment_protected,0.025,0.731,0.738
+finqa/llama,judgment_independent,0.025,0.512,0.522
+finqa/llama,judgment_protected,0.025,0.78,0.785
+finqa/qwen,judgment_independent,0.025,0.418,0.431
+finqa/qwen,judgment_protected,0.025,0.795,0.798

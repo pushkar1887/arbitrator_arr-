@@ -1,0 +1,6 @@
+dataset,family,threshold_profile,evidence_regime,target_system,baseline,n_pairs,supported_accuracy_delta,ci_low,ci_high,confab_wrong_baseline_right,confab_right_baseline_wrong,mcnemar_p,cost_delta_mean,cost_delta_ci_low,cost_delta_ci_high,holm_adjusted_mcnemar_p,holm_reject_0_05
+tatqa,llama,balanced,retrieved_bm25,confab,single_rag,10,0.0,0.0,0.0,0,0,1.0,320.0,320.0,320.0,1.0,False
+tatqa,llama,balanced,retrieved_bm25,confab,full_arbitration,10,0.0,0.0,0.0,0,0,1.0,0.0,0.0,0.0,1.0,False
+tatqa,qwen,balanced,retrieved_bm25,confab,single_rag,10,0.0,0.0,0.0,0,0,1.0,304.296,272.0,320.0,1.0,False
+tatqa,qwen,balanced,retrieved_bm25,confab,full_arbitration,10,0.0,0.0,0.0,0,0,1.0,-15.704,-48.0,0.0,1.0,False
+tatqa,llama+qwen|arb=llama,balanced,retrieved_bm25,cross_family_confab,cross_family_full_arbitration,10,0.0,0.0,0.0,0,0,1.0,-15.704,-48.0,0.0,1.0,False

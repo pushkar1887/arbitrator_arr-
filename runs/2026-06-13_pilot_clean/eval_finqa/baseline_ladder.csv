@@ -1,0 +1,17 @@
+dataset,family,evidence_regime,system,threshold_profile,n,supported_accuracy,evidence_supported_rate,answer_acceptance_rate,avg_total_tokens,p95_latency_s,escalation_rate
+finqa,llama,retrieved_bm25,single_rag,balanced,100,0.65,0.94,0.94,3385.04,127.93969999999997,0.0
+finqa,llama,retrieved_bm25,self_check,balanced,100,0.6,0.94,0.9,5725.3,210.61114999999992,0.0
+finqa,llama,retrieved_bm25,self_consistency_k3,balanced,100,0.59,0.94,0.92,10420.69,353.7711999999999,0.0
+finqa,llama,retrieved_bm25,confidence_only_routing,balanced,100,0.66,0.98,0.96,6548.29,206.42495,0.03
+finqa,llama,retrieved_bm25,random_budget_matched,balanced,100,0.65,0.97,0.92,7617.63,196.20739999999998,0.34
+finqa,llama,retrieved_bm25,confab,balanced,100,0.66,0.93,0.95,7789.15,232.10979999999998,0.38
+finqa,llama,retrieved_bm25,full_arbitration,balanced,100,0.64,0.94,0.95,9677.95,227.67564999999993,1.0
+finqa,llama+qwen|arb=llama,retrieved_bm25,cross_family_confab,balanced,100,0.67,0.96,0.98,8749.68,109.68459999999992,0.68
+finqa,llama+qwen|arb=llama,retrieved_bm25,cross_family_full_arbitration,balanced,100,0.69,0.95,0.97,9659.83,127.86704999999996,1.0
+finqa,qwen,retrieved_bm25,single_rag,balanced,100,0.63,0.95,0.95,3132.51,40.68175,0.0
+finqa,qwen,retrieved_bm25,self_check,balanced,100,0.62,0.95,0.89,6006.18,106.4131,0.0
+finqa,qwen,retrieved_bm25,self_consistency_k3,balanced,100,0.62,0.95,0.97,9322.33,157.2146999999999,0.0
+finqa,qwen,retrieved_bm25,confidence_only_routing,balanced,100,0.66,0.98,0.96,6377.53,70.52204999999998,0.01
+finqa,qwen,retrieved_bm25,random_budget_matched,balanced,100,0.68,0.94,0.95,8044.72,71.53969999999995,0.46
+finqa,qwen,retrieved_bm25,confab,balanced,100,0.66,0.98,0.95,7079.9,61.47524999999999,0.23
+finqa,qwen,retrieved_bm25,full_arbitration,balanced,100,0.69,0.97,0.96,10122.66,83.33079999999998,1.0

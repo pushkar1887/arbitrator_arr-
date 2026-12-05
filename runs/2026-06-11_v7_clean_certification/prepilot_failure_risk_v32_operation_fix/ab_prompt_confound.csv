@@ -1,0 +1,5 @@
+dataset,system,family,n,answer_a_supported_accuracy,answer_b_supported_accuracy,final_supported_accuracy,b_minus_a_supported_accuracy,a_only_correct,b_only_correct,both_correct,both_wrong,final_rescue_from_both_wrong,final_harm_from_correct_candidate,prompt_confound_risk
+financebench,full_arbitration,llama,50,0.48,0.44,0.52,-0.03999999999999998,2,0,22,26,3,1,False
+financebench,full_arbitration,qwen,50,0.48,0.5,0.48,0.020000000000000018,0,1,24,25,1,2,False
+finqa,full_arbitration,llama,200,0.56,0.6,0.68,0.039999999999999925,8,16,104,72,11,3,False
+finqa,full_arbitration,qwen,200,0.61,0.635,0.655,0.025000000000000022,6,11,116,67,5,7,False

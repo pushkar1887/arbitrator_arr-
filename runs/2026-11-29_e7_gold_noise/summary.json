@@ -1,0 +1,173 @@
+{
+  "finqa_items": 500,
+  "inconsistent": 36,
+  "gold_not_self_accepted": 9,
+  "no_executed_value": 13,
+  "gold_noise_items": 44,
+  "mismatch_classes": {
+    "different_value": 28,
+    "power_of_ten": 3,
+    "unit_or_format": 1,
+    "sign_flip": 4
+  },
+  "by_arm": [
+    {
+      "grader": "value",
+      "arm": "finqa/cross",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 21,
+      "rescues_on_inconsistent": 1,
+      "harms": 15,
+      "harms_on_inconsistent": 1,
+      "both_wrong_on_inconsistent": 18,
+      "persona_answers_wrong_but_matching_program": 19,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "value",
+      "arm": "finqa/llama",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 23,
+      "rescues_on_inconsistent": 2,
+      "harms": 13,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 17,
+      "persona_answers_wrong_but_matching_program": 18,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "value",
+      "arm": "finqa/qwen",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 19,
+      "rescues_on_inconsistent": 3,
+      "harms": 4,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 20,
+      "persona_answers_wrong_but_matching_program": 20,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "supported",
+      "arm": "finqa/cross",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 23,
+      "rescues_on_inconsistent": 2,
+      "harms": 18,
+      "harms_on_inconsistent": 1,
+      "both_wrong_on_inconsistent": 18,
+      "persona_answers_wrong_but_matching_program": 19,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "supported",
+      "arm": "finqa/llama",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 29,
+      "rescues_on_inconsistent": 2,
+      "harms": 14,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 18,
+      "persona_answers_wrong_but_matching_program": 18,
+      "persona_answers_on_inconsistent": 72
+    },
+    {
+      "grader": "supported",
+      "arm": "finqa/qwen",
+      "n": 500,
+      "inconsistent": 36,
+      "inconsistent_share": 0.072,
+      "rescues": 20,
+      "rescues_on_inconsistent": 3,
+      "harms": 3,
+      "harms_on_inconsistent": 0,
+      "both_wrong_on_inconsistent": 20,
+      "persona_answers_wrong_but_matching_program": 20,
+      "persona_answers_on_inconsistent": 72
+    }
+  ],
+  "robustness": [
+    {
+      "arm": "finqa/cross",
+      "subset": "all",
+      "n": 500,
+      "rescue_jaccard_tieA_vs_tieB": 0.643,
+      "rescue_jaccard_supported_vs_value": 0.833,
+      "rescue_lo": 18,
+      "rescue_hi": 28,
+      "net_lo": -6,
+      "net_hi": 12,
+      "net_sign_identified": false
+    },
+    {
+      "arm": "finqa/cross",
+      "subset": "without_gold_noise",
+      "n": 456,
+      "rescue_jaccard_tieA_vs_tieB": 0.654,
+      "rescue_jaccard_supported_vs_value": 0.864,
+      "rescue_lo": 17,
+      "rescue_hi": 26,
+      "net_lo": -6,
+      "net_hi": 11,
+      "net_sign_identified": false
+    },
+    {
+      "arm": "finqa/llama",
+      "subset": "all",
+      "n": 500,
+      "rescue_jaccard_tieA_vs_tieB": 0.283,
+      "rescue_jaccard_supported_vs_value": 0.793,
+      "rescue_lo": 13,
+      "rescue_hi": 46,
+      "net_lo": -5,
+      "net_hi": 39,
+      "net_sign_identified": false
+    },
+    {
+      "arm": "finqa/llama",
+      "subset": "without_gold_noise",
+      "n": 456,
+      "rescue_jaccard_tieA_vs_tieB": 0.279,
+      "rescue_jaccard_supported_vs_value": 0.778,
+      "rescue_lo": 12,
+      "rescue_hi": 43,
+      "net_lo": -5,
+      "net_hi": 36,
+      "net_sign_identified": false
+    },
+    {
+      "arm": "finqa/qwen",
+      "subset": "all",
+      "n": 500,
+      "rescue_jaccard_tieA_vs_tieB": 0.444,
+      "rescue_jaccard_supported_vs_value": 0.773,
+      "rescue_lo": 12,
+      "rescue_hi": 27,
+      "net_lo": 7,
+      "net_hi": 24,
+      "net_sign_identified": true
+    },
+    {
+      "arm": "finqa/qwen",
+      "subset": "without_gold_noise",
+      "n": 456,
+      "rescue_jaccard_tieA_vs_tieB": 0.417,
+      "rescue_jaccard_supported_vs_value": 0.737,
+      "rescue_lo": 10,
+      "rescue_hi": 24,
+      "net_lo": 5,
+      "net_hi": 21,
+      "net_sign_identified": true
+    }
+  ]
+}

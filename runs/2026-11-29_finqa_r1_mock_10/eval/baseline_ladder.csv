@@ -1,0 +1,9 @@
+dataset,family,evidence_regime,system,threshold_profile,n,supported_accuracy,evidence_supported_rate,answer_acceptance_rate,avg_total_tokens,p95_latency_s,escalation_rate
+finqa,llama,retrieved_bm25,single_rag,balanced,10,0.0,0.0,0.0,160.0,0.01,0.0
+finqa,llama,retrieved_bm25,confab,balanced,10,0.1,0.1,0.0,480.0,0.03,1.0
+finqa,llama,retrieved_bm25,full_arbitration,balanced,10,0.1,0.1,0.0,480.0,0.03,1.0
+finqa,llama+qwen|arb=llama,retrieved_bm25,cross_family_confab,balanced,10,0.1,0.1,0.0,480.0,0.03,1.0
+finqa,llama+qwen|arb=llama,retrieved_bm25,cross_family_full_arbitration,balanced,10,0.1,0.1,0.0,480.0,0.03,1.0
+finqa,qwen,retrieved_bm25,single_rag,balanced,10,0.1,0.1,0.0,160.0,0.01,0.0
+finqa,qwen,retrieved_bm25,confab,balanced,10,0.1,0.1,0.0,480.0,0.03,1.0
+finqa,qwen,retrieved_bm25,full_arbitration,balanced,10,0.1,0.1,0.0,480.0,0.03,1.0

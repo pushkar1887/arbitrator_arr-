@@ -1,0 +1,17 @@
+dataset,system,family,threshold_profile,evidence_regime,n_computed,formula_consistency_rate,deterministic_value_accuracy
+finqa,confab,llama,balanced,retrieved_bm25,483,0.968944099378882,0.6770186335403726
+finqa,confab,qwen,balanced,retrieved_bm25,459,0.9803921568627451,0.7363834422657952
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,482,0.946058091286307,0.6763485477178424
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,459,0.9760348583877996,0.7211328976034859
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,481,0.9812889812889813,0.7089397089397089
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,481,0.9833679833679834,0.7027027027027027
+finqa,full_arbitration,llama,balanced,retrieved_bm25,481,0.975051975051975,0.6694386694386695
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,466,0.9785407725321889,0.7253218884120172
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,484,0.9462809917355371,0.6714876033057852
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,462,0.9761904761904762,0.7272727272727273
+finqa,self_check,llama,balanced,retrieved_bm25,472,0.9597457627118644,0.6716101694915254
+finqa,self_check,qwen,balanced,retrieved_bm25,458,0.9716157205240175,0.7030567685589519
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,469,0.9573560767590619,0.6631130063965884
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,440,0.9772727272727273,0.7113636363636363
+finqa,single_rag,llama,balanced,retrieved_bm25,479,0.9582463465553236,0.6722338204592901
+finqa,single_rag,qwen,balanced,retrieved_bm25,442,0.9751131221719457,0.7194570135746606

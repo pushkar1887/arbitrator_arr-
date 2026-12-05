@@ -1,0 +1,5 @@
+system,dataset,family,threshold_profile,evidence_regime,supported_accuracy_delta_vs_single,avg_tokens_delta_vs_single,icer_tokens_per_supported_correct
+confab,finqa,llama,balanced,retrieved_bm25,0.1,320.0,3200.0
+confab,finqa,qwen,balanced,retrieved_bm25,0.0,320.0,
+full_arbitration,finqa,llama,balanced,retrieved_bm25,0.1,320.0,3200.0
+full_arbitration,finqa,qwen,balanced,retrieved_bm25,0.0,320.0,

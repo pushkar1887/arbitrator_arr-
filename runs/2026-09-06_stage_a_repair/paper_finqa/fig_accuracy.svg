@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="614" viewBox="0 0 920 614">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="28" font-family="Arial" font-size="18" font-weight="700">Automatic supported-correctness screen by system</text>
+<text x="20" y="75" font-family="Arial" font-size="12">finqa confab llama</text>
+<rect x="260" y="58" width="385" height="20" fill="#4467c4"/>
+<text x="653" y="73" font-family="Arial" font-size="12">0.664</text>
+<text x="20" y="109" font-family="Arial" font-size="12">finqa confab qwen</text>
+<rect x="260" y="92" width="397" height="20" fill="#4467c4"/>
+<text x="665" y="107" font-family="Arial" font-size="12">0.686</text>
+<text x="20" y="143" font-family="Arial" font-size="12">finqa confidence_only_routing llama</text>
+<rect x="260" y="126" width="374" height="20" fill="#4467c4"/>
+<text x="642" y="141" font-family="Arial" font-size="12">0.646</text>
+<text x="20" y="177" font-family="Arial" font-size="12">finqa confidence_only_routing qwen</text>
+<rect x="260" y="160" width="383" height="20" fill="#4467c4"/>
+<text x="651" y="175" font-family="Arial" font-size="12">0.662</text>
+<text x="20" y="211" font-family="Arial" font-size="12">finqa cross_family_confab llama+qwen|arb=llama</text>
+<rect x="260" y="194" width="407" height="20" fill="#4467c4"/>
+<text x="675" y="209" font-family="Arial" font-size="12">0.702</text>
+<text x="20" y="245" font-family="Arial" font-size="12">finqa cross_family_full_arbitration llama+qwen|a</text>
+<rect x="260" y="228" width="399" height="20" fill="#4467c4"/>
+<text x="667" y="243" font-family="Arial" font-size="12">0.688</text>
+<text x="20" y="279" font-family="Arial" font-size="12">finqa full_arbitration llama</text>
+<rect x="260" y="262" width="392" height="20" fill="#4467c4"/>
+<text x="660" y="277" font-family="Arial" font-size="12">0.676</text>
+<text x="20" y="313" font-family="Arial" font-size="12">finqa full_arbitration qwen</text>
+<rect x="260" y="296" width="400" height="20" fill="#4467c4"/>
+<text x="668" y="311" font-family="Arial" font-size="12">0.690</text>
+<text x="20" y="347" font-family="Arial" font-size="12">finqa random_budget_matched llama</text>
+<rect x="260" y="330" width="380" height="20" fill="#4467c4"/>
+<text x="648" y="345" font-family="Arial" font-size="12">0.656</text>
+<text x="20" y="381" font-family="Arial" font-size="12">finqa random_budget_matched qwen</text>
+<rect x="260" y="364" width="389" height="20" fill="#4467c4"/>
+<text x="657" y="379" font-family="Arial" font-size="12">0.672</text>
+<text x="20" y="415" font-family="Arial" font-size="12">finqa self_check llama</text>
+<rect x="260" y="398" width="379" height="20" fill="#4467c4"/>
+<text x="647" y="413" font-family="Arial" font-size="12">0.654</text>
+<text x="20" y="449" font-family="Arial" font-size="12">finqa self_check qwen</text>
+<rect x="260" y="432" width="378" height="20" fill="#4467c4"/>
+<text x="646" y="447" font-family="Arial" font-size="12">0.652</text>
+<text x="20" y="483" font-family="Arial" font-size="12">finqa self_consistency_k3 llama</text>
+<rect x="260" y="466" width="365" height="20" fill="#4467c4"/>
+<text x="633" y="481" font-family="Arial" font-size="12">0.630</text>
+<text x="20" y="517" font-family="Arial" font-size="12">finqa self_consistency_k3 qwen</text>
+<rect x="260" y="500" width="364" height="20" fill="#4467c4"/>
+<text x="632" y="515" font-family="Arial" font-size="12">0.628</text>
+<text x="20" y="551" font-family="Arial" font-size="12">finqa single_rag llama</text>
+<rect x="260" y="534" width="373" height="20" fill="#4467c4"/>
+<text x="641" y="549" font-family="Arial" font-size="12">0.644</text>
+<text x="20" y="585" font-family="Arial" font-size="12">finqa single_rag qwen</text>
+<rect x="260" y="568" width="368" height="20" fill="#4467c4"/>
+<text x="636" y="583" font-family="Arial" font-size="12">0.636</text>
+</svg>

@@ -1,0 +1,5 @@
+dataset,arbitrator_model,stratum,n,p_selects_same_family
+finqa,meta/llama-3.3-70b-instruct,a_correct_only,5,0.4
+finqa,meta/llama-3.3-70b-instruct,b_correct_only,4,0.25
+finqa,meta/llama-3.3-70b-instruct,both_correct,31,0.4838709677419355
+finqa,meta/llama-3.3-70b-instruct,neither_correct,11,0.7272727272727273

@@ -1,0 +1,7 @@
+system,dataset,family,threshold_profile,evidence_regime,paired_instances,oracle_rescues,captured_rescues,oracle_capture,escalation_rate,realized_harms
+confab,financebench,llama,balanced,oracle_gold,50,5,4,0.8,0.76,1
+confab,financebench,qwen,balanced,oracle_gold,50,1,1,1.0,0.56,0
+confidence_only_routing,financebench,llama,balanced,oracle_gold,50,7,0,0.0,0.04,0
+confidence_only_routing,financebench,qwen,balanced,oracle_gold,50,2,0,0.0,0.02,0
+random_budget_matched,financebench,llama,balanced,oracle_gold,50,6,2,0.3333333333333333,0.36,1
+random_budget_matched,financebench,qwen,balanced,oracle_gold,50,2,1,0.5,0.4,0

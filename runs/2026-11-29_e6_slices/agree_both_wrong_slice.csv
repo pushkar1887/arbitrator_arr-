@@ -1,0 +1,13 @@
+grader,arm,n,agree_both_wrong,share_of_items,share_of_both_wrong,hard_rule_fired,structural_or_grounding_flag,arithmetic_probe_flag,repaired_by_arbitration,repaired_and_probe_flagged,repaired_and_any_flag
+value,financebench/cross,100,5,0.05,0.333,3,2,1,0,0,0
+value,financebench/llama,100,13,0.13,0.684,3,2,2,1,0,0
+value,financebench/qwen,100,11,0.11,0.611,4,4,2,2,1,2
+value,finqa/cross,500,41,0.082,0.323,15,15,0,0,0,0
+value,finqa/llama,500,71,0.142,0.493,17,15,5,1,0,0
+value,finqa/qwen,500,115,0.23,0.762,20,18,5,5,0,2
+supported,financebench/cross,100,8,0.08,0.364,6,5,1,2,0,2
+supported,financebench/llama,100,22,0.22,0.71,11,10,4,7,1,6
+supported,financebench/qwen,100,16,0.16,0.667,9,9,2,5,1,5
+supported,finqa/cross,500,41,0.082,0.306,15,15,0,0,0,0
+supported,finqa/llama,500,75,0.15,0.487,21,19,6,2,1,1
+supported,finqa/qwen,500,120,0.24,0.745,25,23,5,4,0,2

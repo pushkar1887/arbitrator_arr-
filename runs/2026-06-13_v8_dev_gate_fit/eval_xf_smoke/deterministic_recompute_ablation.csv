@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n_computed,formula_consistency_rate,deterministic_value_accuracy
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,4,1.0,0.0

@@ -1,0 +1,144 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+financebench,confab,llama,balanced,oracle_gold,agreement-but-wrong,25,0.25
+financebench,confab,llama,balanced,oracle_gold,arbitrator-induced harm,2,0.02
+financebench,confab,llama,balanced,oracle_gold,operation mismatch,30,0.3
+financebench,confab,llama,balanced,oracle_gold,other wrong,3,0.03
+financebench,confab,llama,balanced,oracle_gold,period mismatch,11,0.11
+financebench,confab,llama,balanced,oracle_gold,retrieval miss,10,0.1
+financebench,confab,llama,balanced,oracle_gold,unit mismatch,5,0.05
+financebench,confab,llama,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,confab,llama,balanced,oracle_gold,unsupported final claim,7,0.07
+financebench,confab,llama,balanced,oracle_gold,unsupported operand,4,0.04
+financebench,confab,qwen,balanced,oracle_gold,agreement-but-wrong,20,0.2
+financebench,confab,qwen,balanced,oracle_gold,arbitrator-induced harm,1,0.01
+financebench,confab,qwen,balanced,oracle_gold,operation mismatch,32,0.32
+financebench,confab,qwen,balanced,oracle_gold,period mismatch,8,0.08
+financebench,confab,qwen,balanced,oracle_gold,retrieval miss,6,0.06
+financebench,confab,qwen,balanced,oracle_gold,unit mismatch,4,0.04
+financebench,confab,qwen,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,confab,qwen,balanced,oracle_gold,unsupported final claim,6,0.06
+financebench,confab,qwen,balanced,oracle_gold,unsupported operand,1,0.01
+financebench,confidence_only_routing,llama,balanced,oracle_gold,agreement-but-wrong,24,0.24
+financebench,confidence_only_routing,llama,balanced,oracle_gold,arbitrator-induced harm,5,0.05
+financebench,confidence_only_routing,llama,balanced,oracle_gold,operation mismatch,31,0.31
+financebench,confidence_only_routing,llama,balanced,oracle_gold,other wrong,2,0.02
+financebench,confidence_only_routing,llama,balanced,oracle_gold,period mismatch,11,0.11
+financebench,confidence_only_routing,llama,balanced,oracle_gold,retrieval miss,15,0.15
+financebench,confidence_only_routing,llama,balanced,oracle_gold,unit mismatch,4,0.04
+financebench,confidence_only_routing,llama,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,confidence_only_routing,llama,balanced,oracle_gold,unsupported final claim,12,0.12
+financebench,confidence_only_routing,llama,balanced,oracle_gold,unsupported operand,3,0.03
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,agreement-but-wrong,19,0.19
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,arbitrator-induced harm,2,0.02
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,operation mismatch,34,0.34
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,period mismatch,12,0.12
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,retrieval miss,12,0.12
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,unit mismatch,3,0.03
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,unsupported final claim,12,0.12
+financebench,confidence_only_routing,qwen,balanced,oracle_gold,unsupported operand,2,0.02
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,agreement-but-wrong,10,0.1
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,arbitrator-induced harm,5,0.05
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,operation mismatch,48,0.48
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,other wrong,3,0.03
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,period mismatch,35,0.35
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,retrieval miss,11,0.11
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,unit mismatch,4,0.04
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,unsupported final claim,8,0.08
+financebench,cross_family_confab,llama+qwen|arb=llama,balanced,oracle_gold,unsupported operand,4,0.04
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,agreement-but-wrong,11,0.11
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,arbitrator-induced harm,4,0.04
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,operation mismatch,48,0.48
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,other wrong,3,0.03
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,period mismatch,34,0.34
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,retrieval miss,11,0.11
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,unit mismatch,4,0.04
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,unsupported final claim,9,0.09
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,unsupported operand,3,0.03
+financebench,full_arbitration,llama,balanced,oracle_gold,agreement-but-wrong,27,0.27
+financebench,full_arbitration,llama,balanced,oracle_gold,arbitrator-induced harm,2,0.02
+financebench,full_arbitration,llama,balanced,oracle_gold,operation mismatch,33,0.33
+financebench,full_arbitration,llama,balanced,oracle_gold,other wrong,3,0.03
+financebench,full_arbitration,llama,balanced,oracle_gold,period mismatch,17,0.17
+financebench,full_arbitration,llama,balanced,oracle_gold,retrieval miss,9,0.09
+financebench,full_arbitration,llama,balanced,oracle_gold,unit mismatch,4,0.04
+financebench,full_arbitration,llama,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,full_arbitration,llama,balanced,oracle_gold,unsupported final claim,8,0.08
+financebench,full_arbitration,llama,balanced,oracle_gold,unsupported operand,3,0.03
+financebench,full_arbitration,qwen,balanced,oracle_gold,agreement-but-wrong,20,0.2
+financebench,full_arbitration,qwen,balanced,oracle_gold,arbitrator-induced harm,3,0.03
+financebench,full_arbitration,qwen,balanced,oracle_gold,operation mismatch,35,0.35
+financebench,full_arbitration,qwen,balanced,oracle_gold,period mismatch,9,0.09
+financebench,full_arbitration,qwen,balanced,oracle_gold,retrieval miss,7,0.07
+financebench,full_arbitration,qwen,balanced,oracle_gold,unit mismatch,3,0.03
+financebench,full_arbitration,qwen,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,full_arbitration,qwen,balanced,oracle_gold,unsupported final claim,7,0.07
+financebench,random_budget_matched,llama,balanced,oracle_gold,agreement-but-wrong,23,0.23
+financebench,random_budget_matched,llama,balanced,oracle_gold,arbitrator-induced harm,7,0.07
+financebench,random_budget_matched,llama,balanced,oracle_gold,operation mismatch,34,0.34
+financebench,random_budget_matched,llama,balanced,oracle_gold,other wrong,2,0.02
+financebench,random_budget_matched,llama,balanced,oracle_gold,period mismatch,17,0.17
+financebench,random_budget_matched,llama,balanced,oracle_gold,retrieval miss,12,0.12
+financebench,random_budget_matched,llama,balanced,oracle_gold,unit mismatch,6,0.06
+financebench,random_budget_matched,llama,balanced,oracle_gold,unsupported abstention,2,0.02
+financebench,random_budget_matched,llama,balanced,oracle_gold,unsupported final claim,11,0.11
+financebench,random_budget_matched,llama,balanced,oracle_gold,unsupported operand,3,0.03
+financebench,random_budget_matched,qwen,balanced,oracle_gold,agreement-but-wrong,20,0.2
+financebench,random_budget_matched,qwen,balanced,oracle_gold,arbitrator-induced harm,1,0.01
+financebench,random_budget_matched,qwen,balanced,oracle_gold,operation mismatch,32,0.32
+financebench,random_budget_matched,qwen,balanced,oracle_gold,period mismatch,8,0.08
+financebench,random_budget_matched,qwen,balanced,oracle_gold,retrieval miss,11,0.11
+financebench,random_budget_matched,qwen,balanced,oracle_gold,unit mismatch,3,0.03
+financebench,random_budget_matched,qwen,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,random_budget_matched,qwen,balanced,oracle_gold,unsupported final claim,12,0.12
+financebench,random_budget_matched,qwen,balanced,oracle_gold,unsupported operand,2,0.02
+financebench,self_check,llama,balanced,oracle_gold,arbitrator-induced harm,1,0.01
+financebench,self_check,llama,balanced,oracle_gold,operation mismatch,23,0.23
+financebench,self_check,llama,balanced,oracle_gold,other wrong,11,0.11
+financebench,self_check,llama,balanced,oracle_gold,period mismatch,2,0.02
+financebench,self_check,llama,balanced,oracle_gold,retrieval miss,9,0.09
+financebench,self_check,llama,balanced,oracle_gold,unit mismatch,1,0.01
+financebench,self_check,llama,balanced,oracle_gold,unsupported abstention,3,0.03
+financebench,self_check,llama,balanced,oracle_gold,unsupported final claim,9,0.09
+financebench,self_check,llama,balanced,oracle_gold,unsupported operand,2,0.02
+financebench,self_check,qwen,balanced,oracle_gold,agreement-but-wrong,1,0.01
+financebench,self_check,qwen,balanced,oracle_gold,operation mismatch,26,0.26
+financebench,self_check,qwen,balanced,oracle_gold,other wrong,5,0.05
+financebench,self_check,qwen,balanced,oracle_gold,retrieval miss,11,0.11
+financebench,self_check,qwen,balanced,oracle_gold,unit mismatch,1,0.01
+financebench,self_check,qwen,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,self_check,qwen,balanced,oracle_gold,unsupported final claim,11,0.11
+financebench,self_check,qwen,balanced,oracle_gold,unsupported operand,1,0.01
+financebench,self_consistency_k3,llama,balanced,oracle_gold,agreement-but-wrong,28,0.28
+financebench,self_consistency_k3,llama,balanced,oracle_gold,arbitrator-induced harm,1,0.01
+financebench,self_consistency_k3,llama,balanced,oracle_gold,operation mismatch,26,0.26
+financebench,self_consistency_k3,llama,balanced,oracle_gold,other wrong,3,0.03
+financebench,self_consistency_k3,llama,balanced,oracle_gold,period mismatch,1,0.01
+financebench,self_consistency_k3,llama,balanced,oracle_gold,retrieval miss,16,0.16
+financebench,self_consistency_k3,llama,balanced,oracle_gold,unit mismatch,3,0.03
+financebench,self_consistency_k3,llama,balanced,oracle_gold,unsupported abstention,2,0.02
+financebench,self_consistency_k3,llama,balanced,oracle_gold,unsupported final claim,15,0.15
+financebench,self_consistency_k3,llama,balanced,oracle_gold,unsupported operand,2,0.02
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,agreement-but-wrong,23,0.23
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,arbitrator-induced harm,6,0.06
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,operation mismatch,25,0.25
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,retrieval miss,15,0.15
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,unit mismatch,2,0.02
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,unsupported final claim,14,0.14
+financebench,self_consistency_k3,qwen,balanced,oracle_gold,unsupported operand,2,0.02
+financebench,single_rag,llama,balanced,oracle_gold,agreement-but-wrong,100,1.0
+financebench,single_rag,llama,balanced,oracle_gold,operation mismatch,23,0.23
+financebench,single_rag,llama,balanced,oracle_gold,retrieval miss,16,0.16
+financebench,single_rag,llama,balanced,oracle_gold,unit mismatch,2,0.02
+financebench,single_rag,llama,balanced,oracle_gold,unsupported abstention,2,0.02
+financebench,single_rag,llama,balanced,oracle_gold,unsupported final claim,13,0.13
+financebench,single_rag,llama,balanced,oracle_gold,unsupported operand,3,0.03
+financebench,single_rag,qwen,balanced,oracle_gold,agreement-but-wrong,100,1.0
+financebench,single_rag,qwen,balanced,oracle_gold,operation mismatch,26,0.26
+financebench,single_rag,qwen,balanced,oracle_gold,period mismatch,1,0.01
+financebench,single_rag,qwen,balanced,oracle_gold,retrieval miss,14,0.14
+financebench,single_rag,qwen,balanced,oracle_gold,unit mismatch,2,0.02
+financebench,single_rag,qwen,balanced,oracle_gold,unsupported abstention,1,0.01
+financebench,single_rag,qwen,balanced,oracle_gold,unsupported final claim,15,0.15
+financebench,single_rag,qwen,balanced,oracle_gold,unsupported operand,2,0.02

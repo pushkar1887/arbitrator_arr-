@@ -1,0 +1,16 @@
+{
+  "command": "python -I scripts/prepare_public_data.py --dataset tatqa --split dev --input D:/emnlp_indus/data/raw/tatqa/tatqa_dataset_dev.json --out D:/emnlp_indus/data/derived/tatqa_dev_normalized.jsonl --out_in_scope D:/emnlp_indus/data/derived/tatqa_dev_numeric.jsonl --self_check_dir D:/emnlp_indus/runs/2026-11-29_tatqa_adapter_check",
+  "inputs": {
+    "D:\\emnlp_indus\\data\\raw\\tatqa\\tatqa_dataset_dev.json": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5"
+  },
+  "outputs": {
+    "D:\\emnlp_indus\\data\\derived\\tatqa_dev_normalized.jsonl": "34bbc4b7861bd0e89062ecf12d5944e955d899812eadd10ce4aa3a3b5263c5cc",
+    "D:\\emnlp_indus\\data\\derived\\tatqa_dev_numeric.jsonl": "b0817dec866970de961324bab321ece325ff11cc97ce41e6c27fa7b1eaf4f836"
+  },
+  "code": {
+    "scripts/prepare_public_data.py": "094a368a88e98174d7de9aabebcdc3ee90c9ebb620385f1473b4204a66e56a91",
+    "confab/evaluators.py": "7e11d22ecb7b5798d5e55496f7cbdec486f45e9edcac1bec9b8bc2ea67e9f55e"
+  },
+  "git_commit": "4e3170be8d11280ac9af1b03ef6718dbeea0bc61",
+  "git_dirty": true
+}

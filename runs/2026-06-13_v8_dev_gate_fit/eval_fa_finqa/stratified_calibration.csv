@@ -1,0 +1,3 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+finqa,full_arbitration,llama,retrieved_bm25,200,0.20014999999999883,0.2244435
+finqa,full_arbitration,qwen,retrieved_bm25,200,0.2684499999999979,0.2755704999999999

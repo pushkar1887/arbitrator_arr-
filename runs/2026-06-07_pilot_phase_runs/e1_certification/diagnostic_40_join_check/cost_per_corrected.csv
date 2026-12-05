@@ -1,0 +1,9 @@
+dataset,family,threshold_profile,evidence_regime,system,compared,errors_fixed_vs_single_rag,avg_extra_tokens_vs_single_rag,tokens_per_corrected_answer
+finqa,llama,balanced,retrieved_bm25,confab,100,6,2351.42,39190.333333333336
+finqa,llama,balanced,retrieved_bm25,full_arbitration,100,4,3282.47,82061.75
+finqa,llama,balanced,retrieved_bm25,random_budget_matched,100,2,2038.0,101900.0
+finqa,llama,balanced,retrieved_bm25,self_check,100,5,1568.02,31360.4
+finqa,qwen,balanced,retrieved_bm25,confab,100,6,3179.69,52994.833333333336
+finqa,qwen,balanced,retrieved_bm25,full_arbitration,100,9,3929.21,43657.88888888889
+finqa,qwen,balanced,retrieved_bm25,random_budget_matched,100,4,2258.49,56462.25
+finqa,qwen,balanced,retrieved_bm25,self_check,100,6,1855.37,30922.833333333332

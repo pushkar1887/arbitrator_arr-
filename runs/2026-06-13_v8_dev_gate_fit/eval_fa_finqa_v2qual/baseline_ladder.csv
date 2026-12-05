@@ -1,0 +1,3 @@
+dataset,family,evidence_regime,system,threshold_profile,n,supported_accuracy,evidence_supported_rate,answer_acceptance_rate,avg_total_tokens,p95_latency_s,escalation_rate
+finqa,llama,retrieved_bm25,full_arbitration,balanced,200,0.705,0.94,0.96,9534.055,231.85219999999995,1.0
+finqa,qwen,retrieved_bm25,full_arbitration,balanced,200,0.7,0.98,0.975,9830.725,229.67924999999988,1.0

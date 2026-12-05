@@ -1,0 +1,38 @@
+{
+  "labeled_rows": 15,
+  "manual_final_correct_true": 9,
+  "manual_final_correct_false": 6,
+  "manual_correct_rate": 0.6,
+  "final_agreement_count": 11,
+  "final_agreement_n": 15,
+  "final_agreement_rate": 0.7333333333333333,
+  "evidence_agreement_count": 13,
+  "evidence_agreement_n": 15,
+  "evidence_agreement_rate": 0.8666666666666667,
+  "auto_false_positive_count": 2,
+  "auto_false_negative_count": 2,
+  "manual_error_category_counts": {
+    "CORRECT": 9,
+    "MODEL_NUMERIC_ERROR": 2,
+    "MODEL_OPERATION_ERROR": 2,
+    "MODEL_DIRECTION_ERROR": 1,
+    "UNSUPPORTED_FINAL_CLAIM": 1
+  },
+  "answer_type_counts": {
+    "categorical_lookup": 1,
+    "comparison_direction": 2,
+    "numeric_lookup": 2,
+    "yes_no_supported": 2,
+    "numeric_computation": 7,
+    "qualitative_explanation": 1
+  },
+  "system_counts": {
+    "full_arbitration::llama": 4,
+    "full_arbitration::qwen": 3,
+    "cross_family_full_arbitration::llama+qwen|arb=llama": 8
+  },
+  "pass_manual_correct_ge_0_85": false,
+  "pass_final_agreement_ge_0_85": false,
+  "pass_evidence_agreement_ge_0_85": true,
+  "scored_csv": "D:\\emnlp_indus\\confab_runs_v8_dev\\check_b_qualitative_cert_v2qual\\check_b_15_qualitative_blind_v2qual_labeled_unblinded_scored.csv"
+}

@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_correct,a_only_correct,b_only_correct,wrong_agreement,wrong_agreement_rate,complementarity_rate,automatic_rescue_count,automatic_harm_count,automatic_net_rescue
+financebench,full_arbitration,llama,balanced,oracle_gold,50,26,3,8,13,0.26,0.22,12,4,8
+financebench,full_arbitration,qwen,balanced,oracle_gold,50,29,1,5,15,0.3,0.12,7,2,5

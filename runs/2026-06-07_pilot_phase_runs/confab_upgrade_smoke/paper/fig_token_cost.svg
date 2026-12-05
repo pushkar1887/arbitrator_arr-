@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="308" viewBox="0 0 920 308">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="28" font-family="Arial" font-size="18" font-weight="700">Average total tokens by system</text>
+<text x="20" y="75" font-family="Arial" font-size="12">financebench confab llama</text>
+<rect x="260" y="58" width="497" height="20" fill="#4467c4"/>
+<text x="765" y="73" font-family="Arial" font-size="12">320.000</text>
+<text x="20" y="109" font-family="Arial" font-size="12">financebench confab qwen</text>
+<rect x="260" y="92" width="497" height="20" fill="#4467c4"/>
+<text x="765" y="107" font-family="Arial" font-size="12">320.000</text>
+<text x="20" y="143" font-family="Arial" font-size="12">financebench cross_family_confab llama+qwen|arb=</text>
+<rect x="260" y="126" width="580" height="20" fill="#4467c4"/>
+<text x="848" y="141" font-family="Arial" font-size="12">373.333</text>
+<text x="20" y="177" font-family="Arial" font-size="12">financebench self_check llama</text>
+<rect x="260" y="160" width="497" height="20" fill="#4467c4"/>
+<text x="765" y="175" font-family="Arial" font-size="12">320.000</text>
+<text x="20" y="211" font-family="Arial" font-size="12">financebench self_check qwen</text>
+<rect x="260" y="194" width="497" height="20" fill="#4467c4"/>
+<text x="765" y="209" font-family="Arial" font-size="12">320.000</text>
+<text x="20" y="245" font-family="Arial" font-size="12">financebench single_rag llama</text>
+<rect x="260" y="228" width="248" height="20" fill="#4467c4"/>
+<text x="516" y="243" font-family="Arial" font-size="12">160.000</text>
+<text x="20" y="279" font-family="Arial" font-size="12">financebench single_rag qwen</text>
+<rect x="260" y="262" width="248" height="20" fill="#4467c4"/>
+<text x="516" y="277" font-family="Arial" font-size="12">160.000</text>
+</svg>

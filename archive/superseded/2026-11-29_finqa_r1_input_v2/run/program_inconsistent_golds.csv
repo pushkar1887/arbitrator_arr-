@@ -1,0 +1,78 @@
+instance_id,split,gold_answer,executed_value,gold_program,mismatch_class,retrieval_inspected
+ILMN/2008/page_82.pdf-1,test,7.47,1e-05,"divide(const_3, 401362)",different_value,True
+AON/2015/page_96.pdf-1,test,"[6] : in 2015 , 2014 , and 2013 , shares , respectively , were issued to employees under the plan .",850636.0,"add(411636, 439000)",different_value,True
+CME/2010/page_91.pdf-1,test,29%,0.27273,"subtract(11.2, 8.8), divide(#0, 8.8)",different_value,True
+MSI/2014/page_76.pdf-3,test,15.8%,0.12159,"divide(11.02, 9.52), divide(#0, 9.52)",different_value,True
+SNA/2007/page_49.pdf-4,test,2.7%,2.02778,"add(1.11, 1.08), divide(#0, 1.08)",different_value,True
+RSG/2018/page_94.pdf-1,test,11.9%,-0.11825,"subtract(34.3, 38.9), divide(#0, 38.9)",sign_flip,True
+ECL/2016/page_52.pdf-1,test,43.7%,0.00543,"divide(327, 184), divide(#0, 327)",different_value,True
+AMT/2012/page_118.pdf-2,test,189625,0.18962,"divide(151.7, 800)",power_of_ten,True
+AMAT/2013/page_37.pdf-2,test,3829,38290.0,"subtract(138.29, const_100), divide(100000, const_100), multiply(#1, #0)",power_of_ten,True
+BLK/2014/page_120.pdf-2,test,29.63%,349.0,"add(126, 111), add(#0, 112)",different_value,True
+SNA/2007/page_69.pdf-3,test,-32.4%,-1.32432,"multiply(4.9, const_m1), subtract(#0, -3.7), divide(#0, 3.7)",different_value,True
+IPG/2017/page_92.pdf-2,test,34.05,31.77215,"subtract(79.0, 53.9), divide(#0, 79.0), multiply(#1, const_100)",different_value,True
+L/2009/page_84.pdf-3,test,28.16%,1.2816,"divide(128.16, const_100)",different_value,True
+V/2014/page_126.pdf-2,test,13.0%,5.08,"subtract(44.11, 39.03)",different_value,True
+STT/2009/page_25.pdf-2,test,-22%,0.29167,"subtract(31, 24), divide(#0, 24)",different_value,True
+SNA/2012/page_110.pdf-3,test,34551,658.13,"subtract(707, 48.87)",different_value,True
+STT/2009/page_127.pdf-3,test,-68%,2.18154,"subtract(-5205, -1636), divide(#0, -1636)",different_value,True
+AMT/2007/page_29.pdf-2,test,64.5%,2e-05,"divide(163000, 57800), divide(#0, 163000)",different_value,True
+AON/2015/page_96.pdf-2,test,79.3,61.0,"add(104, 61), add(73, #0), divide(#1, const_2), add(#2, const_3), divide(#3, const_2)",different_value,True
+MSI/2014/page_76.pdf-1,test,-8.7%,-0.07917,"subtract(22.1, 24.0), divide(#0, 24.0)",different_value,False
+MRK/2013/page_125.pdf-4,test,44.59%,-0.44583,"multiply(1.2, const_1000), subtract(665, #0), divide(#1, #0)",sign_flip,False
+LMT/2014/page_77.pdf-3,test,1.62,0.00162,"divide(1.3, 804)",power_of_ten,False
+HWM/2017/page_42.pdf-2,test,22.25%,-0.96929,"subtract(177.79, 100), divide(const_1, const_5), subtract(#1, const_1), exp(#0, #2), subtract(#3, const_1)",different_value,False
+PNC/2012/page_65.pdf-5,test,275.124,56.05455,"divide(const_100, 22), subtract(60.6, #0)",different_value,False
+GIS/2019/page_68.pdf-1,test,1.70%,284.5,"subtract(17057.4, 16772.9)",different_value,False
+AMT/2006/page_113.pdf-1,test,-70.3%,-3813.0,"subtract(665, 2239), subtract(#0, 2239)",different_value,False
+CME/2010/page_69.pdf-1,test,3.22,0.00322,"divide(2.9, 900.1)",power_of_ten,False
+GPN/2013/page_92.pdf-2,test,-18.7%,-2072.0,"subtract(8985, 11057)",different_value,False
+SLG/2011/page_91.pdf-2,test,30.4%,-0.30435,"subtract(1.6, 2.3), divide(#0, 2.3)",sign_flip,False
+RSG/2015/page_98.pdf-1,test,20.1%,-31.1,"subtract(46.7, 38.9), subtract(#0, 38.9)",different_value,False
+EL/2008/page_59.pdf-1,test,219.35,21.93548,"multiply(1.7, const_100), divide(#0, 7.75)",power_of_ten,False
+APD/2018/page_121.pdf-2,test,46.34%,-0.46341,"subtract(2.2, 4.1), divide(#0, 4.1)",sign_flip,False
+K/2013/page_23.pdf-2,test,.9%,0.00927,"divide(34, 3669)",different_value,False
+ETR/2004/page_212.pdf-2,test,3.16%,-0.03157,"divide(-29.4, 931.3)",sign_flip,False
+DRE/2008/page_46.pdf-1,test,.385,0.38537,"divide(56616, 146915)",unit_or_format,False
+ETR/2011/page_301.pdf-3,test,37079.75,74161.5,"add(23596, 63003), add(50131, #0), add(11589, #1), add(#2, const_4), divide(#3, const_2)",different_value,False
+AAL/2010/page_72.pdf-2,test,-14.0%,-0.12381,"subtract(460, 525), divide(#0, 525)",different_value,False
+INTC/2013/page_31.pdf-4,test,9.42%,0.00573,"divide(209, 191), divide(#0, 191)",different_value,False
+SNA/2007/page_49.pdf-3,test,42.0,-0.38213,"subtract(109.8, const_1000000), divide(#0, 2616618)",different_value,False
+BLL/2010/page_35.pdf-1,test,.635,0.635,"divide(635, 1000)",unit_or_format,False
+PPG/2018/page_85.pdf-1,test,no,471.0,"add(180, 291)",gold_not_a_number,False
+ETR/2017/page_143.pdf-3,test,566808000,56680800.0,"multiply(760000, const_1000), multiply(#0, 7.458%)",power_of_ten,False
+BLK/2017/page_121.pdf-2,test,.536%,0.00536,"divide(27, 5041)",unit_or_format,False
+BLL/2006/page_67.pdf-1,test,32.2%,259.7,"add(259.5, 0.2)",different_value,False
+SLB/2012/page_56.pdf-2,test,78,64.0,"add(27, 37)",different_value,False
+DRE/2008/page_46.pdf-3,test,139801,209703.0,"add(56616, 217692), add(145095, #0), add(#1, const_3), divide(#2, const_2)",different_value,False
+MRK/2013/page_125.pdf-2,test,309.67,-309.66667,"table_average(settlements, none)",sign_flip,False
+SNA/2007/page_49.pdf-2,test,58909091,-900842.52252,"subtract(64.8, const_1000000), divide(#0, 1.11)",different_value,False
+CME/2010/page_69.pdf-4,test,3.2,0.56067,"divide(420.5, 750.0)",different_value,False
+JPM/2015/page_82.pdf-2,test,27%,0.46513,"divide(43510, 93543)",different_value,False
+FIS/2016/page_31.pdf-4,test,211810,2118100.0,"subtract(311.81, const_100), divide(const_1000000, const_100), multiply(#1, #0)",power_of_ten,False
+ETR/2016/page_150.pdf-4,test,44.4,21.6,"add(10.6, 11)",different_value,False
+JPM/2009/page_175.pdf-3,test,1.72,1.41792,"divide(110457, 77901)",different_value,False
+DRE/2007/page_56.pdf-1,test,50.0%,-99.49966,"subtract(217692, 145095), divide(#0, 145095), subtract(#1, const_100)",different_value,False
+ABMD/2012/page_79.pdf-2,test,35%,2845.5,"add(1473, 4218), divide(#0, const_2)",different_value,False
+PM/2017/page_32.pdf-2,test,11,-99.89,"subtract(3.79, 3.68), subtract(#0, const_100)",different_value,False
+AAL/2015/page_114.pdf-2,test,7.5%,0.74953,"divide(1990, 2655)",power_of_ten,False
+LMT/2014/page_50.pdf-3,test,.1%,0.001,"subtract(13.1%, 13.0%)",unit_or_format,False
+MSI/2008/page_69.pdf-1,test,-287%,2.87073,"multiply(66%, 28383), multiply(40%, 12099), subtract(#0, #1), divide(#2, #1)",sign_flip,False
+SNA/2013/page_83.pdf-3,test,1.9,-1.9,"subtract(17.0, 18.9)",sign_flip,False
+ETR/2017/page_372.pdf-2,test,2.25%,721.3,"add(703.1, 18.2)",different_value,False
+SNA/2007/page_49.pdf-1,test,145.97,640.9,"add(231.1, 203.4), add(203.4, #0), add(#1, const_3)",different_value,False
+K/2006/page_52.pdf-3,test,14.77,-1047.5,"subtract(1410.5, 1229.0), subtract(#0, 1229.0)",different_value,False
+STT/2007/page_111.pdf-4,test,10%,52336.0,"subtract(558368, 506032)",different_value,False
+L/2009/page_84.pdf-1,test,60.6%,1.6062,"divide(160.62, const_100)",different_value,False
+LMT/2014/page_77.pdf-1,test,325.7,980.3,"add(326.5, 328.4), add(#0, 322.4), add(#1, const_3)",different_value,False
+ANSS/2012/page_93.pdf-2,test,10.7%,9.3,"subtract(9.3, 8.4), add(#0, 8.4)",different_value,False
+SNA/2012/page_110.pdf-1,test,-28%,-905.0,"subtract(509, 707), subtract(#0, 707)",different_value,False
+NCLH/2018/page_64.pdf-4,test,the interest decreased 25.7% from year 1 to years 3-5,-0.25741,"subtract(165172, 222427), divide(#0, 222427)",sign_flip,False
+CMCSA/2015/page_112.pdf-3,test,530,-530.0,"subtract(1171, 1701)",sign_flip,False
+APD/2018/page_59.pdf-1,dev,8327.41,4302.67611,"divide(6.9%, const_100), add(const_1, #0), exp(#1, 10), multiply(4273.1, #2)",different_value,False
+ETR/2015/page_131.pdf-4,dev,916,143.0,"add(const_7, 108), add(20, const_8), add(#0, #1)",different_value,False
+STT/2011/page_83.pdf-3,dev,15.8%,0.21923,"subtract(99832, 81881), divide(#0, 81881)",different_value,False
+AON/2010/page_115.pdf-1,dev,218,329.5,"add(221, 209), add(#0, 226), add(#1, const_3), divide(#2, const_2)",different_value,False
+PNC/2009/page_41.pdf-2,dev,2%,19.81481,"divide(107, 5.4)",power_of_ten,False
+CB/2010/page_88.pdf-1,dev,38.2%,-0.38206,"subtract(503, 814), divide(#0, 814)",sign_flip,False
+IP/2012/page_93.pdf-4,dev,215.33,324.5,"add(231, 205), add(210, #0), add(#1, const_3), divide(#2, const_2)",different_value,False

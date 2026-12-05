@@ -1,0 +1,5 @@
+dataset,system,family,threshold_profile,evidence_regime,metric,bin,n,avg_score,event_rate,value
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,brier_score,,4,,,0.16574086782650002
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,reliability_bin,2,1,0.25,0.0,0.25
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,reliability_bin,4,1,0.408571,1.0,0.591429
+financebench,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,oracle_gold,reliability_bin,6,2,0.6459695,1.0,0.3540305

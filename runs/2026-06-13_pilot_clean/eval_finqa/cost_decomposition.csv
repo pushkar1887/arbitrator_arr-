@@ -1,0 +1,17 @@
+dataset,system,family,threshold_profile,evidence_regime,n,supported_accuracy,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens,avg_latency_s,p95_latency_s,escalation_rate,cost_per_supported_correct
+finqa,confab,llama,balanced,retrieved_bm25,100,0.66,7019.12,770.03,7789.15,65.85934,232.10979999999998,0.38,11801.742424242424
+finqa,confab,qwen,balanced,retrieved_bm25,100,0.66,6099.55,980.35,7079.9,18.54001,61.47524999999999,0.23,10727.121212121212
+finqa,confidence_only_routing,llama,balanced,retrieved_bm25,100,0.66,5900.82,647.47,6548.29,67.51701,206.42495,0.03,9921.651515151516
+finqa,confidence_only_routing,qwen,balanced,retrieved_bm25,100,0.66,5533.78,843.75,6377.53,27.47298,70.52204999999998,0.01,9662.924242424242
+finqa,cross_family_confab,llama+qwen|arb=llama,balanced,retrieved_bm25,100,0.67,7772.98,976.7,8749.68,39.49111,109.68459999999992,0.68,13059.223880597016
+finqa,cross_family_full_arbitration,llama+qwen|arb=llama,balanced,retrieved_bm25,100,0.69,8597.93,1061.9,9659.83,53.37677,127.86704999999996,1.0,13999.753623188406
+finqa,full_arbitration,llama,balanced,retrieved_bm25,100,0.64,8751.45,926.5,9677.95,81.04159,227.67564999999993,1.0,15121.796875
+finqa,full_arbitration,qwen,balanced,retrieved_bm25,100,0.69,8686.59,1436.07,10122.66,33.86021,83.33079999999998,1.0,14670.521739130434
+finqa,random_budget_matched,llama,balanced,retrieved_bm25,100,0.65,6896.23,721.4,7617.63,65.57233,196.20739999999998,0.34,11719.430769230768
+finqa,random_budget_matched,qwen,balanced,retrieved_bm25,100,0.68,6933.77,1110.95,8044.72,30.30144,71.53969999999995,0.46,11830.470588235294
+finqa,self_check,llama,balanced,retrieved_bm25,100,0.6,5031.71,693.59,5725.3,84.91831,210.61114999999992,0.0,9542.166666666666
+finqa,self_check,qwen,balanced,retrieved_bm25,100,0.62,5058.49,947.69,6006.18,45.54642,106.4131,0.0,9687.387096774193
+finqa,self_consistency_k3,llama,balanced,retrieved_bm25,100,0.59,9390.18,1030.51,10420.69,136.52704,353.7711999999999,0.0,17662.186440677968
+finqa,self_consistency_k3,qwen,balanced,retrieved_bm25,100,0.62,8129.21,1193.12,9322.33,59.45321,157.2146999999999,0.0,15036.016129032258
+finqa,single_rag,llama,balanced,retrieved_bm25,100,0.65,3044.21,340.83,3385.04,44.77643,127.93969999999997,0.0,5207.753846153846
+finqa,single_rag,qwen,balanced,retrieved_bm25,100,0.63,2720.26,412.25,3132.51,19.01869,40.68175,0.0,4972.238095238095

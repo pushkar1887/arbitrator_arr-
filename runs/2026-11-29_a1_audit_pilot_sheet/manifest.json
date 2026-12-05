@@ -1,0 +1,17 @@
+{
+  "command": "scripts/build_paired_audit.py --source D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair --n 30 --allocation equal --overlap 30 --out_dir D:\\emnlp_indus\\runs\\2026-11-29_a1_audit_pilot_sheet",
+  "api_calls": 0,
+  "seed": 13,
+  "n_units": 30,
+  "n_cards": 81,
+  "overlap_units": 30,
+  "allocation": "equal",
+  "inputs": {
+    "D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair\\eval_financebench_repaired\\rescored_results.jsonl": "427a3a5e309fc1285e81f2b962a69b5cb7b751095d676cae285b570fef816fe9",
+    "D:\\emnlp_indus\\runs\\2026-09-06_stage_a_repair\\eval_finqa_repaired\\rescored_results.jsonl": "4e3883d078cfd03b9e16459f35ab27a9dc84996d0282017236e2ffe0c55c78e6"
+  },
+  "code": {
+    "scripts/build_paired_audit.py": "f60e5df5d7d0de41536fd6d9fc63aa2481078dec3813401ad051f1b6e97f1836",
+    "confab/targets.py": "369c0a4149c2656bcec4a9cb87a956a2a01f997b809fb63b7550d46d12343196"
+  }
+}
