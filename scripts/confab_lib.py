@@ -1008,6 +1008,9 @@ class NimClient:
         # With a key pool, a rejected key (401/403) is disabled and the request moves
         # to another key without spending the retry budget; capped by the pool size.
         auth_skips_left = len(self.keys) if self.pool is not None else 0
+        # With a pool, a 429 cools the key down and KeyPool.acquire blocks until one is
+        # free, so a rate-limited request waits instead of failing (capped).
+        rate_limit_skips_left = 4 * len(self.keys) if self.pool is not None else 0
         attempt = 0
         while attempt < self.retries + 1:
             attempt += 1
@@ -1050,6 +1053,10 @@ class NimClient:
                 self._report(key_name, ok=False, status=exc.code)
                 if exc.code in (401, 403) and auth_skips_left > 0:
                     auth_skips_left -= 1
+                    attempt -= 1
+                    continue
+                if exc.code == 429 and rate_limit_skips_left > 0:
+                    rate_limit_skips_left -= 1
                     attempt -= 1
                     continue
                 if exc.code in retryable and attempt <= self.retries:

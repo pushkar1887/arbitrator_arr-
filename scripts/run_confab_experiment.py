@@ -111,11 +111,23 @@ class MockClient:
         }
 
 
-def existing_run_keys(path: Path) -> set[str]:
+def row_has_failure(row: dict[str, Any]) -> bool:
+    """A task exception, or any model call that failed (for example HTTP 429)."""
+    if row.get("error") or row.get("ok") is False:
+        return True
+    return any(isinstance(c, dict) and c.get("ok") is False for c in (row.get("calls") or []))
+
+
+def existing_run_keys(path: Path, retry_failed: bool = False) -> set[str]:
+    """Run keys already written. With retry_failed, a key counts as done only if at
+    least one of its rows has no failure, so --resume --retry_failed re-runs the rest
+    (new rows are appended; the latest clean row per key is the one to analyse)."""
     keys: set[str] = set()
     if not path.exists():
         return keys
     for row in read_jsonl(path):
+        if retry_failed and row_has_failure(row):
+            continue
         keys.add(str(row.get("run_key")))
     return keys
 
@@ -1176,6 +1188,11 @@ def main() -> None:
         "under model_families.<family>.gen_mode_ladder)",
     )
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--retry_failed",
+        action="store_true",
+        help="with --resume: also re-run tasks whose rows all contain a failed call or a task error",
+    )
     parser.add_argument("--mock", action="store_true")
     parser.add_argument(
         "--exclusion_list",
@@ -1243,7 +1260,7 @@ def main() -> None:
         )
     out_path = Path(args.out)
     write_run_manifest(args, config, config_hash, rows, out_path)
-    done = existing_run_keys(out_path) if args.resume else set()
+    done = existing_run_keys(out_path, retry_failed=args.retry_failed) if args.resume else set()
     client: NimClient | MockClient
     cache = None
     if args.mock:

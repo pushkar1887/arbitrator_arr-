@@ -287,3 +287,48 @@ class S8bLogprobPolicyTests(unittest.TestCase):
 
         it = T.item_from_output(self._row(0.5, 0.9, -0.2, -0.2), arm="a", cluster="c")
         self.assertEqual(T.choose(it, "s8b_logprob", "supported"), "answer_a")
+
+
+class RateLimitAndRetryFailedTests(unittest.TestCase):
+    def test_429_waits_instead_of_failing(self) -> None:
+        import urllib.error
+
+        from confab.keypool import KeyPool
+
+        ok_body = json.dumps({"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}], "usage": {}}).encode()
+        state = {"n": 0}
+
+        class _Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            state["n"] += 1
+            if state["n"] <= 5:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many", {}, io.BytesIO(b"{}"))
+            return _Resp(ok_body)
+
+        keys = [("k1", "a"), ("k2", "b")]
+        pool = KeyPool(keys, requests_per_minute=6000, cooldown_base_s=0.01, cooldown_max_s=0.02)
+        client = confab_lib.NimClient(base_url="http://x", keys=keys, pool=pool, retries=2, retry_sleep=0)
+        with mock.patch.object(urllib.request, "urlopen", side_effect=fake_urlopen):
+            out = client.chat(model="m", messages=[], temperature=0.0, top_p=1.0, max_tokens=4)
+        self.assertTrue(out["ok"], out.get("error"))
+        self.assertEqual(state["n"], 6)
+
+    def test_retry_failed_reopens_only_failed_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.jsonl"
+            rows = [
+                {"run_key": "good", "calls": [{"ok": True}]},
+                {"run_key": "bad", "calls": [{"ok": False}, {"ok": True}]},
+                {"run_key": "crash", "error": "boom"},
+                {"run_key": "fixed", "calls": [{"ok": False}]},
+                {"run_key": "fixed", "calls": [{"ok": True}]},
+            ]
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+            self.assertEqual(runner.existing_run_keys(path), {"good", "bad", "crash", "fixed"})
+            self.assertEqual(runner.existing_run_keys(path, retry_failed=True), {"good", "fixed"})

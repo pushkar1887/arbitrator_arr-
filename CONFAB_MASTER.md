@@ -5,7 +5,7 @@ updated: 2026-12-05
 status: main-track study of escalation-target fragility; Stage 1 done (E1-E7 exploratory); pre-registration frozen at tag prereg-v1 (2026-11-29) and amended at prereg-v1.1 (2026-12-05) because the June models were retired; R1 launched 2026-12-05
 target: ARR January 2027 cycle (deadline 2027-01-04), then ACL 2027
 next_decision: go / no-go on 2026-12-14 (rule in section 6.3)
-tests: 260 passing
+tests: 262 passing
 api_calls_since_june: 2026-12-05 (free NVIDIA NIM tier): key and catalog probes, a 30-item screen on used items, then R1
 repository: github.com/pushkar1887/arbitrator_arr- (public; code on master, workspace on branch workspace)
 ---
@@ -120,7 +120,7 @@ Secrets live in `C:\Users\PUSHKAR\.secrets\confab\`, outside the workspace. Neve
 
 | Task | Command |
 |---|---|
-| Run all tests (260, about 6 s) | `python -m pytest -q` |
+| Run all tests (262, about 6 s) | `python -m pytest -q` |
 | Normalize TAT-QA (refuses to overwrite) and self-check the golds against the frozen grader | `python -I scripts/prepare_public_data.py --dataset tatqa --split dev --input D:\emnlp_indus\data\raw\tatqa\tatqa_dataset_dev.json --out <all.jsonl> --out_in_scope <numeric.jsonl> --self_check_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Build the FinQA R1 input (untouched items, gold audit; refuses to overwrite) | `python -I scripts/prepare_public_data.py --dataset finqa_r1 --input D:\emnlp_indus\confab\confab_26\artifacts\pilot_v1\results_zip_eval_run\official_data\finqa_test.json --dev_input D:\emnlp_indus\data\raw\finqa\dataset\dev.json --exclusion_list D:\emnlp_indus\data\derived\used_item_ids.csv --retrieval_inspected D:\emnlp_indus\data\derived\retrieval_inspected_ids.csv --out <untouched.jsonl> --out_in_scope <in_scope.jsonl> --strata_out <strata.csv> --self_check_dir D:\emnlp_indus\runs\<YYYY-MM-DD>_<name>` |
 | Mock run (no API calls) | `python scripts/run_confab_experiment.py --config configs/confab_pilot_config.json --input data/smoke/smoke_financebench.jsonl --out outputs/smoke/results.jsonl --systems single_rag,full_arbitration,confab --families qwen --threshold_profile balanced --evidence_regime oracle_gold --protocol_version smoke --mock --limit 3` |
@@ -380,7 +380,7 @@ In total there are 94 rescues (5.2% of rows) and 43 harms (2.4%). The events are
 | D16 | Single runs at temperature 0; model versions not pinned; some token counts estimated | Run manifest (section 8, item 9); repeat 10% of items | manifest **done** (`<out>.manifest.json`); repeats to do in R1 |
 | D17 | Git has only two commits; Stage A code is uncommitted; 109 MB of artifacts are in history | Commit now (section 2.6) | **done**: committed and tagged `prereg-v1` (2026-11-29); pushed to github.com/pushkar1887/arbitrator_arr- on 2026-12-05 (code on branch `master`, workspace on branch `workspace`) |
 | D21 | **The pre-registered persona models were retired before the freeze.** NVIDIA NIM ended `qwen/qwen3-next-80b-a3b-instruct` on 2026-07-27 and `meta/llama-3.3-70b-instruct` on 2026-08-26 (HTTP 410 Gone), yet `prereg-v1` (2026-11-29) still named them. Found at the first live probe on 2026-12-05, before any R1 call | R1 cannot run as written. Amendment `prereg-v1.1` (section 6, Amendment 1) remaps the two family slots to served models, chosen by a rule written before a 30-item screen on used items. Everything else stays frozen. Lesson: probe the serving catalog before freezing a protocol that names API models | **amended** (L-2026-12-05-03) |
-| D22 | Two runner bugs that would have damaged R1. (i) The key pool gave HTTP 403 no cooldown and the client did not retry it, so with 18 dead keys about 3 in 4 calls would have failed. (ii) The response cache dropped the log-probability summary, so cache hits (persona A reused by single_rag) lost their confidence signal | (i) A 401/403 disables the key for the run, and the request moves to another key without spending a retry. (ii) The cache keeps `logprobs` when present. June payloads and cache lines are unchanged | **fixed**, with tests (`tests/test_r1_amendment.py`) |
+| D22 | Two runner bugs that would have damaged R1. (i) The key pool gave HTTP 403 no cooldown and the client did not retry it, so with 18 dead keys about 3 in 4 calls would have failed. (ii) The response cache dropped the log-probability summary, so cache hits (persona A reused by single_rag) lost their confidence signal. (iii) Found in the first R1 minutes: under 6 processes NIM returns HTTP 429, and the client spent its 2 retries without waiting, so about 0.2% of calls failed and left a persona answer empty; `--resume` also treated such rows as done | (i) A 401/403 disables the key for the run, and the request moves to another key without spending a retry. (ii) The cache keeps `logprobs` when present. (iii) A 429 no longer spends a retry; `KeyPool.acquire` blocks until a key leaves cooldown. `--resume --retry_failed` re-runs every task whose rows all contain a failed call. The running R1 processes keep the old client, so a repair pass follows R1, and the analysis uses the latest clean row per run key. June payloads and cache lines are unchanged | **fixed**, with tests (`tests/test_r1_amendment.py`); R1 repair pass after the run |
 
 Stale numbers to stop using:
 - The June README's "numeric agreement 0.975" is now 38/40 = 0.950.
@@ -1530,6 +1530,7 @@ Newest first. Dates are local (IST). Entry format: section 0.8.
   - `ResponseCache.put` keeps `logprobs` when present. June cache lines have no such field and are unchanged.
 - **Why:** with 18 of 24 keys rejected, about 3 in 4 R1 calls would have failed, because a 403 had no cooldown and no retry. In the screen, all 33 response-cache hits lacked log-probabilities. Persona A is reused by `single_rag` through the cache, so a large share of persona answers would have lost the confidence signal that item 11 registers.
 - **Result:** 260 tests pass. In the screen, the 18 dead keys were each hit once, disabled, and their requests rerouted; 0 calls failed.
+- **Addendum (R1 launch, 19:24 IST):** 1 of the first ~500 R1 calls failed with HTTP 429, leaving persona A empty on one FinQA item (`AES/2010/page_227.pdf-3`, minimax). Fix (iii) in D22: a 429 no longer spends a retry, and `--resume --retry_failed` re-runs such tasks. The fix is committed before the repair pass. 262 tests pass.
 
 ### L-2026-12-05-03 · Amendment `prereg-v1.1`: replacement models, strong baselines, screen  [decision, run]
 - **What:** section 6 amended (Amendment 1) because the June persona models are retired (D21). The two family slots move to `nemotron` (Nemotron-3.5-Super-120B) and `minimax` (MiniMax-M3.1-flash). Added, all outside the decision rule: the policy `s8b_logprob`, the `w2s` arm (Lightning-30B → Ultra-550B), the `ultra` single model, self-consistency k = 5, and offline confidence cascades. Committed, tagged `prereg-v1.1` and pushed before any R1 call.
