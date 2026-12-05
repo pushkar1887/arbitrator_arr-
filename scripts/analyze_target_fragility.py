@@ -319,6 +319,13 @@ from confab.significance import holm_bonferroni, mcnemar_exact  # noqa: E402
 
 DS_SHORT = {"finqa": "finqa", "financebench": "financebench"}
 FAM_SHORT = {"llama": "llama", "qwen": "qwen", "llama+qwen|arb=llama": "cross"}
+
+
+def arm_label(dataset: str, family: str) -> str:
+    """`<dataset>/<family>`; any cross-family label `a+b|arb=x` is `cross` (R1 adds
+    tatqa, nemotron, minimax, w2s, ultra; Stage A labels are unchanged)."""
+    fam = FAM_SHORT.get(family, "cross" if "|arb=" in family else family)
+    return f"{DS_SHORT.get(dataset, dataset)}/{fam}"
 CODE_FILES = ("scripts/analyze_target_fragility.py", "confab/targets.py", "confab/fragility.py",
               "confab/evaluators.py", "confab/counterfactuals.py", "confab/significance.py")
 
@@ -390,7 +397,7 @@ def build_items(args: argparse.Namespace) -> list[T.Item]:
         else:
             cluster = "/".join(iid.split("/")[:2])  # FinQA filing: company/year
         it = T.Item(
-            item_id=iid, arm=f"{DS_SHORT[r['dataset']]}/{FAM_SHORT[r['family']]}", cluster=cluster,
+            item_id=iid, arm=arm_label(r["dataset"], r["family"]), cluster=cluster,
             answers={k: o.get(k) for k in T.ANSWER_KEYS},
             evals={"v3.2": {"answer_a": o.get("answer_a_eval"), "answer_b": o.get("answer_b_eval"),
                             "final_answer": o.get("final_eval")}},

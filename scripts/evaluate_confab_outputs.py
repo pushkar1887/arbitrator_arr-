@@ -1373,10 +1373,13 @@ def arbitrator_preference_table(rows: list[dict[str, Any]]) -> list[dict[str, An
                 else "neither_correct"
             )
             selected = str((row.get("final_answer") or {}).get("selected_source"))
-            # In cross_family runs answer_a is the llama answerer; the
-            # arbitrator family comes from the family label "...|arb=<fam>".
-            arb_family = str(row.get("family") or "").rsplit("arb=", 1)[-1]
-            same_family_choice = (selected == "answer_a") == (arb_family == "llama")
+            # In cross_family runs answer_a comes from the first family of the pair
+            # ("llama+qwen|arb=llama" in June, "nemotron+minimax|arb=nemotron" in R1);
+            # the arbitrator family comes from the "...|arb=<fam>" suffix.
+            label = str(row.get("family") or "")
+            arb_family = label.rsplit("arb=", 1)[-1]
+            a_family = label.split("|", 1)[0].split("+", 1)[0] if "+" in label else "llama"
+            same_family_choice = (selected == "answer_a") == (arb_family == a_family)
             strata[stratum]["total"] += 1
             strata[stratum]["same_family"] += int(same_family_choice)
         for stratum, counts in sorted(strata.items()):

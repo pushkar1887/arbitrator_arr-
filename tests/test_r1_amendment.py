@@ -425,3 +425,35 @@ class AdaptivePoolTests(unittest.TestCase):
         )
         self.assertIn("--key_adaptive", proc.stdout)
         self.assertIn("--key_cooldown_max_s", proc.stdout)
+
+
+class R1LabelTests(unittest.TestCase):
+    """C1 runs Stage 1 code on R1 rows: dataset and family names must not be
+    hard-coded to Stage A (tatqa, nemotron, minimax, w2s, ultra)."""
+
+    def test_arm_label_keeps_stage_a_and_maps_r1(self) -> None:
+        import analyze_target_fragility as atf
+
+        self.assertEqual(atf.arm_label("finqa", "llama"), "finqa/llama")
+        self.assertEqual(atf.arm_label("financebench", "llama+qwen|arb=llama"), "financebench/cross")
+        self.assertEqual(atf.arm_label("tatqa", "nemotron"), "tatqa/nemotron")
+        self.assertEqual(atf.arm_label("finqa", "nemotron+minimax|arb=nemotron"), "finqa/cross")
+        self.assertEqual(atf.arm_label("tatqa", "w2s"), "tatqa/w2s")
+
+    def test_self_preference_uses_first_family_of_pair(self) -> None:
+        import evaluate_confab_outputs as ev
+
+        def row(family, selected):
+            return {"system": "cross_family_confab", "escalated": True, "dataset": "d",
+                    "arbitrator_model": "m", "family": family,
+                    "final_answer": {"selected_source": selected},
+                    "answer_a_eval": {"supported_correct": True},
+                    "answer_b_eval": {"supported_correct": False}}
+
+        cases = [("llama+qwen|arb=llama", "answer_a", 1.0), ("llama+qwen|arb=qwen", "answer_a", 0.0),
+                 ("nemotron+minimax|arb=nemotron", "answer_a", 1.0),
+                 ("nemotron+minimax|arb=nemotron", "answer_b", 0.0),
+                 ("nemotron+minimax|arb=minimax", "answer_b", 1.0)]
+        for family, selected, expected in cases:
+            out = ev.arbitrator_preference_table([row(family, selected)])
+            self.assertEqual(out[0]["p_selects_same_family"], expected, (family, selected))
