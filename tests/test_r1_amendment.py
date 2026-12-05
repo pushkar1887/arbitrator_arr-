@@ -332,3 +332,16 @@ class RateLimitAndRetryFailedTests(unittest.TestCase):
             path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
             self.assertEqual(runner.existing_run_keys(path), {"good", "bad", "crash", "fixed"})
             self.assertEqual(runner.existing_run_keys(path, retry_failed=True), {"good", "fixed"})
+
+
+class TaskOrderTests(unittest.TestCase):
+    def test_system_major_order_and_same_keys(self) -> None:
+        rows = [{"instance_id": f"x{i}", "split": "dev"} for i in range(3)]
+        kw = dict(systems=["full_arbitration", "single_rag"], families=["nemotron"], threshold_profile="balanced",
+                  protocol_version="p", evidence_regime="r", split="dev", cross_arbitrator_family="nemotron",
+                  force_ab_order=None, config_hash="h", done=set())
+        inst = runner.build_run_tasks(rows, **kw)
+        sysm = runner.build_run_tasks(rows, task_order="system_major", **kw)
+        self.assertEqual([t["system"] for t in inst][:2], ["full_arbitration", "single_rag"])
+        self.assertEqual([t["system"] for t in sysm][:3], ["full_arbitration"] * 3)
+        self.assertEqual(sorted(t["run_key"] for t in inst), sorted(t["run_key"] for t in sysm))

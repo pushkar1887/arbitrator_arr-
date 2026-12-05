@@ -160,48 +160,54 @@ def build_run_tasks(
     config_hash: str,
     done: set[str],
     cross_family_pair: tuple[str, str] = ("llama", "qwen"),
+    task_order: str = "instance_major",
 ) -> list[dict[str, Any]]:
     tasks: list[dict[str, Any]] = []
-    for raw_instance in rows:
+    if task_order == "system_major":
+        # All items of one system before the next: with the response cache, later
+        # systems reuse the earlier systems' persona calls instead of racing them.
+        pairs = [(raw, system) for system in systems for raw in rows]
+    else:
+        pairs = [(raw, system) for raw in rows for system in systems]
+    for raw_instance, system in pairs:
         instance_split = str(raw_instance.get("split") or split)
-        for system in systems:
-            target_families = families
-            cross_family_system = system in {"cross_family_confab", "cross_family_full_arbitration"}
-            if cross_family_system:
-                # Cross-family pairs llama+qwen as the two answerers; one task per
-                # instance, not one per family. (full_arbitration variant always
-                # arbitrates; confab variant gates.)
-                target_families = [cross_family_pair[0]]
-            for family in target_families:
-                family_label = (
-                    f"{cross_family_pair[0]}+{cross_family_pair[1]}|arb={cross_arbitrator_family}"
-                    if cross_family_system
-                    else family
-                )
-                run_key = build_run_key(
-                    raw_instance.get("instance_id"),
-                    system,
-                    family_label,
-                    threshold_profile,
-                    protocol_version,
-                    evidence_regime,
-                    instance_split,
-                )
-                if force_ab_order:
-                    run_key += f"::ab_{force_ab_order}"
-                if run_key in done:
-                    continue
-                tasks.append(
-                    {
-                        "instance": raw_instance,
-                        "system": system,
-                        "family": family,
-                        "family_label": family_label,
-                        "run_key": run_key,
-                        "split": instance_split,
-                        "config_hash": config_hash,
-                    }
-                )
+        target_families = families
+        cross_family_system = system in {"cross_family_confab", "cross_family_full_arbitration"}
+        if cross_family_system:
+            # Cross-family pairs llama+qwen as the two answerers; one task per
+            # instance, not one per family. (full_arbitration variant always
+            # arbitrates; confab variant gates.)
+            target_families = [cross_family_pair[0]]
+        for family in target_families:
+            family_label = (
+                f"{cross_family_pair[0]}+{cross_family_pair[1]}|arb={cross_arbitrator_family}"
+                if cross_family_system
+                else family
+            )
+            run_key = build_run_key(
+                raw_instance.get("instance_id"),
+                system,
+                family_label,
+                threshold_profile,
+                protocol_version,
+                evidence_regime,
+                instance_split,
+            )
+            if force_ab_order:
+                run_key += f"::ab_{force_ab_order}"
+            if run_key in done:
+                continue
+            tasks.append(
+                {
+                    "instance": raw_instance,
+                    "system": system,
+                    "family": family,
+                    "family_label": family_label,
+                    "run_key": run_key,
+                    "split": instance_split,
+                    "config_hash": config_hash,
+                }
+            )
     return tasks
 
 
@@ -1189,6 +1195,13 @@ def main() -> None:
     )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
+        "--task_order",
+        default="instance_major",
+        choices=["instance_major", "system_major"],
+        help="system_major runs every item of one system before the next, so the response cache "
+        "shares persona calls across systems (R1); instance_major is the June order",
+    )
+    parser.add_argument(
         "--retry_failed",
         action="store_true",
         help="with --resume: also re-run tasks whose rows all contain a failed call or a task error",
@@ -1292,6 +1305,7 @@ def main() -> None:
         config_hash=config_hash,
         done=done,
         cross_family_pair=cross_family_pair,
+        task_order=args.task_order,
     )
     write_lock = threading.Lock()
 
