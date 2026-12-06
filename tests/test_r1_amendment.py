@@ -512,3 +512,31 @@ class C1DecisionTests(unittest.TestCase):
             self.assertEqual((res["wrong_to_right"], res["right_to_wrong"]), (8, 0))  # cross arm excluded
             self.assertAlmostEqual(res["p"], 2 / 2**8)
             self.assertTrue(res["holds"])
+
+
+class LogprobWiringTests(unittest.TestCase):
+    """D23: the E-analysis loader must hand persona log-probabilities to `s8b_logprob`."""
+
+    def test_item_features_carry_logprobs_to_the_policy(self) -> None:
+        import analyze_target_fragility as atf
+        from confab import targets as T
+
+        calls = [{"role": "answerer", "logprobs": {"answer_mean": -0.9}},
+                 {"role": "answerer", "logprobs": {"answer_mean": -0.1}},
+                 {"role": "arbitrator", "logprobs": {"answer_mean": -0.01}}]
+        feats = atf.item_features({"label": "NEUTRAL", "confidence_min": "0.9"}, {"calls": calls})
+        self.assertEqual((feats["lp_answer_a"], feats["lp_answer_b"]), (-0.9, -0.1))
+        self.assertEqual(feats["confidence_min"], "0.9")
+        it = T.Item(item_id="x", arm="finqa/nemotron", cluster="c", answers={}, evals={"v3.2": {}},
+                    frozen_source="answer_a", frozen_rule="answer_a_default", features=feats, context={})
+        self.assertEqual(T.choose(it, "s8b_logprob", "supported"), "answer_b")
+
+    def test_rows_without_calls_keep_the_frozen_choice(self) -> None:
+        import analyze_target_fragility as atf
+        from confab import targets as T
+
+        feats = atf.item_features({"label": "NEUTRAL"}, {})
+        self.assertIsNone(feats["lp_answer_a"])
+        it = T.Item(item_id="x", arm="finqa/llama", cluster="c", answers={}, evals={"v3.2": {}},
+                    frozen_source="answer_a", frozen_rule="answer_a_default", features=feats, context={})
+        self.assertEqual(T.choose(it, "s8b_logprob", "supported"), "answer_a")

@@ -393,6 +393,16 @@ def _input_files(args: argparse.Namespace) -> list[Path]:
     return files
 
 
+def item_features(cf_row: dict, output: dict) -> dict:
+    """Counterfactual-row features plus each persona's answer log-probability from the rescored row's calls.
+
+    D23: the counterfactual CSV carries no calls, so without this `s8b_logprob` saw no log-probability
+    and silently fell back to the frozen choice. June and Stage A rows have none, so for them it adds
+    `lp_answer_a = lp_answer_b = None` and every policy result is unchanged.
+    """
+    return {**cf_row, **T.persona_logprobs(output)}
+
+
 def build_items(args: argparse.Namespace) -> list[T.Item]:
     """One Item per exhaustive Stage A row; checks that the frozen labels are reproduced."""
     rows, outputs = load(args.stage_a_dir)
@@ -415,7 +425,7 @@ def build_items(args: argparse.Namespace) -> list[T.Item]:
             answers={k: o.get(k) for k in T.ANSWER_KEYS},
             evals={"v3.2": {"answer_a": o.get("answer_a_eval"), "answer_b": o.get("answer_b_eval"),
                             "final_answer": o.get("final_eval")}},
-            frozen_source=r["baseline_source"], frozen_rule=r["selection_rule"], features=r,
+            frozen_source=r["baseline_source"], frozen_rule=r["selection_rule"], features=item_features(r, o),
             context={"gold": o.get("gold_answer", ""), "question": o.get("question", ""),
                      "evidence": T.evidence_items(o), "conflict": o.get("conflict") or {}},
         )
