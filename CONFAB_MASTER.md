@@ -1304,6 +1304,15 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 
 **Goal in one line:** is the CONFAB gate worth using, compared with the strongest simple alternatives at the same cost?
 
+> **Answer (Dec 6, all steps done):**
+> - Escalation is worth about 2 points of accuracy.
+> - The frozen CONFAB gate keeps about half of that, and is no better than a one-line confidence trigger with the same number of arbitrations, which needs fewer calls.
+> - A single call to the strongest model (`ultra`) is at least as accurate as every ensemble.
+> - Log-probabilities break every confidence tie but do not pick better answers.
+> - Details: B2–B5 below; `runs/2026-12-06_strong_baselines/report.md`.
+>
+> **Paper paragraph (draft).** On R1, always arbitrating improves accuracy over a single persona by 1.5–2.0 points in three of four arms (paired cluster bootstrap, Holm). The frozen gate recovers 39–68% of this gain in those arms while saving 28–35% of tokens. At an identical arbitration budget, a cascade triggered by low verbalized confidence, low answer log-probability or low five-sample agreement matches the gate (differences −0.6 to +0.7 points, none significant) with 1.2–1.5 instead of 2.1–2.3 calls per item. An oracle trigger at the same budget would add 1.1–2.1 points, so the open problem is *which* items to escalate, not *how many*. A single call to Nemotron-3-Ultra-550B is at least as accurate as every ensemble we tested. Replacing verbalized confidence with log-probabilities removes all tie-break ambiguity (the Prop. 2 interval becomes a point) without improving selection.
+
 **Status of this stage:** exploratory. None of it changes the C1 decision. Every number here is labelled "exploratory" in the paper.
 
 **Data:** the finished R1 runs only; no new API calls. FinQA 1,158 items and TAT-QA 1,018 items, every system on the same items (paired).
@@ -1337,7 +1346,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 | B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [x] Dec 6 |
 | B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [x] Dec 6 |
 | B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [x] Dec 6 |
-| B6 | Write-up | plain summary here, Log entry, paper paragraph | this section | 30 min | [ ] |
+| B6 | Write-up | plain summary here, Log entry, paper paragraph | this section; `runs/2026-12-06_strong_baselines/report.md` | 30 min | [x] Dec 6 |
 
 **Results so far** (all exploratory):
 
@@ -1423,7 +1432,7 @@ Bold = survives Holm. Intervals are 95% cluster bootstrap.
 - Accuracy of the picked persona: −1.1 to +0.3 points against the frozen selector; no difference survives Holm (smallest Holm p 0.25, TAT-QA MiniMax).
 
 **What B5 says, in plain words:**
-1. Verbalized confidences tie on 68–85% of rows; log-probabilities break every one of those ties.
+1. Verbalized confidences tie on 71–85% of rows; log-probabilities break every one of those ties.
 2. So the Prop. 2 interval collapses to a single number in every arm (Amendment 1 asked how much it narrows: completely), and the sign of arbitration's net value becomes positive in all 4 arms, where it was undetermined in 3.
 3. But the log-probability selector picks the right persona no more often than the frozen one.
 4. For the paper: the tie-break fragility (H2) comes from a coarse confidence signal. A finer signal removes the ambiguity, but the escalation target then depends on which selector you chose (FinQA MiniMax: 31 rescues under tie → A, 27 under tie → B, 35 under log-probability). The dependence moves; it does not go away. This answers the reviewer question "why not just use log-probabilities?".
@@ -1659,6 +1668,12 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
 
+### L-2026-12-06-08 · Stage 4b, step B6: strong baselines written up  [decision]
+- **What:** the Stage 4b answer, a draft paper paragraph, and a run-folder report.
+- **Where:** section 9.6b (answer box and paragraph); `runs/2026-12-06_strong_baselines/report.md`.
+- **Result:** Stage 4b is complete. Escalation is worth about 2 points. The gate keeps about half and is matched by a one-line trigger at equal budget. `ultra` alone matches the ensembles. Log-probabilities remove ties, not errors.
+- **Meaning:** together with C1 this fixes the paper's shape as a replication. The policy fragility (H2) is confirmed. The learned gate is not better than simple triggers, and the open problem is item selection, with 1–2 points of headroom at equal budget.
+
 ### L-2026-12-06-07 · Stage 4b, step B5: the log-probability selector  [run]
 - **What:** the registered `s8b_logprob` selector (Amendment 1) on R1, now that D23 is fixed: ties broken, accuracy of the picked persona, narrowing of the Prop. 2 bounds.
 - **Where:** `runs/2026-12-06_strong_baselines/b5_logprob_selector/`; script commit e6195fa.
@@ -1674,7 +1689,7 @@ Newest first. Dates are local (IST). Entry format: section 0.8.
 - **Where:** `runs/2026-12-06_strong_baselines/b4_cascades/`; script commit e6195fa.
 - **How:** base answer = `single_rag` (persona A); arbitrated answer = the same arm's `full_arbitration`; budget k = CONFAB's escalation count (FinQA 251 and 291; TAT-QA 105 and 145); tie blocks at the cutoff count fractionally; the threshold is fixed on the full sample; cluster bootstrap and Holm per dataset (8 tests each).
 - **Result:** signal cascades are within −0.6 to +0.7 points of CONFAB, with 0 of 16 tests surviving Holm, at 1.2–1.5 calls per item instead of 2.1–2.3. Random is 0.35–1.0 points below CONFAB in 3 of 4 arms (not significant after Holm). The perfect trigger is 1.1–2.1 points above CONFAB.
-- **Meaning:** the learned gate's features add nothing measurable over a confidence threshold at equal budget. What matters is *which* items get arbitrated, and no available signal finds the right ones. This matches the Stage A finding (F-series) that the learned gate was not consistently better than hard rules, and it is the honest framing for the paper.
+- **Meaning:** the learned gate's features add nothing measurable over a confidence threshold at equal budget. What matters is *which* items get arbitrated, and no available signal finds the right ones. This matches the Stage A result that the learned gate was not consistently better than hard rules (G1 `NOT_CONSISTENT`, section 1), and it is the honest framing for the paper.
 
 ### L-2026-12-06-05 · Stage 4b, step B3: paired tests  [run]
 - **What:** 64 paired accuracy comparisons: every system against CONFAB (22 per dataset) and against always-arbitrate (10 per dataset).
