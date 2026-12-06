@@ -1,0 +1,9 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+tatqa,single_rag,ultra,balanced,retrieved_bm25,agreement-but-wrong,1018,1.0
+tatqa,single_rag,ultra,balanced,retrieved_bm25,operation mismatch,307,0.30157170923379173
+tatqa,single_rag,ultra,balanced,retrieved_bm25,period mismatch,2,0.0019646365422396855
+tatqa,single_rag,ultra,balanced,retrieved_bm25,retrieval miss,19,0.018664047151277015
+tatqa,single_rag,ultra,balanced,retrieved_bm25,unit mismatch,8,0.007858546168958742
+tatqa,single_rag,ultra,balanced,retrieved_bm25,unsupported abstention,23,0.022593320235756387
+tatqa,single_rag,ultra,balanced,retrieved_bm25,unsupported final claim,28,0.0275049115913556
+tatqa,single_rag,ultra,balanced,retrieved_bm25,unsupported operand,11,0.010805500982318271

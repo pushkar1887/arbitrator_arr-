@@ -1,0 +1,6 @@
+system,source_system,dataset,family,threshold_profile,evidence_regime,paired_instances,oracle_rescues,captured_rescues,oracle_capture,escalation_rate,realized_harms,validity_scope
+historical_confidence,full_arbitration,finqa,w2s,balanced,retrieved_bm25,1158,469,8,0.017057569296375266,0.018998272884283247,0,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,finqa,w2s,balanced,retrieved_bm25,1158,469,314,0.6695095948827292,0.5431778929188256,8,same_row_exhaustive_replay
+always,full_arbitration,finqa,w2s,balanced,retrieved_bm25,1158,469,469,1.0,1.0,11,same_row_exhaustive_replay
+legacy_learned_only,full_arbitration,finqa,w2s,balanced,retrieved_bm25,1158,469,198,0.42217484008528783,0.31088082901554404,5,same_row_exhaustive_replay
+legacy_union,full_arbitration,finqa,w2s,balanced,retrieved_bm25,1158,469,318,0.6780383795309168,0.5587219343696027,8,same_row_exhaustive_replay

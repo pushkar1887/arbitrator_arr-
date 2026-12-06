@@ -1,0 +1,7 @@
+arm,n,tie_rows,ties_broken_by_logprob,confidence_rule_rows,choices_changed_vs_frozen,missing_logprob,select_acc_frozen_supported,select_acc_logprob_supported,logprob_wins,logprob_losses,p_mcnemar,select_acc_frozen_value,select_acc_logprob_value,rescue_lo_all,rescue_hi_all,rescue_lo_logprob,rescue_hi_logprob,net_lo_all,net_hi_all,net_lo_logprob,net_hi_logprob,sign_identified_all,sign_identified_logprob,holm_p,holm_reject
+finqa/cross,1158,73,73,1033,353,0,76.42,75.22,16,30,0.05408,77.98,77.55,30,37,46,46,2,10,21,21,True,True,,
+finqa/minimax,1158,827,827,319,594,0,75.22,74.7,11,17,0.34493,76.86,76.77,18,40,35,35,7,35,30,30,True,True,1.0,False
+finqa/nemotron,1158,926,926,202,603,1,74.44,74.18,9,12,0.66362,76.86,77.29,12,32,23,23,-7,21,9,9,False,True,1.0,False
+tatqa/cross,1018,75,75,921,333,0,87.03,87.03,17,17,1.0,87.62,87.62,35,39,38,38,12,18,15,15,True,True,,
+tatqa/minimax,1018,786,786,225,506,0,88.11,87.03,9,20,0.06143,88.8,87.82,13,36,29,29,-2,29,20,20,False,True,0.24572,False
+tatqa/nemotron,1018,862,862,139,470,0,86.25,86.44,11,9,0.8238,87.23,87.62,11,26,18,18,-1,21,11,11,False,True,1.0,False

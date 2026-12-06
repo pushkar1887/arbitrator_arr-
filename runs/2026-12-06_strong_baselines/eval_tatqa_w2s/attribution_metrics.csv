@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n,citation_precision,citation_recall,source_quote_valid_rate,unsupported_correct_rate,supported_correct_rate
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,1018,0.9881305637982196,1.0,0.8796666666666667,0.004911591355599214,0.8801571709233792
+tatqa,single_rag,w2s,balanced,retrieved_bm25,1018,0.9931237721021611,1.0,0.8321793603692713,0.0019646365422396855,0.574656188605108

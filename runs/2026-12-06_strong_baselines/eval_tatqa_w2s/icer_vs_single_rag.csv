@@ -1,0 +1,2 @@
+system,dataset,family,threshold_profile,evidence_regime,supported_accuracy_delta_vs_single,avg_tokens_delta_vs_single,icer_tokens_per_supported_correct
+full_arbitration,tatqa,w2s,balanced,retrieved_bm25,0.30550098231827116,7714.898821218076,25253.270096463024

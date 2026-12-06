@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n_computed,formula_consistency_rate,deterministic_value_accuracy
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,1070,0.9906542056074766,0.7654205607476635
+finqa,single_rag,w2s,balanced,retrieved_bm25,1119,0.7006255585344057,0.49955317247542447

@@ -1,0 +1,21 @@
+{
+  "command": "scripts/analyze_strong_baselines.py --step b2 --c1_dir D:/emnlp_indus/runs/2026-12-06_c1_confirmatory --sb_dir D:/emnlp_indus/runs/2026-12-06_strong_baselines --out_dir D:/emnlp_indus/runs/2026-12-06_strong_baselines",
+  "inputs": {
+    "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\eval_finqa_repaired\\rescored_results.jsonl": "f6fc976a5a1be645ca9e13b459d73bf276fed491977ba1e3cd6636b284eee5bd",
+    "D:\\emnlp_indus\\runs\\2026-12-06_strong_baselines\\eval_finqa_w2s\\rescored_results.jsonl": "7240f5001c8f760140ae90f7b12094ecc0930adf2d39e126562acdb305e6858d",
+    "D:\\emnlp_indus\\runs\\2026-12-06_strong_baselines\\eval_finqa_ultra\\rescored_results.jsonl": "596578cd7a4986c59db0ca17be042f61a067ea8cce243f42b22ae34d64968e91",
+    "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\eval_tatqa_repaired\\rescored_results.jsonl": "4416032577378bd9453e3846fb937f7fab55f1e92e145d40496c47b32dfcc550",
+    "D:\\emnlp_indus\\runs\\2026-12-06_strong_baselines\\eval_tatqa_w2s\\rescored_results.jsonl": "b42ad20b666c17d7b70814d2ad1eb09addef5b8825d775f7bd1e230e74a317d8",
+    "D:\\emnlp_indus\\runs\\2026-12-06_strong_baselines\\eval_tatqa_ultra\\rescored_results.jsonl": "f4bd587fc178fc1fd1ec3afca2159c1d63e456887586af853406fc89cfe52d3b"
+  },
+  "code": {
+    "scripts\\analyze_strong_baselines.py": "0bebb1ccf28e63d347346e92edb62c30778e41d31dbb5da3a4a7b4ac936f40a9",
+    "scripts\\analyze_target_fragility.py": "c004914298154309db3d27998d4b5f1b0e882a50784be25d0c2801613291e119",
+    "confab\\targets.py": "6a46bac12d6e165114809aab0d29a491f0847702a69ad361d6db47cf7a210e9c",
+    "confab\\fragility.py": "e3c24a7ef4c778fe07b59bde10661e4b2e27fd6998e8964c9e2d0ecb9574c0cf",
+    "confab\\significance.py": "9793dc2661bf2643cf0bdf66960aed031eb749cd2095a8cf50fe3dcdd50afbe1"
+  },
+  "n_boot": 2000,
+  "seed": 13,
+  "status": "exploratory (Stage 4b)"
+}

@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n,supported_accuracy,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens,avg_latency_s,p95_latency_s,escalation_rate,cost_per_supported_correct
+tatqa,single_rag,ultra,balanced,retrieved_bm25,1018,0.8948919449901768,1939.5127701375245,1438.13163064833,3377.6444007858545,44.68746365422397,109.65559999999999,0.0,3774.3600439077936

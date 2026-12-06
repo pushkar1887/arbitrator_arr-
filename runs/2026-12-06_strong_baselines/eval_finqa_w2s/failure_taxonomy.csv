@@ -1,0 +1,19 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,agreement-but-wrong,504,0.43523316062176165
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,arbitrator-induced harm,14,0.012089810017271158
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,operation mismatch,475,0.41018998272884283
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,other wrong,16,0.013816925734024179
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,period mismatch,129,0.11139896373056994
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,retrieval miss,25,0.02158894645941278
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unit mismatch,113,0.09758203799654577
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unsupported abstention,20,0.017271157167530225
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unsupported final claim,55,0.047495682210708115
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unsupported operand,1,0.0008635578583765112
+finqa,single_rag,w2s,balanced,retrieved_bm25,agreement-but-wrong,1158,1.0
+finqa,single_rag,w2s,balanced,retrieved_bm25,operation mismatch,362,0.3126079447322971
+finqa,single_rag,w2s,balanced,retrieved_bm25,period mismatch,17,0.01468048359240069
+finqa,single_rag,w2s,balanced,retrieved_bm25,retrieval miss,30,0.025906735751295335
+finqa,single_rag,w2s,balanced,retrieved_bm25,unit mismatch,91,0.07858376511226252
+finqa,single_rag,w2s,balanced,retrieved_bm25,unsupported abstention,12,0.010362694300518135
+finqa,single_rag,w2s,balanced,retrieved_bm25,unsupported final claim,45,0.038860103626943004
+finqa,single_rag,w2s,balanced,retrieved_bm25,unsupported operand,17,0.01468048359240069

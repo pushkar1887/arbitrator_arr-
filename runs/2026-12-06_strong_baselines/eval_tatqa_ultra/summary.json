@@ -1,0 +1,301 @@
+{
+  "input": "D:/emnlp_indus/runs/2026-12-05_r1_tatqa_dev/results_ultra.final.jsonl",
+  "num_records": 1018,
+  "groups": [
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 1018,
+      "accuracy": 0.8948919449901768,
+      "supported_accuracy": 0.8948919449901768,
+      "supported_accuracy_ci_low": 0.8742632612966601,
+      "supported_accuracy_ci_high": 0.912573673870334,
+      "accuracy_ci_low": 0.8742632612966601,
+      "accuracy_ci_high": 0.912573673870334,
+      "numeric_accuracy": 0.9096267190569745,
+      "numeric_n": 1018,
+      "evidence_supported_rate": 0.9724950884086444,
+      "p_supported_given_numeric_correct": 0.9838012958963283,
+      "p_supported_given_numeric_n": 926,
+      "abstain_rate": 0.029469548133595286,
+      "supported_accuracy_answered_only": 0.9159919028340081,
+      "answered_n": 988,
+      "unsupported_claim_rate": 0.0275049115913556,
+      "unsupported_correct_rate": 0.014734774066797643,
+      "avg_prompt_tokens": 1939.5127701375245,
+      "avg_completion_tokens": 1438.13163064833,
+      "avg_total_tokens": 3377.6444007858545,
+      "avg_latency_s": 44.68746365422397,
+      "p95_latency_s": 109.65559999999999,
+      "escalation_rate": 0.0,
+      "json_failure_rate": 0.0029469548133595285,
+      "stale_output_rate": 0.0,
+      "cost_per_supported_correct": 3774.3600439077936,
+      "schema_valid_rate": 0.9960707269155207,
+      "computed_answer_rate": 0.6650294695481336,
+      "operand_presence_rate": 0.9985228951255539,
+      "formula_presence_rate": 0.9985228951255539,
+      "operand_evidence_id_rate": 0.9985228951255539,
+      "valid_citation_rate": 0.9960707269155207,
+      "calculation_consistency_rate": 0.9916839916839917,
+      "answer_acceptance_rate": 0.9744597249508841,
+      "operand_role_rate": 0.9636542239685658,
+      "both_candidates_invalid_rate": 0.0
+    }
+  ],
+  "arbitration": {
+    "cross_family_disagreements": 0,
+    "arbitration_outcome_counts": {},
+    "arbitration_outcome_rates": {}
+  },
+  "cost_per_corrected": [],
+  "tradeoffs": [],
+  "paired_comparisons": [],
+  "complementarity": [],
+  "oracle_capture": [],
+  "icer_vs_single_rag": [],
+  "arbitrator_preference": [],
+  "attribution_metrics": [
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 1018,
+      "citation_precision": 0.9557856673241288,
+      "citation_recall": 1.0,
+      "source_quote_valid_rate": 0.8908426775399253,
+      "unsupported_correct_rate": 0.014734774066797643,
+      "supported_correct_rate": 0.8948919449901768
+    }
+  ],
+  "wrong_agreement": [],
+  "failure_taxonomy": [
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "agreement-but-wrong",
+      "n": 1018,
+      "rate": 1.0
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "operation mismatch",
+      "n": 307,
+      "rate": 0.30157170923379173
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "period mismatch",
+      "n": 2,
+      "rate": 0.0019646365422396855
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "retrieval miss",
+      "n": 19,
+      "rate": 0.018664047151277015
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "unit mismatch",
+      "n": 8,
+      "rate": 0.007858546168958742
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "unsupported abstention",
+      "n": 23,
+      "rate": 0.022593320235756387
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "unsupported final claim",
+      "n": 28,
+      "rate": 0.0275049115913556
+    },
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "failure_bucket": "unsupported operand",
+      "n": 11,
+      "rate": 0.010805500982318271
+    }
+  ],
+  "gate_ablation": [],
+  "gate_calibration": [],
+  "gate_threshold_sweep": [],
+  "deterministic_recompute_ablation": [
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n_computed": 959,
+      "formula_consistency_rate": 0.9947862356621481,
+      "deterministic_value_accuracy": 0.9061522419186653
+    }
+  ],
+  "cost_decomposition": [
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "threshold_profile": "balanced",
+      "evidence_regime": "retrieved_bm25",
+      "n": 1018,
+      "supported_accuracy": 0.8948919449901768,
+      "avg_prompt_tokens": 1939.5127701375245,
+      "avg_completion_tokens": 1438.13163064833,
+      "avg_total_tokens": 3377.6444007858545,
+      "avg_latency_s": 44.68746365422397,
+      "p95_latency_s": 109.65559999999999,
+      "escalation_rate": 0.0,
+      "cost_per_supported_correct": 3774.3600439077936
+    }
+  ],
+  "baseline_ladder": [
+    {
+      "dataset": "tatqa",
+      "family": "ultra",
+      "evidence_regime": "retrieved_bm25",
+      "system": "single_rag",
+      "threshold_profile": "balanced",
+      "n": 1018,
+      "supported_accuracy": 0.8948919449901768,
+      "evidence_supported_rate": 0.9724950884086444,
+      "answer_acceptance_rate": 0.9744597249508841,
+      "avg_total_tokens": 3377.6444007858545,
+      "p95_latency_s": 109.65559999999999,
+      "escalation_rate": 0.0
+    }
+  ],
+  "order_swap_rate": {
+    "paired_rows": 0,
+    "swaps": 0,
+    "order_swap_rate": null
+  },
+  "calibration": {
+    "n": 1018,
+    "ece": 0.03416502946956105,
+    "brier_score": 0.07822200392927238,
+    "bins": [
+      {
+        "bin": 0,
+        "n": 16,
+        "avg_confidence": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 1,
+        "n": 1,
+        "avg_confidence": 0.1,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 2,
+        "n": 1,
+        "avg_confidence": 0.2,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "n": 4,
+        "avg_confidence": 0.5,
+        "accuracy": 0.5
+      },
+      {
+        "bin": 6,
+        "n": 0,
+        "avg_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "n": 4,
+        "avg_confidence": 0.7124999999999999,
+        "accuracy": 0.5
+      },
+      {
+        "bin": 8,
+        "n": 32,
+        "avg_confidence": 0.8437500000000004,
+        "accuracy": 0.75
+      },
+      {
+        "bin": 9,
+        "n": 960,
+        "avg_confidence": 0.9516979166666804,
+        "accuracy": 0.9197916666666667
+      }
+    ]
+  },
+  "stratified_calibration": [
+    {
+      "dataset": "tatqa",
+      "system": "single_rag",
+      "family": "ultra",
+      "evidence_regime": "retrieved_bm25",
+      "n": 1018,
+      "ece": 0.03416502946956105,
+      "brier_score": 0.07822200392927238
+    }
+  ],
+  "manual_audit": {
+    "n": 0
+  },
+  "recompute": {
+    "recomputed_auto_eval": true,
+    "auto_eval_version": "finqa_operand_support_v2",
+    "rows_rescored": 1018,
+    "automatic_supported_correct_changed_rows": 0,
+    "evidence_supported_changed_rows": 0
+  }
+}

@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_agree_correct,both_agree_wrong,disagree_A_correct,disagree_B_correct,disagree_both_wrong,arbitration_rescue_possible,arbitration_rescue,arbitration_harm,both_agree_wrong_rate,arbitration_harm_rate,arbitration_rescue_rate
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,1158,283,399,64,76,268,180,547,14,0.344559585492228,0.012089810017271158,0.47236614853195164

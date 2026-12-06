@@ -1,0 +1,15 @@
+dataset,system,family,threshold_profile,evidence_regime,target,score_semantics,validity_scope,metric,bin,n,positive_n,insufficient_events,avg_score,event_rate,value
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,brier_score,,1018,309,False,,,0.2593953763582382
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,0,827,309,False,0.02741031216163149,0.24667472793228537,0.2192644157706539
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,1,121,309,False,0.1409506918150651,0.5619834710743802,0.4210327792593151
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,2,43,309,False,0.24137677881048458,0.5348837209302325,0.2935069421197479
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,3,20,309,False,0.3439489533983873,0.5,0.15605104660161268
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,4,4,309,False,0.4393843799063597,0.75,0.3106156200936403
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,5,2,309,False,0.5585424849334956,0.0,0.5585424849334956
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,RESCUE,legacy_gate_p_rescue,same_row_exhaustive_replay,reliability_bin,6,1,309,False,0.6507935552286181,1.0,0.34920644477138185
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,HARM,legacy_gate_p_harm,same_row_exhaustive_replay,brier_score,,1018,9,True,,,0.009547919478325567
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,HARM,legacy_gate_p_harm,same_row_exhaustive_replay,reliability_bin,0,1010,9,True,0.008914516662337139,0.00891089108910891,3.625573228228929e-06
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,HARM,legacy_gate_p_harm,same_row_exhaustive_replay,reliability_bin,1,3,9,True,0.15904999920312557,0.0,0.15904999920312557
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,HARM,legacy_gate_p_harm,same_row_exhaustive_replay,reliability_bin,2,3,9,True,0.2643220515035813,0.0,0.2643220515035813
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,HARM,legacy_gate_p_harm,same_row_exhaustive_replay,reliability_bin,3,1,9,True,0.33319380830274326,0.0,0.33319380830274326
+tatqa,full_arbitration,w2s,balanced,retrieved_bm25,HARM,legacy_gate_p_harm,same_row_exhaustive_replay,reliability_bin,5,1,9,True,0.5795660855891953,0.0,0.5795660855891953

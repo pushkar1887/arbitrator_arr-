@@ -1,0 +1,2 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+tatqa,single_rag,ultra,retrieved_bm25,1018,0.03416502946956105,0.07822200392927238

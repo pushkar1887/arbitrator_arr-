@@ -1,0 +1,2 @@
+dataset,family,threshold_profile,evidence_regime,system,compared,errors_fixed_vs_single_rag,avg_extra_tokens_vs_single_rag,tokens_per_corrected_answer
+tatqa,w2s,balanced,retrieved_bm25,full_arbitration,1018,320,7714.898821218075,24543.021875

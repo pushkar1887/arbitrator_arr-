@@ -1,0 +1,3 @@
+dataset,system,family,threshold_profile,evidence_regime,n,supported_accuracy,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens,avg_latency_s,p95_latency_s,escalation_rate,cost_per_supported_correct
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,1158,0.7374784110535406,10761.028497409327,3450.949050086356,14211.977547495682,80.52883333333334,170.07464999999988,1.0,19271.042154566745
+finqa,single_rag,w2s,balanced,retrieved_bm25,1158,0.33592400690846286,3735.541450777202,535.6882556131261,4271.229706390328,5.737126079447323,11.489849999999999,0.0,12714.868894601543
