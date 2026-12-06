@@ -1524,6 +1524,13 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
 
+### L-2026-12-06-01 · R1 primaries killed with the Claude session at 23:50; self-consistency resumed detached  [run, incident]
+- **What:** both primary processes stopped writing at 23:50:23 and 23:50:26 IST on Dec 5, with no traceback; the launching shell reported exit code 4. They had been started as background jobs of the Claude session, and the session ended then, taking its process tree with it.
+- **Where:** `runs/2026-12-05_r1_finqa_untouched/` and `runs/2026-12-05_r1_tatqa_dev/`: `results_primary.resume2.log` (ends mid-run on `wrote` lines), `results_primary.resume3.log` (the resume).
+- **How:** counted clean rows per system and family. Every arm except `self_consistency_k5` was complete: FinQA 14 × 1,158 plus 279 of 2,316 self-consistency rows (16,491 run keys); TAT-QA 14 × 1,018 plus 626 of 2,036 (14,878). No unresolved failure (the 64 timeout rows per file from Dec 5 already have clean re-runs). Relaunched at 14:44 IST on Dec 6 with the exact resume2 argv (`--resume --retry_failed`, AIMD key-pool flags; runner, `confab/` and configs unchanged since b365c97) through `Win32_Process.Create`, so the processes no longer belong to the session. Remaining: 2,037 and 1,410 tasks.
+- **Why it does not touch the registration:** all confirmatory systems (full arbitration, single RAG, CONFAB, routing baselines, cross-family) finished before the interruption. Self-consistency k = 5 is an exploratory strong baseline (Amendment 1). Run keys, payloads and cache keys are unchanged.
+- **Meaning:** long runs are started detached from now on; a watcher reports exit or a 20-minute stall.
+
 ### L-2026-12-05-08 · Two C1 questions settled from section 6 and the code; R1 secondaries complete  [decision, run]
 - **What:** (1) which rows `--train` may be in C1; (2) whether E6 and E7 must run on R1. Also: the four R1 secondary processes finished.
 - **Where:** `scripts/evaluate_counterfactual_policies.py` (lines 295–313 and 540–546), `scripts/analyze_target_fragility.py` (`load`, `build_items`, `SIGNALS`, E4 `COMPARISONS`), section 6.
