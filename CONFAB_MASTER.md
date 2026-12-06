@@ -1336,7 +1336,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 | B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [x] Dec 6 |
 | B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [x] Dec 6 |
 | B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [x] Dec 6 |
-| B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [ ] |
+| B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [x] Dec 6 |
 | B6 | Write-up | plain summary here, Log entry, paper paragraph | this section | 30 min | [ ] |
 
 **Results so far** (all exploratory):
@@ -1409,6 +1409,24 @@ Bold = survives Holm. Intervals are 95% cluster bootstrap.
 2. The cascades are cheaper: 1.2–1.5 calls per item against CONFAB's 2.1–2.3, because they ask the second persona only when they arbitrate.
 3. The gate is slightly better than random choice, but not provably so.
 4. There is real headroom: choosing the right items to arbitrate is worth 1–2 points at the same budget, and no signal we have finds them.
+
+**B5. The log-probability selector `s8b_logprob`** (`runs/2026-12-06_strong_baselines/b5_logprob_selector/logprob_selector.csv`). Registered in Amendment 1: the frozen S8b selector with each persona's answer log-probability in place of its verbalized confidence. Supported grader.
+
+| Arm | Tie rows (verbalized confidence) | Ties log-probability breaks | Rescues: any tie-break → log-probability | Net value (rescues − harms): any tie-break → log-probability | Right persona picked: frozen → log-probability |
+|---|---|---|---|---|---|
+| FinQA MiniMax | 827 of 1,158 | 827 | 18 to 40 → 35 | +7 to +35 → +30 | 75.2% → 74.7% |
+| FinQA Nemotron | 926 of 1,158 | 926 | 12 to 32 → 23 | −7 to +21 → +9 | 74.4% → 74.2% |
+| TAT-QA MiniMax | 786 of 1,018 | 786 | 13 to 36 → 29 | −2 to +29 → +20 | 88.1% → 87.0% |
+| TAT-QA Nemotron | 862 of 1,018 | 862 | 11 to 26 → 18 | −1 to +21 → +11 | 86.3% → 86.4% |
+
+- Checks: the "any tie-break" ranges equal E1's in C1 for all 6 arms (the fixed loader changes nothing else); one log-probability is missing in all of R1.
+- Accuracy of the picked persona: −1.1 to +0.3 points against the frozen selector; no difference survives Holm (smallest Holm p 0.25, TAT-QA MiniMax).
+
+**What B5 says, in plain words:**
+1. Verbalized confidences tie on 68–85% of rows; log-probabilities break every one of those ties.
+2. So the Prop. 2 interval collapses to a single number in every arm (Amendment 1 asked how much it narrows: completely), and the sign of arbitration's net value becomes positive in all 4 arms, where it was undetermined in 3.
+3. But the log-probability selector picks the right persona no more often than the frozen one.
+4. For the paper: the tie-break fragility (H2) comes from a coarse confidence signal. A finer signal removes the ambiguity, but the escalation target then depends on which selector you chose (FinQA MiniMax: 31 rescues under tie → A, 27 under tie → B, 35 under log-probability). The dependence moves; it does not go away. This answers the reviewer question "why not just use log-probabilities?".
 
 **How to read the results** (decided before computing them):
 - "Better" means a paired accuracy difference whose 95% interval excludes 0 and which survives Holm within its dataset.
@@ -1640,6 +1658,16 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-06-07 · Stage 4b, step B5: the log-probability selector  [run]
+- **What:** the registered `s8b_logprob` selector (Amendment 1) on R1, now that D23 is fixed: ties broken, accuracy of the picked persona, narrowing of the Prop. 2 bounds.
+- **Where:** `runs/2026-12-06_strong_baselines/b5_logprob_selector/`; script commit e6195fa.
+- **How:** items rebuilt from the C1 folder with the fixed loader; bounds from `confab.targets.policy_bounds`, once over every tie-break and once with only the ties log-probability cannot break left free; exact McNemar of picked-persona accuracy, Holm over the 4 primary arms.
+- **Result:**
+  - Log-probability breaks all 3,401 tie rows of the 4 primary arms; the rescue and net-value intervals collapse to points, and the sign of net value is identified (positive) in all 4 arms.
+  - Picked-persona accuracy changes by −1.1 to +0.3 points; none significant.
+  - The "any tie-break" bounds equal C1's E1 bounds exactly.
+- **Meaning:** a finer confidence signal removes the tie-break ambiguity without making selection better. The escalation target still depends on the selector, now through the choice of signal rather than the tie rule.
 
 ### L-2026-12-06-06 · Stage 4b, step B4: budget-matched cascades  [run]
 - **What:** offline cascades that arbitrate on exactly CONFAB's number of items per arm, triggered by low verbalized confidence, low answer log-probability or low 5-sample agreement; exact random at the same budget; a perfect trigger as the upper bound.
