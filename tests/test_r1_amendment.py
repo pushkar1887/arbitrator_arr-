@@ -471,3 +471,44 @@ class R1LabelTests(unittest.TestCase):
                 (d / "rescored_results.jsonl").write_text("", encoding="utf-8")
             self.assertEqual([p.parent.name for p in atf._eval_files(root)],
                              ["eval_finqa_repaired", "eval_tatqa_repaired"])
+
+
+class C1DecisionTests(unittest.TestCase):
+    """tools/c1_decision.py applies the registered families; checked against the Stage 1 values of section 6.1."""
+
+    RUNS = Path("D:/emnlp_indus/runs")
+
+    def _load(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+        import c1_decision
+
+        return c1_decision
+
+    @unittest.skipUnless(Path("D:/emnlp_indus/runs/2026-11-29_e4b_target_differences").exists(), "Stage 1 outputs absent")
+    def test_reproduces_section_6_1_stage1_values(self) -> None:
+        cd = self._load()
+        r = self.RUNS
+        h1 = cd.h1(r / "2026-11-29_e2_definitions")
+        h2 = cd.h2(r / "2026-11-29_e1_policy_bounds")
+        h4 = cd.h4(r / "2026-11-29_e4b_target_differences")
+        self.assertEqual(len(h1["arms_below_0.8"]), 4)
+        self.assertEqual(sorted(round(v, 2) for v in h2["per_arm"].values()), [0.28, 0.44, 0.64, 0.86])
+        self.assertTrue(h2["holds"])
+        self.assertEqual(len(h4["cells"]), 24)
+        self.assertAlmostEqual(h4["smallest_holm24_p"], 0.288, places=3)
+        self.assertEqual((h4["cells"][0]["arm"], h4["cells"][0]["comparison"]),
+                         ("financebench/llama", "c6_arbitration_vs_best_single"))
+        self.assertFalse(h4["holds"])
+
+    def test_h6_pools_discordant_pairs_and_needs_direction(self) -> None:
+        cd = self._load()
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            head = "grader,arm,comparison,delta_pts,ci_low,ci_high,frozen_wrong_new_right,frozen_right_new_wrong,p,holm_p,holm_reject\n"
+            rows = [("finqa/a", 3, 0), ("finqa/b", 3, 0), ("tatqa/a", 2, 0), ("tatqa/b", 0, 0), ("finqa/cross", 0, 9)]
+            body = "".join(f"supported,{a},calc_first - s8b_tieA,0,0,0,{b},{c},1,1,False\n" for a, b, c in rows)
+            (d / "selector_tests.csv").write_text(head + body, encoding="utf-8")
+            res = cd.h6(d)
+            self.assertEqual((res["wrong_to_right"], res["right_to_wrong"]), (8, 0))  # cross arm excluded
+            self.assertAlmostEqual(res["p"], 2 / 2**8)
+            self.assertTrue(res["holds"])
