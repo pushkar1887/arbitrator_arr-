@@ -5,7 +5,7 @@ updated: 2026-12-05
 status: main-track study of escalation-target fragility; Stage 1 done (E1-E7 exploratory); pre-registration frozen at tag prereg-v1 (2026-11-29) and amended at prereg-v1.1 (2026-12-05) because the June models were retired; R1 launched 2026-12-05
 target: ARR January 2027 cycle (deadline 2027-01-04), then ACL 2027
 next_decision: go / no-go on 2026-12-14 (rule in section 6.3)
-tests: 275 passing
+tests: 279 passing
 api_calls_since_june: 2026-12-05 (free NVIDIA NIM tier): key and catalog probes, a 30-item screen on used items, then R1
 repository: github.com/pushkar1887/arbitrator_arr- (public; code on master, workspace on branch workspace)
 ---
@@ -383,7 +383,7 @@ In total there are 94 rescues (5.2% of rows) and 43 harms (2.4%). The events are
 | D17 | Git has only two commits; Stage A code is uncommitted; 109 MB of artifacts are in history | Commit now (section 2.6) | **done**: committed and tagged `prereg-v1` (2026-11-29); pushed to github.com/pushkar1887/arbitrator_arr- on 2026-12-05 (code on branch `master`, workspace on branch `workspace`) |
 | D21 | **The pre-registered persona models were retired before the freeze.** NVIDIA NIM ended `qwen/qwen3-next-80b-a3b-instruct` on 2026-07-27 and `meta/llama-3.3-70b-instruct` on 2026-08-26 (HTTP 410 Gone), yet `prereg-v1` (2026-11-29) still named them. Found at the first live probe on 2026-12-05, before any R1 call | R1 cannot run as written. Amendment `prereg-v1.1` (section 6, Amendment 1) remaps the two family slots to served models, chosen by a rule written before a 30-item screen on used items. Everything else stays frozen. Lesson: probe the serving catalog before freezing a protocol that names API models | **amended** (L-2026-12-05-03) |
 | D22 | Two runner bugs that would have damaged R1. (i) The key pool gave HTTP 403 no cooldown and the client did not retry it, so with 18 dead keys about 3 in 4 calls would have failed. (ii) The response cache dropped the log-probability summary, so cache hits (persona A reused by single_rag) lost their confidence signal. (iii) Found in the first R1 minutes: under 6 processes NIM returns HTTP 429, and the client spent its 2 retries without waiting, so about 0.2% of calls failed and left a persona answer empty; `--resume` also treated such rows as done. (iv) The fix for (iii) caused a worse failure on the 19:29 relaunch (64 workers, `--key_rpm 600`): every in-flight 429 on a key doubled that key's cooldown, so one congestion event pushed all six keys to the 600 s cap, and `KeyPool.acquire` timed out after 300 s outside the client's `try`. Each primary process lost one full wave: 64 rows, all `TimeoutError('KeyPool: no key available within timeout')`, all `full_arbitration` | (i) A 401/403 disables the key for the run, and the request moves to another key without spending a retry. (ii) The cache keeps `logprobs` when present. (iii) A 429 no longer spends a retry; `KeyPool.acquire` blocks until a key leaves cooldown. `--resume --retry_failed` re-runs every task whose rows all contain a failed call. The running R1 processes keep the old client, so a repair pass follows R1, and the analysis uses the latest clean row per run key. (iv) A 429 or 5xx on a key that is already cooling is counted but does not escalate; `--key_adaptive` runs an AIMD rate per key (halve on 429, add 1/rate per success, ceiling `--key_rpm`), so processes sharing a key converge to a fair share of an unknown limit; `--key_cooldown_max_s`; the client waits up to 3,600 s for a key. June payloads and cache lines are unchanged | **fixed**, with tests (`tests/test_r1_amendment.py`, commit b365c97); R1 repair pass after the run |
-| D23 | **`s8b_logprob` never saw a log-probability in the E-analyses.** `confab/targets.py` reads each persona's answer log-probability from the row's calls (`persona_logprobs`), but `analyze_target_fragility.build_items` built each item from the counterfactual CSV row, which has no calls. Every item fell back to the frozen choice, so `s8b_logprob` was silently identical to S8b tie → A on R1 | Amendment 1 registered `s8b_logprob` and its narrowing of the Prop. 2 interval. Left as it was, the report would have said "log-probabilities break no ties" for the wrong reason. No confirmatory result is affected: H1, H2, H4 and H6 never read log-probabilities, and the Prop. 2 bounds cover every tie-break | `build_items` adds `persona_logprobs` of the rescored row to the item features, with a test that the loader and the policy connect (Stage 4b, B1) | **fixing** (2026-12-06) |
+| D23 | **`s8b_logprob` never saw a log-probability in the E-analyses.** `confab/targets.py` reads each persona's answer log-probability from the row's calls (`persona_logprobs`), but `analyze_target_fragility.build_items` built each item from the counterfactual CSV row, which has no calls. Every item fell back to the frozen choice, so `s8b_logprob` was silently identical to S8b tie → A on R1 | Amendment 1 registered `s8b_logprob` and its narrowing of the Prop. 2 interval. Left as it was, the report would have said "log-probabilities break no ties" for the wrong reason. No confirmatory result is affected: H1, H2, H4 and H6 never read log-probabilities, and the Prop. 2 bounds cover every tie-break | `build_items` adds `persona_logprobs` of the rescored row to the item features, with a test that the loader and the policy connect (Stage 4b, B1) | **fixed** (commit 3f85d11; E1 on Stage A byte-identical) |
 
 Stale numbers to stop using:
 - The June README's "numeric agreement 0.975" is now 38/40 = 0.950.
@@ -1332,7 +1332,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 
 | Step | What | Why | Output | Time | Done |
 |---|---|---|---|---|---|
-| B1 | Fix D23; score the `w2s` and `ultra` runs with the same evaluator | every system must be scored the same way, and `s8b_logprob` must see real log-probabilities | `runs/2026-12-06_strong_baselines/eval_*` | 45 min | [ ] |
+| B1 | Fix D23; score the `w2s` and `ultra` runs with the same evaluator | every system must be scored the same way, and `s8b_logprob` must see real log-probabilities | `runs/2026-12-06_strong_baselines/eval_*` | 45 min | [x] Dec 6 |
 | B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [ ] |
 | B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [ ] |
 | B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [ ] |
@@ -1569,6 +1569,16 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-06-03 · Stage 4b, step B1: inputs ready, `s8b_logprob` bug fixed  [fix, run]
+- **What:** two jobs before any strong-baseline number. (1) Fix D23, so `s8b_logprob` sees real log-probabilities. (2) Score the `w2s` and `ultra` runs exactly like the primary runs.
+- **Where:** `scripts/analyze_target_fragility.py` (`item_features`), commit 3f85d11; `runs/2026-12-06_strong_baselines/eval_{finqa,tatqa}_{w2s,ultra}/`; analysis script `scripts/analyze_strong_baselines.py` (commit a57d7ed).
+- **How:**
+  - D23: the item features now include each persona's answer log-probability, read from the rescored row's calls. Checks: 2 new tests that the loader and the policy connect; E1 on Stage A gives byte-identical files (those rows have no log-probabilities).
+  - Scoring: `evaluate_confab_outputs.py` with the same flags as C1. Rows: FinQA w2s 2,316, ultra 1,158; TAT-QA w2s 2,036, ultra 1,018.
+  - Facts checked on the way: persona A's call comes first in 2,315 of 2,316 FinQA rows; `single_rag` gives persona A's answer in 2,312 of 2,316; 1 log-probability is missing in all of R1.
+- **Result:** every system is scored the same way. Two facts change the plan: `random_budget_matched` arbitrates on 31–35% of FinQA items, against CONFAB's 22–25%, so it is not budget-matched on R1 (B4 adds an exact match); `confidence_only_routing` arbitrates on only 0.9–3.5%.
+- **Meaning:** B2–B5 can run. No C1 number changes.
 
 ### L-2026-12-06-02 · C1 on R1: H2 confirmed in 4 of 4 arms, H1 and H4 not; decision NO-GO  [run, decision]
 - **What:** the registered confirmatory analysis of R1 and the section 6.3 decision.
