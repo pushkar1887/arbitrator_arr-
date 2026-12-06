@@ -540,3 +540,31 @@ class LogprobWiringTests(unittest.TestCase):
         it = T.Item(item_id="x", arm="finqa/llama", cluster="c", answers={}, evals={"v3.2": {}},
                     frozen_source="answer_a", frozen_rule="answer_a_default", features=feats, context={})
         self.assertEqual(T.choose(it, "s8b_logprob", "supported"), "answer_a")
+
+
+class StrongBaselineTests(unittest.TestCase):
+    """Stage 4b helpers: budget-matched cascades and label mapping."""
+
+    def test_budget_outcomes_escalates_lowest_signal_with_fractional_ties(self) -> None:
+        import analyze_strong_baselines as sb
+
+        base, esc = [1, 0, 0, 1], [0, 1, 1, 1]
+        # k=1: the single lowest signal (item 1) is escalated
+        self.assertEqual(sb.budget_outcomes([0.9, 0.1, 0.5, 0.8], base, esc, 1), [1.0, 1.0, 0.0, 1.0])
+        # k=1 with items 1 and 2 tied at the cutoff: each gets half the switch
+        self.assertEqual(sb.budget_outcomes([0.9, 0.2, 0.2, 0.8], base, esc, 1), [1.0, 0.5, 0.5, 1.0])
+        # a missing signal is treated as the lowest
+        self.assertEqual(sb.budget_outcomes([0.9, None, 0.1, 0.8], base, esc, 1), [1.0, 1.0, 0.0, 1.0])
+        # k=0 changes nothing; k=n escalates everything
+        self.assertEqual(sb.budget_outcomes([0.3, 0.2, 0.1, 0.0], base, esc, 0), [1.0, 0.0, 0.0, 1.0])
+        self.assertEqual(sb.budget_outcomes([0.3, 0.2, 0.1, 0.0], base, esc, 4), [0.0, 1.0, 1.0, 1.0])
+
+    def test_slot_and_label(self) -> None:
+        import analyze_strong_baselines as sb
+
+        self.assertEqual(sb.slot_and_label("single_rag", "ultra"), ("ultra", "ultra"))
+        self.assertEqual(sb.slot_and_label("full_arbitration", "w2s"), ("w2s", "w2s_full_arbitration"))
+        self.assertEqual(sb.slot_and_label("cross_family_confab", "nemotron+minimax|arb=nemotron"),
+                         ("cross", "cross_family_confab"))
+        self.assertEqual(sb.slot_and_label("confab", "minimax"), ("minimax", "confab"))
+        self.assertEqual(sb.cluster_of("tatqa/tbl-1/q-9"), "tatqa/tbl-1")
