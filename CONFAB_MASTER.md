@@ -1334,7 +1334,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 |---|---|---|---|---|---|
 | B1 | Fix D23; score the `w2s` and `ultra` runs with the same evaluator | every system must be scored the same way, and `s8b_logprob` must see real log-probabilities | `runs/2026-12-06_strong_baselines/eval_*` | 45 min | [x] Dec 6 |
 | B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [x] Dec 6 |
-| B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [ ] |
+| B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [x] Dec 6 |
 | B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [ ] |
 | B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [ ] |
 | B6 | Write-up | plain summary here, Log entry, paper paragraph | this section | 30 min | [ ] |
@@ -1367,6 +1367,29 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 2. MiniMax personas beat Nemotron personas in every system on both datasets.
 3. Arbitration helps most when the personas are weak: Lightning alone scores 34% (FinQA) and 58% (TAT-QA); an Ultra arbitrator over Lightning personas lifts this to 74% and 88%. It still does not beat Ultra alone, at three times the calls.
 4. CONFAB sits between one persona and always-arbitrate, as designed. Whether its gain over one persona is real is B3's question.
+
+**B3. Paired tests** (`runs/2026-12-06_strong_baselines/b3_paired_tests/paired_tests.csv`). Each test compares two systems on the same items: difference in accuracy points, 95% cluster-bootstrap interval, Holm within each dataset and reference (22 tests against CONFAB, 10 against always-arbitrate). 64 tests; 11 survive Holm, 4 of which only say that Lightning alone is far worse.
+
+| Question | FinQA MiniMax | FinQA Nemotron | TAT-QA MiniMax | TAT-QA Nemotron | Verdict |
+|---|---|---|---|---|---|
+| Always-arbitrate minus one persona | **+2.0** [+1.1, +2.9] | **+1.5** [+0.5, +2.5] | +0.6 [−0.6, +1.7] | **+1.9** [+0.9, +2.9] | arbitration helps, in 3 of 4 arms |
+| CONFAB minus one persona | +0.8 [+0.1, +1.5] | +0.9 [−0.1, +1.9] | −0.1 [−1.0, +0.8] | +1.3 [+0.5, +2.2] | small gain; none survives Holm |
+| Always-arbitrate minus CONFAB | +1.2 [+0.4, +2.0] | +0.6 [−0.2, +1.5] | +0.7 [−0.4, +1.7] | +0.6 [−0.1, +1.4] | CONFAB gives up 0.6–1.2 points for 25–30% fewer tokens; none survives Holm |
+| Random routing minus CONFAB (random gets more budget) | −0.2 [−1.0, +0.7] | −0.3 [−1.1, +0.5] | +0.4 [−0.6, +1.4] | 0.0 [−0.7, +0.8] | no difference, even though random arbitrates more often (B4 matches the budget exactly) |
+| `ultra` alone minus CONFAB | +0.2 [−2.0, +2.3] | +1.9 [−0.1, +3.9] | +1.2 [−1.0, +3.3] | +2.6 [+0.5, +4.8] | one strong call is at least as good; none survives Holm |
+| Self-consistency k = 5 minus CONFAB | +0.4 [−1.2, +1.8] | −1.0 [−2.6, +0.6] | +0.2 [−1.1, +1.5] | −0.3 [−1.8, +1.2] | no gain for 5 calls |
+| Cross-family arbitration minus same-family always-arbitrate | −0.3 [−1.6, +1.0] | **+2.1** [+0.7, +3.4] | −0.5 [−1.9, +0.9] | +1.0 [−0.5, +2.4] | mixing families helps the weaker family (Nemotron) on FinQA |
+| `w2s` arbitration minus same-family always-arbitrate | **−3.5** [−5.9, −1.1] | −1.2 [−3.4, +1.0] | −1.0 [−3.0, +1.1] | +0.5 [−1.5, +2.5] | weak personas + strong arbitrator do not beat strong personas |
+
+Bold = survives Holm. Intervals are 95% cluster bootstrap.
+
+**What B3 says, in plain words:**
+1. Arbitration itself works: always arbitrating beats one persona by 1.5–2.0 points in 3 of 4 arms, and these differences are real (they survive Holm).
+2. CONFAB keeps roughly half of that gain. Its gain over one persona (−0.1 to +1.3) and its loss against always-arbitrate (0.6–1.2) are both too small to be certain after Holm.
+3. CONFAB's gate is not better than random routing, even with random given more arbitrations. B4 tests this at exactly the same budget.
+4. A single call to the strongest model (`ultra`) is at least as accurate as CONFAB, and never significantly worse than any ensemble.
+5. Self-consistency with 5 samples buys nothing here.
+6. Mixing model families helps: cross-family arbitration beats Nemotron-only arbitration by 2.1 points on FinQA.
 
 **How to read the results** (decided before computing them):
 - "Better" means a paired accuracy difference whose 95% interval excludes 0 and which survives Holm within its dataset.
@@ -1598,6 +1621,17 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-06-05 · Stage 4b, step B3: paired tests  [run]
+- **What:** 64 paired accuracy comparisons: every system against CONFAB (22 per dataset) and against always-arbitrate (10 per dataset).
+- **Where:** `runs/2026-12-06_strong_baselines/b3_paired_tests/`; script commit e6195fa.
+- **How:** paired cluster bootstrap (2,000, seed 13) for the difference and its p-value; exact McNemar alongside; Holm on the bootstrap p within each dataset × reference.
+- **Result:** 11 of 64 survive Holm. The substantive ones:
+  - always-arbitrate beats one persona in 3 of 4 arms (+1.5 to +2.0 points);
+  - cross-family arbitration beats Nemotron-only arbitration and CONFAB on FinQA (+2.1 to +2.7);
+  - w2s arbitration is worse than MiniMax always-arbitrate on FinQA (−3.5).
+  No comparison of CONFAB against one persona, always-arbitrate, random routing, `ultra` or self-consistency survives Holm.
+- **Meaning:** the value of escalation is real but small (about 2 points). The frozen gate keeps about half of it, and nothing shows it beats random routing. A single strong model matches the ensembles. This supports the replication framing: report CONFAB honestly as one router among simple ones.
 
 ### L-2026-12-06-04 · Stage 4b, step B2: accuracy and cost of every system  [run]
 - **What:** one table with accuracy (supported and value-only graders, 95% cluster-bootstrap intervals), calls, tokens and arbitration rate for all 19 systems per dataset.
