@@ -1,0 +1,24 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,agreement-but-wrong,4,0.13333333333333333
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,arbitrator-induced harm,1,0.03333333333333333
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,operation mismatch,8,0.26666666666666666
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,period mismatch,9,0.3
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unit mismatch,1,0.03333333333333333
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported abstention,2,0.06666666666666667
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,agreement-but-wrong,5,0.16666666666666666
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,operation mismatch,7,0.23333333333333334
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,period mismatch,1,0.03333333333333333
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,unsupported abstention,2,0.06666666666666667
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,agreement-but-wrong,5,0.16666666666666666
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,1,0.03333333333333333
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,operation mismatch,6,0.2
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,period mismatch,6,0.2
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,unit mismatch,2,0.06666666666666667
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,unsupported abstention,1,0.03333333333333333
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,unsupported final claim,1,0.03333333333333333
+finqa,single_rag,minimax,balanced,retrieved_bm25,agreement-but-wrong,30,1.0
+finqa,single_rag,minimax,balanced,retrieved_bm25,operation mismatch,5,0.16666666666666666
+finqa,single_rag,minimax,balanced,retrieved_bm25,unsupported abstention,1,0.03333333333333333
+finqa,single_rag,nemotron,balanced,retrieved_bm25,agreement-but-wrong,30,1.0
+finqa,single_rag,nemotron,balanced,retrieved_bm25,operation mismatch,5,0.16666666666666666
+finqa,single_rag,nemotron,balanced,retrieved_bm25,unsupported abstention,1,0.03333333333333333

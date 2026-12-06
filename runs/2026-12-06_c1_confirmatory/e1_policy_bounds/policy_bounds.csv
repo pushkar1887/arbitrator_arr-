@@ -1,0 +1,13 @@
+grader,arm,n,tie_rows,tie_share,rescue_frozen,rescue_tieB,rescue_random,rescue_lo,rescue_hi,harm_frozen,harm_tieB,harm_lo,harm_hi,net_frozen,net_lo,net_hi,sign_identified,net_width_pts,coin_rescue_mean,coin_rescue_sd,policy_sensitive_items,jaccard_rescue_A_vs_B,jaccard_harm_A_vs_B
+supported,finqa/cross,1158,73,0.063,34,33,34,30,37,27,28,27,28,7,2,10,True,0.7,33.5,1.32,8,0.811,0.964
+supported,finqa/minimax,1158,827,0.714,31,27,29,18,40,7,9,5,11,24,7,35,True,2.4,29.0,2.35,28,0.45,0.455
+supported,finqa/nemotron,1158,926,0.8,21,23,23,12,32,15,15,11,19,6,-7,21,False,2.4,22.0,2.24,28,0.375,0.579
+supported,tatqa/cross,1018,75,0.074,37,37,37,35,39,22,22,21,23,15,12,18,True,0.6,37.0,1.0,6,0.897,0.913
+supported,tatqa/minimax,1018,786,0.772,22,27,24,13,36,13,9,7,15,9,-2,29,False,3.0,24.5,2.4,31,0.361,0.467
+supported,tatqa/nemotron,1018,862,0.847,20,17,16,11,26,7,10,5,12,13,-1,21,False,2.2,18.5,1.94,22,0.423,0.417
+value,finqa/cross,1158,73,0.063,35,35,36,32,38,27,29,27,29,8,3,11,True,0.7,35.0,1.22,8,0.842,0.931
+value,finqa/minimax,1158,827,0.714,28,23,27,17,34,8,11,6,13,20,4,28,True,2.1,25.5,2.06,24,0.5,0.462
+value,finqa/nemotron,1158,926,0.8,21,19,22,12,28,15,16,11,20,6,-8,17,False,2.2,20.0,2.0,25,0.429,0.55
+value,tatqa/cross,1018,75,0.074,34,34,34,32,36,19,19,18,20,15,12,18,True,0.6,34.0,1.0,6,0.889,0.9
+value,tatqa/minimax,1018,786,0.772,17,23,20,10,30,11,7,5,13,6,-3,25,False,2.8,20.0,2.24,28,0.333,0.385
+value,tatqa/nemotron,1018,862,0.847,18,14,14,10,22,8,11,6,13,10,-3,16,False,1.9,16.0,1.73,19,0.455,0.462

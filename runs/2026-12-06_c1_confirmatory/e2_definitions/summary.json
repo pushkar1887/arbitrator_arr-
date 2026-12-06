@@ -1,0 +1,251 @@
+{
+  "v32_regrade_mismatches": 0,
+  "judgments": 19584,
+  "positive_value_judgments": 16126,
+  "fallback_only_acceptances": 36,
+  "strict_value_losses": 229,
+  "events_changed": [
+    {
+      "arm": "finqa/cross",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "finqa/cross",
+      "grader": "supported_strict",
+      "rescues_lost": 2,
+      "rescues_gained": 3,
+      "harms_lost": 3,
+      "harms_gained": 3
+    },
+    {
+      "arm": "finqa/minimax",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "finqa/minimax",
+      "grader": "supported_strict",
+      "rescues_lost": 0,
+      "rescues_gained": 1,
+      "harms_lost": 0,
+      "harms_gained": 2
+    },
+    {
+      "arm": "finqa/nemotron",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "finqa/nemotron",
+      "grader": "supported_strict",
+      "rescues_lost": 2,
+      "rescues_gained": 4,
+      "harms_lost": 3,
+      "harms_gained": 2
+    },
+    {
+      "arm": "tatqa/cross",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "tatqa/cross",
+      "grader": "supported_strict",
+      "rescues_lost": 2,
+      "rescues_gained": 2,
+      "harms_lost": 2,
+      "harms_gained": 1
+    },
+    {
+      "arm": "tatqa/minimax",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "tatqa/minimax",
+      "grader": "supported_strict",
+      "rescues_lost": 1,
+      "rescues_gained": 2,
+      "harms_lost": 0,
+      "harms_gained": 2
+    },
+    {
+      "arm": "tatqa/nemotron",
+      "grader": "supported_no_fallback",
+      "rescues_lost": 0,
+      "rescues_gained": 0,
+      "harms_lost": 0,
+      "harms_gained": 0
+    },
+    {
+      "arm": "tatqa/nemotron",
+      "grader": "supported_strict",
+      "rescues_lost": 0,
+      "rescues_gained": 2,
+      "harms_lost": 0,
+      "harms_gained": 2
+    }
+  ],
+  "mechanisms": [
+    {
+      "arm": "finqa/cross",
+      "event": "rescue",
+      "total": 34,
+      "value": 30,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 4,
+      "other_non_value": 0,
+      "value_unchanged_E0": 3,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/cross",
+      "event": "harm",
+      "total": 27,
+      "value": 25,
+      "evidence_only": 2,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 1
+    },
+    {
+      "arm": "finqa/minimax",
+      "event": "rescue",
+      "total": 31,
+      "value": 27,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 4,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/minimax",
+      "event": "harm",
+      "total": 7,
+      "value": 7,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 0,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/nemotron",
+      "event": "rescue",
+      "total": 21,
+      "value": 19,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 2,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "finqa/nemotron",
+      "event": "harm",
+      "total": 15,
+      "value": 13,
+      "evidence_only": 2,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 4,
+      "value_unchanged_and_evidence_only": 1
+    },
+    {
+      "arm": "tatqa/cross",
+      "event": "rescue",
+      "total": 37,
+      "value": 33,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 4,
+      "other_non_value": 0,
+      "value_unchanged_E0": 1,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "tatqa/cross",
+      "event": "harm",
+      "total": 22,
+      "value": 19,
+      "evidence_only": 3,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 3,
+      "value_unchanged_and_evidence_only": 2
+    },
+    {
+      "arm": "tatqa/minimax",
+      "event": "rescue",
+      "total": 22,
+      "value": 17,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 5,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "tatqa/minimax",
+      "event": "harm",
+      "total": 13,
+      "value": 10,
+      "evidence_only": 3,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 2,
+      "value_unchanged_and_evidence_only": 2
+    },
+    {
+      "arm": "tatqa/nemotron",
+      "event": "rescue",
+      "total": 20,
+      "value": 18,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 2,
+      "other_non_value": 0,
+      "value_unchanged_E0": 1,
+      "value_unchanged_and_evidence_only": 0
+    },
+    {
+      "arm": "tatqa/nemotron",
+      "event": "harm",
+      "total": 7,
+      "value": 7,
+      "evidence_only": 0,
+      "unit_or_period": 0,
+      "calc_only": 0,
+      "other_non_value": 0,
+      "value_unchanged_E0": 0,
+      "value_unchanged_and_evidence_only": 0
+    }
+  ]
+}

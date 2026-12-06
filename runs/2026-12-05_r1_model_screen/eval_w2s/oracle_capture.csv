@@ -1,0 +1,4 @@
+system,source_system,dataset,family,threshold_profile,evidence_regime,paired_instances,oracle_rescues,captured_rescues,oracle_capture,escalation_rate,realized_harms,validity_scope
+historical_confidence,full_arbitration,finqa,w2s,balanced,retrieved_bm25,30,14,0,0.0,0.0,0,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,finqa,w2s,balanced,retrieved_bm25,30,14,10,0.7142857142857143,0.4666666666666667,0,same_row_exhaustive_replay
+always,full_arbitration,finqa,w2s,balanced,retrieved_bm25,30,14,14,1.0,1.0,0,same_row_exhaustive_replay

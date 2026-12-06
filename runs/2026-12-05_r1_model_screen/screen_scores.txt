@@ -1,0 +1,18 @@
+== call-level checks (raw rows)
+  primary  answerer    minimax-m3.1-flash               calls=120 live=109 fail=0 repair=6 logprobs_live=109/109 lat_med=7.0s lat_p90=21.4s err_rows=0
+  primary  answerer    nemotron-3.5-super-120b-a12b     calls=120 live= 93 fail=0 repair=14 logprobs_live=93/93 lat_med=3.8s lat_p90=7.4s err_rows=0
+  primary  arbitrator  minimax-m3.1-flash               calls= 30 live= 30 fail=0 repair=1 logprobs_live=30/30 lat_med=12.3s lat_p90=27.8s err_rows=0
+  primary  arbitrator  nemotron-3.5-super-120b-a12b     calls= 60 live= 60 fail=0 repair=0 logprobs_live=60/60 lat_med=4.2s lat_p90=6.3s err_rows=0
+  w2s      answerer    nemotron-3.5-lightning-30b-a3b   calls= 90 live= 85 fail=0 repair=37 logprobs_live=85/85 lat_med=5.4s lat_p90=9.4s err_rows=0
+  w2s      arbitrator  nemotron-3-ultra-550b-a55b       calls= 30 live= 30 fail=0 repair=0 logprobs_live=30/30 lat_med=63.2s lat_p90=115.8s err_rows=0
+  ultra    answerer    nemotron-3-ultra-550b-a55b       calls= 30 live= 30 fail=0 repair=0 logprobs_live=30/30 lat_med=28.3s lat_p90=71.9s err_rows=0
+
+== accuracy and events (frozen v3.2 supported grader; value-only in brackets)
+  cross_family_full_arbitration  nemotron+minimax|arb=nemotron  n=30 schema_valid=30/30 final=25 [25] | A=25 B=23 split=4 ties=1/30 | S8b-tieA R=2 H=0 tieB R=2 H=0 value R=2 H=0 | projected FinQA discordant ~77
+  full_arbitration               minimax                        n=30 schema_valid=30/30 final=25 [25] | A=24 B=23 split=1 ties=20/30 | S8b-tieA R=2 H=0 tieB R=2 H=0 value R=2 H=0 | projected FinQA discordant ~77
+  full_arbitration               nemotron                       n=30 schema_valid=30/30 final=24 [25] | A=23 B=24 split=3 ties=25/30 | S8b-tieA R=1 H=0 tieB R=0 H=0 value R=2 H=0 | projected FinQA discordant ~39
+  single_rag                     minimax                        n=30 schema_valid=30/30 final=23 [23]
+  single_rag                     nemotron                       n=30 schema_valid=30/30 final=26 [26]
+  full_arbitration               w2s                            n=30 schema_valid=30/30 final=24 [24] | A=10 B=13 split=3 ties=27/30 | S8b-tieA R=14 H=0 tieB R=12 H=1 value R=13 H=0 | projected FinQA discordant ~540
+  single_rag                     w2s                            n=30 schema_valid=30/30 final=10 [11]
+  single_rag                     ultra                          n=30 schema_valid=30/30 final=24 [24]

@@ -1,0 +1,13 @@
+dataset,family,threshold_profile,evidence_regime,system,compared,errors_fixed_vs_single_rag,avg_extra_tokens_vs_single_rag,tokens_per_corrected_answer
+tatqa,minimax,balanced,retrieved_bm25,confab,1018,9,2459.3624754420434,278181.22222222225
+tatqa,minimax,balanced,retrieved_bm25,confidence_only_routing,1018,5,2170.836935166994,441982.4
+tatqa,minimax,balanced,retrieved_bm25,full_arbitration,1018,20,4933.899803536346,251135.5
+tatqa,minimax,balanced,retrieved_bm25,random_budget_matched,1018,16,3172.679764243615,201861.75
+tatqa,minimax,balanced,retrieved_bm25,self_check,1018,13,1909.8310412573674,149554.46153846153
+tatqa,minimax,balanced,retrieved_bm25,self_consistency_k5,1018,20,8773.07858546169,446549.7
+tatqa,nemotron,balanced,retrieved_bm25,confab,1018,17,2775.5049115913557,166203.76470588235
+tatqa,nemotron,balanced,retrieved_bm25,confidence_only_routing,1018,8,2340.9302554027504,297883.375
+tatqa,nemotron,balanced,retrieved_bm25,full_arbitration,1018,24,5281.587426326129,224027.33333333334
+tatqa,nemotron,balanced,retrieved_bm25,random_budget_matched,1018,16,3441.7760314341845,218983.0
+tatqa,nemotron,balanced,retrieved_bm25,self_check,1018,19,2103.943025540275,112727.05263157895
+tatqa,nemotron,balanced,retrieved_bm25,self_consistency_k5,1018,35,9564.866404715127,278200.97142857144

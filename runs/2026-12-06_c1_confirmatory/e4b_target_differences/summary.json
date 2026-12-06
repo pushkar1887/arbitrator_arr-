@@ -1,0 +1,10 @@
+{
+  "differences": 108,
+  "ci_excludes_zero": 10,
+  "holm_reject_all": 0,
+  "holm_reject_by_contrast": {
+    "definition": 0,
+    "policy": 0,
+    "both": 0
+  }
+}

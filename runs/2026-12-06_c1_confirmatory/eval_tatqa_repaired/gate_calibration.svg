@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+<rect width="100%" height="100%" fill="white" />
+<text x="58" y="30" font-family="Arial" font-size="18" font-weight="700">Gate calibration</text>
+<line x1="58.0" y1="362.0" x2="582.0" y2="58.0" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" />
+<line x1="58" y1="362" x2="582" y2="362" stroke="#111827" />
+<line x1="58" y1="58" x2="58" y2="362" stroke="#111827" />
+<text x="240.0" y="404" font-family="Arial" font-size="13">Mean gate score</text>
+<text x="16" y="270.0" font-family="Arial" font-size="13" transform="rotate(-90 16,270.0)">Observed escalation-usefulness rate</text>
+<circle cx="78.3" cy="354.2" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="132.4" cy="340.5" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="186.0" cy="334.4" r="7.2" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="234.1" cy="344.1" r="6.6" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="302.2" cy="286.0" r="4.5" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="344.5" cy="318.6" r="5.1" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="390.0" cy="159.3" r="4.2" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="61.8" cy="355.7" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="135.6" cy="362.0" r="3.9" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="224.6" cy="58.0" r="3.5" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="70.2" cy="356.2" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="132.0" cy="328.2" r="5.5" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="178.7" cy="362.0" r="4.2" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="242.4" cy="159.3" r="4.2" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="306.0" cy="362.0" r="3.5" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="390.4" cy="362.0" r="3.5" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="61.6" cy="358.4" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="205.1" cy="58.0" r="3.5" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="68.3" cy="357.3" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="130.6" cy="347.5" r="7.1" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="187.2" cy="336.7" r="6.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="231.7" cy="260.7" r="4.9" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="339.8" cy="260.7" r="4.2" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="62.2" cy="359.9" r="12.0" fill="#2563eb" fill-opacity="0.55" />
+<circle cx="126.6" cy="362.0" r="4.7" fill="#2563eb" fill-opacity="0.55" />
+</svg>

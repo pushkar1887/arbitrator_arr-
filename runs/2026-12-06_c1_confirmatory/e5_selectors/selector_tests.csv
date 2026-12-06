@@ -1,0 +1,25 @@
+grader,arm,comparison,delta_pts,ci_low,ci_high,frozen_wrong_new_right,frozen_right_new_wrong,p,holm_p,holm_reject
+supported,finqa/cross,evidence_first - s8b_tieA,0.6,-0.1,1.3,12,5,0.143463134765625,0.625,False
+supported,finqa/cross,calc_first - s8b_tieA,1.3,0.7,1.9,15,0,6.103515625e-05,0.00067138671875,True
+supported,finqa/minimax,evidence_first - s8b_tieA,1.2,0.6,1.9,14,0,0.0001220703125,0.001220703125,True
+supported,finqa/minimax,calc_first - s8b_tieA,1.4,0.7,2.1,16,0,3.0517578125e-05,0.0003662109375,True
+supported,finqa/nemotron,evidence_first - s8b_tieA,0.3,-0.2,0.7,5,2,0.453125,0.90625,False
+supported,finqa/nemotron,calc_first - s8b_tieA,0.5,0.0,1.0,7,1,0.0703125,0.4580078125,False
+supported,tatqa/cross,evidence_first - s8b_tieA,0.7,0.2,1.3,9,2,0.0654296875,0.4580078125,False
+supported,tatqa/cross,calc_first - s8b_tieA,0.4,-0.1,1.0,6,2,0.2890625,0.8671875,False
+supported,tatqa/minimax,evidence_first - s8b_tieA,0.7,0.2,1.3,8,1,0.0390625,0.3515625,False
+supported,tatqa/minimax,calc_first - s8b_tieA,0.7,0.2,1.3,8,1,0.0390625,0.3515625,False
+supported,tatqa/nemotron,evidence_first - s8b_tieA,0.5,0.0,1.0,6,1,0.125,0.625,False
+supported,tatqa/nemotron,calc_first - s8b_tieA,0.2,-0.1,0.6,3,1,0.625,0.90625,False
+value,finqa/cross,evidence_first - s8b_tieA,0.2,-0.5,0.9,9,7,0.803619384765625,,
+value,finqa/cross,calc_first - s8b_tieA,0.9,0.3,1.5,12,2,0.012939453125,,
+value,finqa/minimax,evidence_first - s8b_tieA,0.9,0.3,1.5,10,0,0.001953125,,
+value,finqa/minimax,calc_first - s8b_tieA,1.0,0.4,1.7,12,0,0.00048828125,,
+value,finqa/nemotron,evidence_first - s8b_tieA,0.3,-0.2,0.7,5,2,0.453125,,
+value,finqa/nemotron,calc_first - s8b_tieA,0.5,0.1,1.0,7,1,0.0703125,,
+value,tatqa/cross,evidence_first - s8b_tieA,0.4,0.0,0.9,6,2,0.2890625,,
+value,tatqa/cross,calc_first - s8b_tieA,0.1,-0.3,0.5,3,2,1.0,,
+value,tatqa/minimax,evidence_first - s8b_tieA,0.4,0.0,0.9,5,1,0.21875,,
+value,tatqa/minimax,calc_first - s8b_tieA,0.4,0.0,0.9,5,1,0.21875,,
+value,tatqa/nemotron,evidence_first - s8b_tieA,0.4,0.0,0.9,5,1,0.21875,,
+value,tatqa/nemotron,calc_first - s8b_tieA,0.1,-0.2,0.4,2,1,1.0,,

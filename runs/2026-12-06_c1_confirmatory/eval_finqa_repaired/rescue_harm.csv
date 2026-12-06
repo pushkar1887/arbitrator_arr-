@@ -1,0 +1,13 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_agree_correct,both_agree_wrong,disagree_A_correct,disagree_B_correct,disagree_both_wrong,arbitration_rescue_possible,arbitration_rescue,arbitration_harm,both_agree_wrong_rate,arbitration_harm_rate,arbitration_rescue_rate
+finqa,confab,minimax,balanced,retrieved_bm25,1158,838,237,7,7,18,57,35,22,0.20466321243523317,0.018998272884283247,0.030224525043177894
+finqa,confab,nemotron,balanced,retrieved_bm25,1158,804,245,12,15,31,57,37,24,0.21157167530224524,0.02072538860103627,0.03195164075993091
+finqa,confidence_only_routing,minimax,balanced,retrieved_bm25,1158,837,237,7,7,18,58,25,33,0.20466321243523317,0.02849740932642487,0.02158894645941278
+finqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,1158,804,245,12,15,31,57,36,22,0.21157167530224524,0.018998272884283247,0.031088082901554404
+finqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1158,730,176,30,31,50,135,97,46,0.15198618307426598,0.039723661485319514,0.08376511226252159
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1158,730,177,30,31,50,134,98,41,0.15284974093264247,0.03540587219343696,0.0846286701208981
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,1158,838,237,7,7,18,57,50,12,0.20466321243523317,0.010362694300518135,0.04317789291882556
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,1158,804,245,12,15,31,57,45,21,0.21157167530224524,0.018134715025906734,0.038860103626943004
+finqa,random_budget_matched,minimax,balanced,retrieved_bm25,1158,837,237,7,7,18,58,35,26,0.20466321243523317,0.022452504317789293,0.030224525043177894
+finqa,random_budget_matched,nemotron,balanced,retrieved_bm25,1158,804,245,12,15,31,57,33,25,0.21157167530224524,0.02158894645941278,0.02849740932642487
+finqa,self_consistency_k5,minimax,balanced,retrieved_bm25,1158,843,240,8,11,21,47,38,16,0.20725388601036268,0.013816925734024179,0.03281519861830743
+finqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,1158,700,197,29,28,64,133,88,58,0.17012089810017272,0.05008635578583765,0.07599309153713299

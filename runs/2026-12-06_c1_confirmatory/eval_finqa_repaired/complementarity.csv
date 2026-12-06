@@ -1,0 +1,13 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_correct,a_only_correct,b_only_correct,wrong_agreement,wrong_agreement_rate,complementarity_rate,automatic_rescue_count,automatic_harm_count,automatic_net_rescue
+finqa,confab,minimax,balanced,retrieved_bm25,1158,846,26,31,255,0.22020725388601037,0.04922279792746114,35,22,13
+finqa,confab,nemotron,balanced,retrieved_bm25,1158,825,26,31,276,0.23834196891191708,0.04922279792746114,37,24,13
+finqa,confidence_only_routing,minimax,balanced,retrieved_bm25,1158,845,26,32,255,0.22020725388601037,0.05008635578583765,25,33,-8
+finqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,1158,825,26,31,276,0.23834196891191708,0.04922279792746114,36,22,14
+finqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1158,797,54,81,226,0.19516407599309155,0.11658031088082901,97,46,51
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1158,797,54,80,227,0.19602763385146804,0.1157167530224525,98,41,57
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,1158,846,26,31,255,0.22020725388601037,0.04922279792746114,50,12,38
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,1158,825,26,31,276,0.23834196891191708,0.04922279792746114,45,21,24
+finqa,random_budget_matched,minimax,balanced,retrieved_bm25,1158,845,26,32,255,0.22020725388601037,0.05008635578583765,35,26,9
+finqa,random_budget_matched,nemotron,balanced,retrieved_bm25,1158,825,26,31,276,0.23834196891191708,0.04922279792746114,33,25,8
+finqa,self_consistency_k5,minimax,balanced,retrieved_bm25,1158,850,24,23,261,0.22538860103626943,0.04058721934369603,38,16,22
+finqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,1158,764,64,69,261,0.22538860103626943,0.114853195164076,88,58,30

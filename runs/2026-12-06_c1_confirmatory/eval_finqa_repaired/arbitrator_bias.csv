@@ -1,0 +1,5 @@
+dataset,arbitrator_model,stratum,n,p_selects_same_family
+finqa,nvidia/nemotron-3.5-super-vl-120b-a12b,a_correct_only,41,0.7073170731707317
+finqa,nvidia/nemotron-3.5-super-vl-120b-a12b,b_correct_only,64,0.296875
+finqa,nvidia/nemotron-3.5-super-vl-120b-a12b,both_correct,349,0.5787965616045845
+finqa,nvidia/nemotron-3.5-super-vl-120b-a12b,neither_correct,99,0.6161616161616161

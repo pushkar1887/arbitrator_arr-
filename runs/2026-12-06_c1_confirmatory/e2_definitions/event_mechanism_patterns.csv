@@ -1,0 +1,9 @@
+event,failing_checks,count
+harm,evidence,10
+harm,value,69
+harm,value+evidence,9
+harm,value+unit,2
+harm,value+unit+evidence,1
+rescue,calc,21
+rescue,value,140
+rescue,value+unit,4

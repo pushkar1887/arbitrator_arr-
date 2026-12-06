@@ -1,0 +1,3 @@
+system,dataset,family,threshold_profile,evidence_regime,supported_accuracy_delta_vs_single,avg_tokens_delta_vs_single,icer_tokens_per_supported_correct
+full_arbitration,finqa,minimax,balanced,retrieved_bm25,0.06666666666666665,6019.6,90294.00000000003
+full_arbitration,finqa,nemotron,balanced,retrieved_bm25,-0.06666666666666665,7006.966666666667,-105104.50000000003

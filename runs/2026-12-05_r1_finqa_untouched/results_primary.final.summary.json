@@ -1,0 +1,8 @@
+{
+  "source": "D:\\emnlp_indus\\runs\\2026-12-05_r1_finqa_untouched\\results_primary.jsonl",
+  "output": "D:\\emnlp_indus\\runs\\2026-12-05_r1_finqa_untouched\\results_primary.final.jsonl",
+  "rows_in": 18593,
+  "run_keys": 18528,
+  "keys_with_repeats": 65,
+  "keys_still_failed": []
+}

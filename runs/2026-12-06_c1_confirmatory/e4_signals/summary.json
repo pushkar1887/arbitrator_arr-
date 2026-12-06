@@ -1,0 +1,12 @@
+{
+  "h4_cells_with_conclusion_change": 5,
+  "h4_cells": 36,
+  "cells_with_any_sign_flip_incl_nonsignificant": 7,
+  "arms_with_a_conclusion_change": [
+    "finqa/minimax",
+    "finqa/nemotron",
+    "tatqa/cross",
+    "tatqa/minimax",
+    "tatqa/nemotron"
+  ]
+}

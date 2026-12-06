@@ -1,0 +1,10 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,agreement-but-wrong,12,0.4
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,arbitrator-induced harm,1,0.03333333333333333
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,operation mismatch,8,0.26666666666666666
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,period mismatch,3,0.1
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unit mismatch,3,0.1
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unsupported abstention,2,0.06666666666666667
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,unsupported final claim,1,0.03333333333333333
+finqa,single_rag,w2s,balanced,retrieved_bm25,agreement-but-wrong,30,1.0
+finqa,single_rag,w2s,balanced,retrieved_bm25,operation mismatch,4,0.13333333333333333

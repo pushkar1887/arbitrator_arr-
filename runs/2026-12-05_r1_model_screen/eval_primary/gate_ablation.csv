@@ -1,0 +1,16 @@
+dataset,system,family,threshold_profile,evidence_regime,gate_policy,validity_scope,n,escalations,escalation_rate,correct,supported_accuracy,rescues,harms,total_available_rescues,total_available_harms,rescue_capture,arbitrator_tokens,arbitrator_latency_ms,kappa,net_utility,supported_accuracy_under_policy,rescue_count,harm_count,net_rescue
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,never,same_row_exhaustive_replay,30,0,0.0,23,0.7666666666666667,0,0,2,0,0.0,0,0.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,always,same_row_exhaustive_replay,30,30,1.0,25,0.8333333333333334,2,0,2,0,1.0,113108,168065.0,1.5,2.0,0.8333333333333334,2,0,2
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,30,2,0.06666666666666667,23,0.7666666666666667,0,0,2,0,0.0,7449,8588.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,30,4,0.13333333333333333,24,0.8,1,0,2,0,0.5,15194,26137.0,1.5,1.0,0.8,1,0,1
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,30,17,0.5666666666666667,25,0.8333333333333334,2,0,2,0,1.0,65426,107448.0,1.5,2.0,0.8333333333333334,2,0,2
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,never,same_row_exhaustive_replay,30,0,0.0,23,0.7666666666666667,0,0,2,0,0.0,0,0.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,always,same_row_exhaustive_replay,30,30,1.0,25,0.8333333333333334,2,0,2,0,1.0,104301,499849.0,1.5,2.0,0.8333333333333334,2,0,2
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,30,1,0.03333333333333333,23,0.7666666666666667,0,0,2,0,0.0,3265,13328.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,30,3,0.1,24,0.8,1,0,2,0,0.5,15338,50199.0,1.5,1.0,0.8,1,0,1
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,30,9,0.3,25,0.8333333333333334,2,0,2,0,1.0,34776,227082.0,1.5,2.0,0.8333333333333334,2,0,2
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,never,same_row_exhaustive_replay,30,0,0.0,23,0.7666666666666667,0,0,1,0,0.0,0,0.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,always,same_row_exhaustive_replay,30,30,1.0,24,0.8,1,0,1,0,1.0,109340,132481.0,1.5,1.0,0.8,1,0,1
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,30,2,0.06666666666666667,23,0.7666666666666667,0,0,1,0,0.0,6867,7856.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,30,1,0.03333333333333333,23,0.7666666666666667,0,0,1,0,0.0,3921,7273.0,1.5,0.0,0.7666666666666667,0,0,0
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,30,9,0.3,23,0.7666666666666667,0,0,1,0,0.0,33164,40938.0,1.5,0.0,0.7666666666666667,0,0,0

@@ -1,0 +1,4 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_agree_correct,both_agree_wrong,disagree_A_correct,disagree_B_correct,disagree_both_wrong,arbitration_rescue_possible,arbitration_rescue,arbitration_harm,both_agree_wrong_rate,arbitration_harm_rate,arbitration_rescue_rate
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,30,20,4,1,1,0,4,3,1,0.13333333333333333,0.03333333333333333,0.1
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,30,23,5,1,0,1,1,2,0,0.16666666666666666,0.0,0.06666666666666667
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,30,21,5,0,0,0,3,2,1,0.16666666666666666,0.03333333333333333,0.06666666666666667

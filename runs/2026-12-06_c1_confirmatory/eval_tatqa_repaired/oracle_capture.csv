@@ -1,0 +1,16 @@
+system,source_system,dataset,family,threshold_profile,evidence_regime,paired_instances,oracle_rescues,captured_rescues,oracle_capture,escalation_rate,realized_harms,validity_scope
+historical_confidence,cross_family_full_arbitration,tatqa,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,37,1,0.02702702702702703,0.010805500982318271,2,same_row_exhaustive_replay
+hard_rules_only,cross_family_full_arbitration,tatqa,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,37,25,0.6756756756756757,0.33988212180746563,15,same_row_exhaustive_replay
+always,cross_family_full_arbitration,tatqa,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,37,37,1.0,1.0,22,same_row_exhaustive_replay
+legacy_learned_only,cross_family_full_arbitration,tatqa,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,37,19,0.5135135135135135,0.2131630648330059,10,same_row_exhaustive_replay
+legacy_union,cross_family_full_arbitration,tatqa,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,37,25,0.6756756756756757,0.3664047151277014,15,same_row_exhaustive_replay
+historical_confidence,full_arbitration,tatqa,minimax,balanced,retrieved_bm25,1018,22,0,0.0,0.0068762278978389,1,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,tatqa,minimax,balanced,retrieved_bm25,1018,22,9,0.4090909090909091,0.09332023575638507,6,same_row_exhaustive_replay
+always,full_arbitration,tatqa,minimax,balanced,retrieved_bm25,1018,22,22,1.0,1.0,13,same_row_exhaustive_replay
+legacy_learned_only,full_arbitration,tatqa,minimax,balanced,retrieved_bm25,1018,22,3,0.13636363636363635,0.03143418467583497,1,same_row_exhaustive_replay
+legacy_union,full_arbitration,tatqa,minimax,balanced,retrieved_bm25,1018,22,9,0.4090909090909091,0.1031434184675835,6,same_row_exhaustive_replay
+historical_confidence,full_arbitration,tatqa,nemotron,balanced,retrieved_bm25,1018,20,1,0.05,0.012770137524557957,1,same_row_exhaustive_replay
+hard_rules_only,full_arbitration,tatqa,nemotron,balanced,retrieved_bm25,1018,20,12,0.6,0.137524557956778,5,same_row_exhaustive_replay
+always,full_arbitration,tatqa,nemotron,balanced,retrieved_bm25,1018,20,20,1.0,1.0,7,same_row_exhaustive_replay
+legacy_learned_only,full_arbitration,tatqa,nemotron,balanced,retrieved_bm25,1018,20,7,0.35,0.0481335952848723,3,same_row_exhaustive_replay
+legacy_union,full_arbitration,tatqa,nemotron,balanced,retrieved_bm25,1018,20,12,0.6,0.14243614931237722,5,same_row_exhaustive_replay

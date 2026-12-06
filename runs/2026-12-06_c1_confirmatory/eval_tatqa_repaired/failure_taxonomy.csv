@@ -1,0 +1,148 @@
+dataset,system,family,threshold_profile,evidence_regime,failure_bucket,n,rate
+tatqa,confab,minimax,balanced,retrieved_bm25,agreement-but-wrong,93,0.09135559921414538
+tatqa,confab,minimax,balanced,retrieved_bm25,arbitrator-induced harm,23,0.022593320235756387
+tatqa,confab,minimax,balanced,retrieved_bm25,operation mismatch,313,0.3074656188605108
+tatqa,confab,minimax,balanced,retrieved_bm25,other wrong,2,0.0019646365422396855
+tatqa,confab,minimax,balanced,retrieved_bm25,period mismatch,28,0.0275049115913556
+tatqa,confab,minimax,balanced,retrieved_bm25,retrieval miss,3,0.0029469548133595285
+tatqa,confab,minimax,balanced,retrieved_bm25,unit mismatch,23,0.022593320235756387
+tatqa,confab,minimax,balanced,retrieved_bm25,unsupported abstention,8,0.007858546168958742
+tatqa,confab,minimax,balanced,retrieved_bm25,unsupported final claim,4,0.003929273084479371
+tatqa,confab,nemotron,balanced,retrieved_bm25,agreement-but-wrong,110,0.10805500982318271
+tatqa,confab,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,12,0.011787819253438114
+tatqa,confab,nemotron,balanced,retrieved_bm25,operation mismatch,333,0.32711198428290766
+tatqa,confab,nemotron,balanced,retrieved_bm25,other wrong,6,0.005893909626719057
+tatqa,confab,nemotron,balanced,retrieved_bm25,period mismatch,43,0.04223968565815324
+tatqa,confab,nemotron,balanced,retrieved_bm25,retrieval miss,6,0.005893909626719057
+tatqa,confab,nemotron,balanced,retrieved_bm25,unit mismatch,21,0.0206286836935167
+tatqa,confab,nemotron,balanced,retrieved_bm25,unsupported abstention,5,0.004911591355599214
+tatqa,confab,nemotron,balanced,retrieved_bm25,unsupported final claim,11,0.010805500982318271
+tatqa,confab,nemotron,balanced,retrieved_bm25,unsupported operand,2,0.0019646365422396855
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,agreement-but-wrong,93,0.09135559921414538
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,arbitrator-induced harm,23,0.022593320235756387
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,operation mismatch,313,0.3074656188605108
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,other wrong,2,0.0019646365422396855
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,period mismatch,28,0.0275049115913556
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,retrieval miss,4,0.003929273084479371
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,unit mismatch,23,0.022593320235756387
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,unsupported abstention,9,0.008840864440078585
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,unsupported final claim,4,0.003929273084479371
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,agreement-but-wrong,110,0.10805500982318271
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,19,0.018664047151277015
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,operation mismatch,334,0.3280943025540275
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,other wrong,6,0.005893909626719057
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,period mismatch,43,0.04223968565815324
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,retrieval miss,6,0.005893909626719057
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,unit mismatch,22,0.021611001964636542
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,unsupported abstention,4,0.003929273084479371
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,unsupported final claim,9,0.008840864440078585
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,unsupported operand,2,0.0019646365422396855
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,agreement-but-wrong,62,0.060903732809430254
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,arbitrator-induced harm,53,0.05206286836935167
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,operation mismatch,336,0.3300589390962672
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,other wrong,7,0.0068762278978389
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,period mismatch,123,0.12082514734774066
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,retrieval miss,6,0.005893909626719057
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unit mismatch,52,0.05108055009823183
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported abstention,2,0.0019646365422396855
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported final claim,9,0.008840864440078585
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported operand,1,0.0009823182711198428
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,agreement-but-wrong,62,0.060903732809430254
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,arbitrator-induced harm,43,0.04223968565815324
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,operation mismatch,336,0.3300589390962672
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,other wrong,6,0.005893909626719057
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,period mismatch,123,0.12082514734774066
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,retrieval miss,7,0.0068762278978389
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unit mismatch,53,0.05206286836935167
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported abstention,6,0.005893909626719057
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported final claim,11,0.010805500982318271
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,unsupported operand,2,0.0019646365422396855
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,agreement-but-wrong,93,0.09135559921414538
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,arbitrator-induced harm,20,0.019646365422396856
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,operation mismatch,312,0.30648330058939094
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,other wrong,1,0.0009823182711198428
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,period mismatch,28,0.0275049115913556
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,retrieval miss,7,0.0068762278978389
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,unit mismatch,22,0.021611001964636542
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,unsupported abstention,9,0.008840864440078585
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,unsupported final claim,7,0.0068762278978389
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,unsupported operand,3,0.0029469548133595285
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,agreement-but-wrong,110,0.10805500982318271
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,12,0.011787819253438114
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,operation mismatch,333,0.32711198428290766
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,other wrong,6,0.005893909626719057
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,period mismatch,43,0.04223968565815324
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,retrieval miss,6,0.005893909626719057
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,unit mismatch,21,0.0206286836935167
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,unsupported abstention,6,0.005893909626719057
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,unsupported final claim,11,0.010805500982318271
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,unsupported operand,2,0.0019646365422396855
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,agreement-but-wrong,93,0.09135559921414538
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,arbitrator-induced harm,21,0.0206286836935167
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,operation mismatch,313,0.3074656188605108
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,other wrong,2,0.0019646365422396855
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,period mismatch,28,0.0275049115913556
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,retrieval miss,4,0.003929273084479371
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,unit mismatch,22,0.021611001964636542
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,unsupported abstention,6,0.005893909626719057
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,unsupported final claim,4,0.003929273084479371
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,agreement-but-wrong,110,0.10805500982318271
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,15,0.014734774066797643
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,operation mismatch,334,0.3280943025540275
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,other wrong,6,0.005893909626719057
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,period mismatch,44,0.043222003929273084
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,retrieval miss,5,0.004911591355599214
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,unit mismatch,22,0.021611001964636542
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,unsupported abstention,2,0.0019646365422396855
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,unsupported final claim,9,0.008840864440078585
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,unsupported operand,2,0.0019646365422396855
+tatqa,self_check,minimax,balanced,retrieved_bm25,arbitrator-induced harm,5,0.004911591355599214
+tatqa,self_check,minimax,balanced,retrieved_bm25,operation mismatch,302,0.2966601178781925
+tatqa,self_check,minimax,balanced,retrieved_bm25,other wrong,61,0.05992141453831041
+tatqa,self_check,minimax,balanced,retrieved_bm25,period mismatch,1,0.0009823182711198428
+tatqa,self_check,minimax,balanced,retrieved_bm25,retrieval miss,6,0.005893909626719057
+tatqa,self_check,minimax,balanced,retrieved_bm25,unit mismatch,5,0.004911591355599214
+tatqa,self_check,minimax,balanced,retrieved_bm25,unsupported abstention,11,0.010805500982318271
+tatqa,self_check,minimax,balanced,retrieved_bm25,unsupported final claim,6,0.005893909626719057
+tatqa,self_check,nemotron,balanced,retrieved_bm25,agreement-but-wrong,2,0.0019646365422396855
+tatqa,self_check,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,2,0.0019646365422396855
+tatqa,self_check,nemotron,balanced,retrieved_bm25,operation mismatch,319,0.31335952848722987
+tatqa,self_check,nemotron,balanced,retrieved_bm25,other wrong,65,0.06385068762278978
+tatqa,self_check,nemotron,balanced,retrieved_bm25,period mismatch,1,0.0009823182711198428
+tatqa,self_check,nemotron,balanced,retrieved_bm25,retrieval miss,12,0.011787819253438114
+tatqa,self_check,nemotron,balanced,retrieved_bm25,unit mismatch,4,0.003929273084479371
+tatqa,self_check,nemotron,balanced,retrieved_bm25,unsupported abstention,5,0.004911591355599214
+tatqa,self_check,nemotron,balanced,retrieved_bm25,unsupported final claim,16,0.015717092337917484
+tatqa,self_check,nemotron,balanced,retrieved_bm25,unsupported operand,3,0.0029469548133595285
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,agreement-but-wrong,104,0.10216110019646366
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,arbitrator-induced harm,11,0.010805500982318271
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,operation mismatch,303,0.29764243614931235
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,other wrong,1,0.0009823182711198428
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,period mismatch,1,0.0009823182711198428
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,retrieval miss,3,0.0029469548133595285
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,unit mismatch,6,0.005893909626719057
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,unsupported abstention,5,0.004911591355599214
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,unsupported final claim,3,0.0029469548133595285
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,agreement-but-wrong,90,0.08840864440078586
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,arbitrator-induced harm,27,0.026522593320235755
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,operation mismatch,318,0.31237721021611004
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,other wrong,12,0.011787819253438114
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,period mismatch,3,0.0029469548133595285
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,retrieval miss,7,0.0068762278978389
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,unit mismatch,5,0.004911591355599214
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,unsupported abstention,7,0.0068762278978389
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,unsupported final claim,16,0.015717092337917484
+tatqa,single_rag,minimax,balanced,retrieved_bm25,agreement-but-wrong,1018,1.0
+tatqa,single_rag,minimax,balanced,retrieved_bm25,operation mismatch,303,0.29764243614931235
+tatqa,single_rag,minimax,balanced,retrieved_bm25,retrieval miss,6,0.005893909626719057
+tatqa,single_rag,minimax,balanced,retrieved_bm25,unit mismatch,5,0.004911591355599214
+tatqa,single_rag,minimax,balanced,retrieved_bm25,unsupported abstention,7,0.0068762278978389
+tatqa,single_rag,minimax,balanced,retrieved_bm25,unsupported final claim,8,0.007858546168958742
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,agreement-but-wrong,1018,1.0
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,operation mismatch,319,0.31335952848722987
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,period mismatch,1,0.0009823182711198428
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,retrieval miss,11,0.010805500982318271
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,unit mismatch,5,0.004911591355599214
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,unsupported abstention,3,0.0029469548133595285
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,unsupported final claim,16,0.015717092337917484
+tatqa,single_rag,nemotron,balanced,retrieved_bm25,unsupported operand,3,0.0029469548133595285

@@ -1,0 +1,6 @@
+dataset,system,family,evidence_regime,n,ece,brier_score
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,retrieved_bm25,30,0.12766666666666646,0.14011
+finqa,full_arbitration,minimax,retrieved_bm25,30,0.14099999999999954,0.15503666666666663
+finqa,full_arbitration,nemotron,retrieved_bm25,30,0.1013333333333331,0.11647999999999997
+finqa,single_rag,minimax,retrieved_bm25,30,0.20333333333333314,0.21451999999999993
+finqa,single_rag,nemotron,retrieved_bm25,30,0.09433333333333299,0.1083233333333333

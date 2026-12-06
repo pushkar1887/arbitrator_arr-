@@ -1,0 +1,6 @@
+dataset,system,family,threshold_profile,evidence_regime,gate_policy,validity_scope,n,escalations,escalation_rate,correct,supported_accuracy,rescues,harms,total_available_rescues,total_available_harms,rescue_capture,arbitrator_tokens,arbitrator_latency_ms,kappa,net_utility,supported_accuracy_under_policy,rescue_count,harm_count,net_rescue
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,never,same_row_exhaustive_replay,30,0,0.0,10,0.3333333333333333,0,0,14,0,0.0,0,0.0,1.5,0.0,0.3333333333333333,0,0,0
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,always,same_row_exhaustive_replay,30,30,1.0,24,0.8,14,0,14,0,1.0,154676,2006819.0,1.5,14.0,0.8,14,0,14
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,historical_confidence,same_row_exhaustive_replay,30,0,0.0,10,0.3333333333333333,0,0,14,0,0.0,0,0.0,1.5,0.0,0.3333333333333333,0,0,0
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,numeric_only,same_row_exhaustive_replay,30,10,0.3333333333333333,17,0.5666666666666667,7,0,14,0,0.5,53550,758874.0,1.5,7.0,0.5666666666666667,7,0,7
+finqa,full_arbitration,w2s,balanced,retrieved_bm25,hard_rules_only,same_row_exhaustive_replay,30,14,0.4666666666666667,20,0.6666666666666666,10,0,14,0,0.7142857142857143,73560,1038236.0,1.5,10.0,0.6666666666666666,10,0,10

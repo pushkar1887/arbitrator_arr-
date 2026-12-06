@@ -1,0 +1,6 @@
+dataset,system,family,threshold_profile,evidence_regime,n_computed,formula_consistency_rate,deterministic_value_accuracy
+finqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,25,1.0,0.8
+finqa,full_arbitration,minimax,balanced,retrieved_bm25,26,1.0,0.8461538461538461
+finqa,full_arbitration,nemotron,balanced,retrieved_bm25,25,1.0,0.8
+finqa,single_rag,minimax,balanced,retrieved_bm25,27,1.0,0.7407407407407407
+finqa,single_rag,nemotron,balanced,retrieved_bm25,25,1.0,0.76

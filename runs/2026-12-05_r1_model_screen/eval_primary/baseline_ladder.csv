@@ -1,0 +1,6 @@
+dataset,family,evidence_regime,system,threshold_profile,n,supported_accuracy,evidence_supported_rate,answer_acceptance_rate,avg_total_tokens,p95_latency_s,escalation_rate
+finqa,minimax,retrieved_bm25,single_rag,balanced,30,0.7666666666666667,1.0,1.0,2757.1,53.301849999999945,0.0
+finqa,minimax,retrieved_bm25,full_arbitration,balanced,30,0.8333333333333334,1.0,1.0,8776.7,71.17219999999996,1.0
+finqa,nemotron,retrieved_bm25,single_rag,balanced,30,0.8666666666666667,1.0,1.0,3237.266666666667,7.477799999999997,0.0
+finqa,nemotron,retrieved_bm25,full_arbitration,balanced,30,0.8,0.9666666666666667,1.0,10244.233333333334,24.403949999999988,1.0
+finqa,nemotron+minimax|arb=nemotron,retrieved_bm25,cross_family_full_arbitration,balanced,30,0.8333333333333334,1.0,1.0,9671.7,33.87225,1.0

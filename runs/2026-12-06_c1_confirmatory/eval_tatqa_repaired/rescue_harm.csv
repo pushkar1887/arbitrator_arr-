@@ -1,0 +1,13 @@
+dataset,system,family,threshold_profile,evidence_regime,n,both_agree_correct,both_agree_wrong,disagree_A_correct,disagree_B_correct,disagree_both_wrong,arbitration_rescue_possible,arbitration_rescue,arbitration_harm,both_agree_wrong_rate,arbitration_harm_rate,arbitration_rescue_rate
+tatqa,confab,minimax,balanced,retrieved_bm25,1018,841,89,6,6,10,53,33,23,0.08742632612966601,0.022593320235756387,0.03241650294695481
+tatqa,confab,nemotron,balanced,retrieved_bm25,1018,843,107,7,17,16,40,30,12,0.10510805500982318,0.011787819253438114,0.029469548133595286
+tatqa,confidence_only_routing,minimax,balanced,retrieved_bm25,1018,841,89,6,6,10,53,30,23,0.08742632612966601,0.022593320235756387,0.029469548133595286
+tatqa,confidence_only_routing,nemotron,balanced,retrieved_bm25,1018,843,107,7,17,16,40,22,19,0.10510805500982318,0.018664047151277015,0.021611001964636542
+tatqa,cross_family_confab,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,719,59,37,40,19,123,72,53,0.05795677799607073,0.05206286836935167,0.07072691552062868
+tatqa,cross_family_full_arbitration,nemotron+minimax|arb=nemotron,balanced,retrieved_bm25,1018,719,59,37,40,19,123,84,43,0.05795677799607073,0.04223968565815324,0.0825147347740668
+tatqa,full_arbitration,minimax,balanced,retrieved_bm25,1018,841,89,6,6,10,53,42,20,0.08742632612966601,0.019646365422396856,0.0412573673870334
+tatqa,full_arbitration,nemotron,balanced,retrieved_bm25,1018,843,107,7,17,16,40,37,12,0.10510805500982318,0.011787819253438114,0.036345776031434185
+tatqa,random_budget_matched,minimax,balanced,retrieved_bm25,1018,841,89,6,6,10,53,37,21,0.08742632612966601,0.0206286836935167,0.036345776031434185
+tatqa,random_budget_matched,nemotron,balanced,retrieved_bm25,1018,843,107,7,17,16,40,30,15,0.10510805500982318,0.014734774066797643,0.029469548133595286
+tatqa,self_consistency_k5,minimax,balanced,retrieved_bm25,1018,873,99,3,7,10,21,14,11,0.09724950884086445,0.010805500982318271,0.0137524557956778
+tatqa,self_consistency_k5,nemotron,balanced,retrieved_bm25,1018,778,87,18,27,28,81,64,27,0.08546168958742632,0.026522593320235755,0.06286836935166994

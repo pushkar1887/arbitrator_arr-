@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-12-05T13:44:15Z",
+  "command": "scripts/run_confab_experiment.py --config configs/r1_v1_1_config.json --input D:/emnlp_indus/runs/2026-12-05_r1_model_screen/input_used30.jsonl --threshold_profile balanced --evidence_regime retrieved_bm25 --retriever_top_k 8 --protocol_version r1_v1_1_screen --split dev --allow_used_items --api_key_file C:/Users/PUSHKAR/.secrets/confab/nvidia_keys.txt --key_rpm 600 --workers 12 --out D:/emnlp_indus/runs/2026-12-05_r1_model_screen/screen_ultra.jsonl --systems single_rag --families ultra --cross_arbitrator_family ultra",
+  "mock": false,
+  "models": {
+    "nemotron": {
+      "answerer_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "arbitrator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    "minimax": {
+      "answerer_model": "minimaxai/minimax-m3.1-flash",
+      "arbitrator_model": "minimaxai/minimax-m3.1-flash"
+    },
+    "w2s": {
+      "answerer_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "arbitrator_model": "nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    "ultra": {
+      "answerer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "arbitrator_model": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "model_version_note": "NIM model ids carry no version; the run date pins the served version",
+  "decoding": {
+    "answerer": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    },
+    "arbitrator": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1536
+    },
+    "self_check": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    },
+    "self_consistency": {
+      "temperature": 0.7,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    }
+  },
+  "systems": [
+    "single_rag"
+  ],
+  "families": [
+    "ultra"
+  ],
+  "evidence_regime": "retrieved_bm25",
+  "protocol_version": "r1_v1_1_screen",
+  "split": "dev",
+  "config_file": "configs/r1_v1_1_config.json",
+  "config_sha256": "3ea4743414952623fd0493e89c5f6fc7cbabd1de859018e09d8316626c2b3af3",
+  "config_hash_effective": "0214fe51a2080a12",
+  "gate_file_sha256": "d4e7b6d7f41f34bdfbda34f08b9d2350f47169940d710f469d54f1a32fcc6e9c",
+  "input_file": "D:/emnlp_indus/runs/2026-12-05_r1_model_screen/input_used30.jsonl",
+  "input_sha256": "e4cbc1433d239d69ecd4b744c37d2cdac904add4792494f7edf957af0bd9ef26",
+  "n_items": 30,
+  "item_list_sha256": "7a3caf9de595e9f30eb2182680960c967e10612c87a7b768a38dfe3e26a39d83",
+  "exclusion_list": null,
+  "exclusion_list_sha256": null,
+  "git_commit": "cefc89fce3f80734c7a47a3e245a72b7180d368e",
+  "git_dirty": true,
+  "python": "3.10.9"
+}

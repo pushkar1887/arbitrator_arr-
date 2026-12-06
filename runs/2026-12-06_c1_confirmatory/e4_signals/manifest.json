@@ -1,0 +1,26 @@
+{
+  "analysis": "e4",
+  "command": "scripts/analyze_target_fragility.py --stage_a_dir D:/emnlp_indus/runs/2026-12-06_c1_confirmatory --analysis e4 --out_dir D:/emnlp_indus/runs/2026-12-06_c1_confirmatory/e4_signals --n_boot 2000 --n_sim 2000 --seed 13",
+  "api_calls": 0,
+  "status": "exploratory (Stage A rows were inspected during the redesign)",
+  "python": "3.10.9",
+  "seed": 13,
+  "n_boot": 2000,
+  "n_sim": 2000,
+  "git_commit": "616137fc486cbf4198dcf0dfdee376c112dc9b28",
+  "git_dirty": false,
+  "inputs": {
+    "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\counterfactual\\counterfactual_eval.csv": "ee7fcaf870ce4d71d856b2d52c035fdf654164e55078302bb10db6b0950dc1a7",
+    "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\eval_finqa_repaired\\rescored_results.jsonl": "f6fc976a5a1be645ca9e13b459d73bf276fed491977ba1e3cd6636b284eee5bd",
+    "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\eval_tatqa_repaired\\rescored_results.jsonl": "4416032577378bd9453e3846fb937f7fab55f1e92e145d40496c47b32dfcc550",
+    "D:\\emnlp_indus\\confab\\confab_26\\configs\\gate_v7_frozen.json": "d4e7b6d7f41f34bdfbda34f08b9d2350f47169940d710f469d54f1a32fcc6e9c"
+  },
+  "code": {
+    "scripts/analyze_target_fragility.py": "9d20d735e170c24977a1a3cf3ebe123ce8c9187a19cf6c32be8d3a3580623deb",
+    "confab/targets.py": "6a46bac12d6e165114809aab0d29a491f0847702a69ad361d6db47cf7a210e9c",
+    "confab/fragility.py": "e3c24a7ef4c778fe07b59bde10661e4b2e27fd6998e8964c9e2d0ecb9574c0cf",
+    "confab/evaluators.py": "7e11d22ecb7b5798d5e55496f7cbdec486f45e9edcac1bec9b8bc2ea67e9f55e",
+    "confab/counterfactuals.py": "61ea9fff04b9a31b23d36a8079007f2792916deb80ee9ffd8880b999d6970f33",
+    "confab/significance.py": "9793dc2661bf2643cf0bdf66960aed031eb749cd2095a8cf50fe3dcdd50afbe1"
+  }
+}

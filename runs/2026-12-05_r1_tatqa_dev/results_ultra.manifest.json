@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-12-05T13:54:28Z",
+  "command": "scripts/run_confab_experiment.py --config configs/r1_v1_1_config.json --input D:/emnlp_indus/data/derived/tatqa_dev_numeric.jsonl --threshold_profile balanced --evidence_regime retrieved_bm25 --retriever_top_k 8 --protocol_version r1_v1_1 --split dev --exclusion_list D:/emnlp_indus/data/derived/used_item_ids.csv --api_key_file C:/Users/PUSHKAR/.secrets/confab/nvidia_keys.txt --key_rpm 600 --resume --out D:/emnlp_indus/runs/2026-12-05_r1_tatqa_dev/results_ultra.jsonl --systems single_rag --families ultra --cross_arbitrator_family ultra --workers 12",
+  "mock": false,
+  "models": {
+    "nemotron": {
+      "answerer_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "arbitrator_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    "minimax": {
+      "answerer_model": "minimaxai/minimax-m3.1-flash",
+      "arbitrator_model": "minimaxai/minimax-m3.1-flash"
+    },
+    "w2s": {
+      "answerer_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "arbitrator_model": "nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    "ultra": {
+      "answerer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "arbitrator_model": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "model_version_note": "NIM model ids carry no version; the run date pins the served version",
+  "decoding": {
+    "answerer": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    },
+    "arbitrator": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1536
+    },
+    "self_check": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    },
+    "self_consistency": {
+      "temperature": 0.7,
+      "top_p": 1.0,
+      "max_tokens": 1024
+    }
+  },
+  "systems": [
+    "single_rag"
+  ],
+  "families": [
+    "ultra"
+  ],
+  "evidence_regime": "retrieved_bm25",
+  "protocol_version": "r1_v1_1",
+  "split": "dev",
+  "config_file": "configs/r1_v1_1_config.json",
+  "config_sha256": "3ea4743414952623fd0493e89c5f6fc7cbabd1de859018e09d8316626c2b3af3",
+  "config_hash_effective": "f7e259594258fe00",
+  "gate_file_sha256": "d4e7b6d7f41f34bdfbda34f08b9d2350f47169940d710f469d54f1a32fcc6e9c",
+  "input_file": "D:/emnlp_indus/data/derived/tatqa_dev_numeric.jsonl",
+  "input_sha256": "b0817dec866970de961324bab321ece325ff11cc97ce41e6c27fa7b1eaf4f836",
+  "n_items": 1018,
+  "item_list_sha256": "e3900ad68654537b46cd2aec5d5fd6014af3990d9ca5c146a3f18009ea076255",
+  "exclusion_list": "D:/emnlp_indus/data/derived/used_item_ids.csv",
+  "exclusion_list_sha256": "88a4ab4830dd671b6c7a570dd4b3d96044b3bc0d37ed9cbefa26d6bc41d38ab4",
+  "git_commit": "6fb53d7bd55da772060905c1ae1de6f3fc9e549c",
+  "git_dirty": false,
+  "python": "3.10.9"
+}

@@ -1,0 +1,499 @@
+{
+  "H1": {
+    "test": "rescue-set Jaccard, value-only vs supported, tie->A",
+    "per_arm": {
+      "finqa/minimax": 0.844,
+      "finqa/nemotron": 0.826,
+      "tatqa/minimax": 0.773,
+      "tatqa/nemotron": 0.9
+    },
+    "arms_below_0.8": [
+      "tatqa/minimax"
+    ],
+    "holds": false
+  },
+  "H2": {
+    "test": "rescue-set Jaccard, tie->A vs tie->B, supported grader",
+    "per_arm": {
+      "finqa/minimax": 0.45,
+      "finqa/nemotron": 0.375,
+      "tatqa/minimax": 0.361,
+      "tatqa/nemotron": 0.423
+    },
+    "arms_below_0.8": [
+      "finqa/minimax",
+      "finqa/nemotron",
+      "tatqa/minimax",
+      "tatqa/nemotron"
+    ],
+    "holds": true
+  },
+  "H4": {
+    "test": "value/tieA minus supported/tieA, Holm over the 24 registered cells",
+    "cells": [
+      {
+        "arm": "tatqa/nemotron",
+        "comparison": "c6_arbitration_vs_best_single",
+        "difference": -0.688,
+        "ci_low": -1.193,
+        "ci_high": -0.103,
+        "p": 0.012,
+        "holm24_p": 0.288,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/nemotron",
+        "comparison": "c6_arbitration_vs_best_single",
+        "difference": -0.864,
+        "ci_low": -1.436,
+        "ci_high": -0.168,
+        "p": 0.019,
+        "holm24_p": 0.437,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/minimax",
+        "comparison": "c6_arbitration_vs_best_single",
+        "difference": -0.604,
+        "ci_low": -1.027,
+        "ci_high": -0.09,
+        "p": 0.021,
+        "holm24_p": 0.462,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/nemotron",
+        "comparison": "c1_hard_rules_vs_learned_gate",
+        "difference": 0.345,
+        "ci_low": 0.082,
+        "ci_high": 0.708,
+        "p": 0.037,
+        "holm24_p": 0.777,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/minimax",
+        "comparison": "c1_hard_rules_vs_learned_gate",
+        "difference": 0.086,
+        "ci_low": 0.0,
+        "ci_high": 0.274,
+        "p": 0.753,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/minimax",
+        "comparison": "c2_conflict_vs_confidence",
+        "difference": 0.022,
+        "ci_low": -0.05,
+        "ci_high": 0.1,
+        "p": 0.537,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/minimax",
+        "comparison": "c3_evidence_overlap_vs_confidence",
+        "difference": 0.023,
+        "ci_low": -0.026,
+        "ci_high": 0.082,
+        "p": 0.391,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/minimax",
+        "comparison": "c4_srr_vs_confab_gate",
+        "difference": 0.086,
+        "ci_low": -0.177,
+        "ci_high": 0.262,
+        "p": 1.0,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/minimax",
+        "comparison": "c5_confab_gate_vs_random",
+        "difference": 0.075,
+        "ci_low": 0.0,
+        "ci_high": 0.17,
+        "p": 0.128,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/nemotron",
+        "comparison": "c2_conflict_vs_confidence",
+        "difference": -0.011,
+        "ci_low": -0.057,
+        "ci_high": 0.032,
+        "p": 0.612,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/nemotron",
+        "comparison": "c3_evidence_overlap_vs_confidence",
+        "difference": 0.0,
+        "ci_low": -0.053,
+        "ci_high": 0.052,
+        "p": 1.0,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/nemotron",
+        "comparison": "c4_srr_vs_confab_gate",
+        "difference": -0.259,
+        "ci_low": -0.778,
+        "ci_high": 0.248,
+        "p": 0.401,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "finqa/nemotron",
+        "comparison": "c5_confab_gate_vs_random",
+        "difference": 0.259,
+        "ci_low": 0.0,
+        "ci_high": 0.592,
+        "p": 0.056,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/minimax",
+        "comparison": "c1_hard_rules_vs_learned_gate",
+        "difference": 0.098,
+        "ci_low": 0.0,
+        "ci_high": 0.302,
+        "p": 0.742,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/minimax",
+        "comparison": "c2_conflict_vs_confidence",
+        "difference": 0.067,
+        "ci_low": -0.017,
+        "ci_high": 0.181,
+        "p": 0.176,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/minimax",
+        "comparison": "c3_evidence_overlap_vs_confidence",
+        "difference": -0.035,
+        "ci_low": -0.152,
+        "ci_high": 0.04,
+        "p": 0.592,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/minimax",
+        "comparison": "c4_srr_vs_confab_gate",
+        "difference": 0.098,
+        "ci_low": -0.306,
+        "ci_high": 0.407,
+        "p": 0.921,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/minimax",
+        "comparison": "c5_confab_gate_vs_random",
+        "difference": 0.03,
+        "ci_low": -0.327,
+        "ci_high": 0.384,
+        "p": 0.846,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/minimax",
+        "comparison": "c6_arbitration_vs_best_single",
+        "difference": -0.589,
+        "ci_low": -1.212,
+        "ci_high": 0.0,
+        "p": 0.084,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/nemotron",
+        "comparison": "c1_hard_rules_vs_learned_gate",
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/nemotron",
+        "comparison": "c2_conflict_vs_confidence",
+        "difference": 0.003,
+        "ci_low": -0.042,
+        "ci_high": 0.055,
+        "p": 1.0,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/nemotron",
+        "comparison": "c3_evidence_overlap_vs_confidence",
+        "difference": -0.014,
+        "ci_low": -0.043,
+        "ci_high": 0.0,
+        "p": 0.264,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/nemotron",
+        "comparison": "c4_srr_vs_confab_gate",
+        "difference": -0.098,
+        "ci_low": -0.48,
+        "ci_high": 0.0,
+        "p": 0.583,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      },
+      {
+        "arm": "tatqa/nemotron",
+        "comparison": "c5_confab_gate_vs_random",
+        "difference": -0.154,
+        "ci_low": -0.415,
+        "ci_high": 0.028,
+        "p": 0.265,
+        "holm24_p": 1.0,
+        "holm24_reject": false
+      }
+    ],
+    "smallest_holm24_p": 0.288,
+    "n_rejected": 0,
+    "holds": false
+  },
+  "H6": {
+    "test": "calc_first vs frozen S8b, supported grader, exact McNemar pooled over 4 arms",
+    "per_arm": {
+      "finqa/minimax": [
+        16,
+        0
+      ],
+      "finqa/nemotron": [
+        7,
+        1
+      ],
+      "tatqa/minimax": [
+        8,
+        1
+      ],
+      "tatqa/nemotron": [
+        3,
+        1
+      ]
+    },
+    "wrong_to_right": 34,
+    "right_to_wrong": 3,
+    "p": 1.233129296451807e-07,
+    "holds": true
+  },
+  "P4": {
+    "check": "Prop. 2 bounds contain tie->A, tie->B and random counts",
+    "violations": [],
+    "passes": true
+  },
+  "decision": "NO-GO",
+  "rule": "GO if H2 holds together with H1 or H4 (section 6.3); H6 reported, outside the rule",
+  "inputs": {
+    "e1": "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\e1_policy_bounds",
+    "e2": "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\e2_definitions",
+    "e4b": "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\e4b_target_differences",
+    "e5": "D:\\emnlp_indus\\runs\\2026-12-06_c1_confirmatory\\e5_selectors"
+  },
+  "descriptives_e1": [
+    {
+      "arm": "finqa/cross",
+      "grader": "supported",
+      "n": 1158,
+      "split": 134,
+      "tie_rows": 73,
+      "policy_sensitive_items": 8,
+      "rescue_frozen": 34,
+      "rescue_tieB": 33,
+      "harm_frozen": 27,
+      "harm_tieB": 28,
+      "rescue_lo": 30,
+      "rescue_hi": 37,
+      "sign_identified": true
+    },
+    {
+      "arm": "finqa/cross",
+      "grader": "value",
+      "n": 1158,
+      "split": 122,
+      "tie_rows": 73,
+      "policy_sensitive_items": 8,
+      "rescue_frozen": 35,
+      "rescue_tieB": 35,
+      "harm_frozen": 27,
+      "harm_tieB": 29,
+      "rescue_lo": 32,
+      "rescue_hi": 38,
+      "sign_identified": true
+    },
+    {
+      "arm": "finqa/minimax",
+      "grader": "supported",
+      "n": 1158,
+      "split": 57,
+      "tie_rows": 827,
+      "policy_sensitive_items": 28,
+      "rescue_frozen": 31,
+      "rescue_tieB": 27,
+      "harm_frozen": 7,
+      "harm_tieB": 9,
+      "rescue_lo": 18,
+      "rescue_hi": 40,
+      "sign_identified": true
+    },
+    {
+      "arm": "finqa/minimax",
+      "grader": "value",
+      "n": 1158,
+      "split": 51,
+      "tie_rows": 827,
+      "policy_sensitive_items": 24,
+      "rescue_frozen": 28,
+      "rescue_tieB": 23,
+      "harm_frozen": 8,
+      "harm_tieB": 11,
+      "rescue_lo": 17,
+      "rescue_hi": 34,
+      "sign_identified": true
+    },
+    {
+      "arm": "finqa/nemotron",
+      "grader": "supported",
+      "n": 1158,
+      "split": 57,
+      "tie_rows": 926,
+      "policy_sensitive_items": 28,
+      "rescue_frozen": 21,
+      "rescue_tieB": 23,
+      "harm_frozen": 15,
+      "harm_tieB": 15,
+      "rescue_lo": 12,
+      "rescue_hi": 32,
+      "sign_identified": false
+    },
+    {
+      "arm": "finqa/nemotron",
+      "grader": "value",
+      "n": 1158,
+      "split": 51,
+      "tie_rows": 926,
+      "policy_sensitive_items": 25,
+      "rescue_frozen": 21,
+      "rescue_tieB": 19,
+      "harm_frozen": 15,
+      "harm_tieB": 16,
+      "rescue_lo": 12,
+      "rescue_hi": 28,
+      "sign_identified": false
+    },
+    {
+      "arm": "tatqa/cross",
+      "grader": "supported",
+      "n": 1018,
+      "split": 123,
+      "tie_rows": 75,
+      "policy_sensitive_items": 6,
+      "rescue_frozen": 37,
+      "rescue_tieB": 37,
+      "harm_frozen": 22,
+      "harm_tieB": 22,
+      "rescue_lo": 35,
+      "rescue_hi": 39,
+      "sign_identified": true
+    },
+    {
+      "arm": "tatqa/cross",
+      "grader": "value",
+      "n": 1018,
+      "split": 117,
+      "tie_rows": 75,
+      "policy_sensitive_items": 6,
+      "rescue_frozen": 34,
+      "rescue_tieB": 34,
+      "harm_frozen": 19,
+      "harm_tieB": 19,
+      "rescue_lo": 32,
+      "rescue_hi": 36,
+      "sign_identified": true
+    },
+    {
+      "arm": "tatqa/minimax",
+      "grader": "supported",
+      "n": 1018,
+      "split": 53,
+      "tie_rows": 786,
+      "policy_sensitive_items": 31,
+      "rescue_frozen": 22,
+      "rescue_tieB": 27,
+      "harm_frozen": 13,
+      "harm_tieB": 9,
+      "rescue_lo": 13,
+      "rescue_hi": 36,
+      "sign_identified": false
+    },
+    {
+      "arm": "tatqa/minimax",
+      "grader": "value",
+      "n": 1018,
+      "split": 48,
+      "tie_rows": 786,
+      "policy_sensitive_items": 28,
+      "rescue_frozen": 17,
+      "rescue_tieB": 23,
+      "harm_frozen": 11,
+      "harm_tieB": 7,
+      "rescue_lo": 10,
+      "rescue_hi": 30,
+      "sign_identified": false
+    },
+    {
+      "arm": "tatqa/nemotron",
+      "grader": "supported",
+      "n": 1018,
+      "split": 40,
+      "tie_rows": 862,
+      "policy_sensitive_items": 22,
+      "rescue_frozen": 20,
+      "rescue_tieB": 17,
+      "harm_frozen": 7,
+      "harm_tieB": 10,
+      "rescue_lo": 11,
+      "rescue_hi": 26,
+      "sign_identified": false
+    },
+    {
+      "arm": "tatqa/nemotron",
+      "grader": "value",
+      "n": 1018,
+      "split": 37,
+      "tie_rows": 862,
+      "policy_sensitive_items": 19,
+      "rescue_frozen": 18,
+      "rescue_tieB": 14,
+      "harm_frozen": 8,
+      "harm_tieB": 11,
+      "rescue_lo": 10,
+      "rescue_hi": 22,
+      "sign_identified": false
+    }
+  ]
+}

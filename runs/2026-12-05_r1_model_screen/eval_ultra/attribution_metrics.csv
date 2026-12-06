@@ -1,0 +1,2 @@
+dataset,system,family,threshold_profile,evidence_regime,n,citation_precision,citation_recall,source_quote_valid_rate,unsupported_correct_rate,supported_correct_rate
+finqa,single_rag,ultra,balanced,retrieved_bm25,30,0.8166666666666667,1.0,0.94,0.0,0.8

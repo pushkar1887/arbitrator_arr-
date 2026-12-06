@@ -1,0 +1,3 @@
+dataset,family,threshold_profile,evidence_regime,confab_accuracy,confab_avg_total_tokens,full_arbitration_accuracy,quality_gap_vs_full_arbitration,token_savings_vs_full_arbitration
+tatqa,minimax,balanced,retrieved_bm25,0.8831041257367387,4640.570726915521,0.8899803536345776,0.006876227897838927,0.34778633141796833
+tatqa,nemotron,balanced,retrieved_bm25,0.869351669941061,5096.660117878193,0.8752455795677799,0.005893909626718985,0.32962874528786523

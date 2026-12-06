@@ -1,0 +1,13 @@
+arm,grader,rescues_lost,rescues_gained,harms_lost,harms_gained
+finqa/cross,supported_no_fallback,0,0,0,0
+finqa/cross,supported_strict,2,3,3,3
+finqa/minimax,supported_no_fallback,0,0,0,0
+finqa/minimax,supported_strict,0,1,0,2
+finqa/nemotron,supported_no_fallback,0,0,0,0
+finqa/nemotron,supported_strict,2,4,3,2
+tatqa/cross,supported_no_fallback,0,0,0,0
+tatqa/cross,supported_strict,2,2,2,1
+tatqa/minimax,supported_no_fallback,0,0,0,0
+tatqa/minimax,supported_strict,1,2,0,2
+tatqa/nemotron,supported_no_fallback,0,0,0,0
+tatqa/nemotron,supported_strict,0,2,0,2
