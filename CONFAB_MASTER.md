@@ -1374,7 +1374,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 |---|---|---|---|---|---|
 | Always-arbitrate minus one persona | **+2.0** [+1.1, +2.9] | **+1.5** [+0.5, +2.5] | +0.6 [−0.6, +1.7] | **+1.9** [+0.9, +2.9] | arbitration helps, in 3 of 4 arms |
 | CONFAB minus one persona | +0.8 [+0.1, +1.5] | +0.9 [−0.1, +1.9] | −0.1 [−1.0, +0.8] | +1.3 [+0.5, +2.2] | small gain; none survives Holm |
-| Always-arbitrate minus CONFAB | +1.2 [+0.4, +2.0] | +0.6 [−0.2, +1.5] | +0.7 [−0.4, +1.7] | +0.6 [−0.1, +1.4] | CONFAB gives up 0.6–1.2 points for 25–30% fewer tokens; none survives Holm |
+| Always-arbitrate minus CONFAB | +1.2 [+0.4, +2.0] | +0.6 [−0.2, +1.5] | +0.7 [−0.4, +1.7] | +0.6 [−0.1, +1.4] | CONFAB gives up 0.6–1.2 points for 28–35% fewer tokens; none survives Holm |
 | Random routing minus CONFAB (random gets more budget) | −0.2 [−1.0, +0.7] | −0.3 [−1.1, +0.5] | +0.4 [−0.6, +1.4] | 0.0 [−0.7, +0.8] | no difference, even though random arbitrates more often (B4 matches the budget exactly) |
 | `ultra` alone minus CONFAB | +0.2 [−2.0, +2.3] | +1.9 [−0.1, +3.9] | +1.2 [−1.0, +3.3] | +2.6 [+0.5, +4.8] | one strong call is at least as good; none survives Holm |
 | Self-consistency k = 5 minus CONFAB | +0.4 [−1.2, +1.8] | −1.0 [−2.6, +0.6] | +0.2 [−1.1, +1.5] | −0.3 [−1.8, +1.2] | no gain for 5 calls |
@@ -1385,7 +1385,7 @@ Bold = survives Holm. Intervals are 95% cluster bootstrap.
 
 **What B3 says, in plain words:**
 1. Arbitration itself works: always arbitrating beats one persona by 1.5–2.0 points in 3 of 4 arms, and these differences are real (they survive Holm).
-2. CONFAB keeps roughly half of that gain. Its gain over one persona (−0.1 to +1.3) and its loss against always-arbitrate (0.6–1.2) are both too small to be certain after Holm.
+2. CONFAB keeps about half of that gain in 3 of 4 arms (39–68%), and none of it on TAT-QA/MiniMax. Its gain over one persona (−0.1 to +1.3) and its loss against always-arbitrate (0.6–1.2) are both too small to be certain after Holm.
 3. CONFAB's gate is not better than random routing, even with random given more arbitrations. B4 tests this at exactly the same budget.
 4. A single call to the strongest model (`ultra`) is at least as accurate as CONFAB, and never significantly worse than any ensemble.
 5. Self-consistency with 5 samples buys nothing here.
