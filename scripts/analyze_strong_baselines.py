@@ -192,7 +192,7 @@ def step_b2(data, args) -> dict:
             out["mean_tokens"] = round(sum(recs[i]["tokens"] for i in ids) / len(ids), 1)
             out["mean_latency_s"] = round(sum(recs[i]["latency"] for i in ids) / len(ids), 2)
             out["escalation_rate"] = round(sum(recs[i]["escalated"] for i in ids) / len(ids), 4)
-            ref = summary_ref.get((slot, label))
+            ref = summary_ref.get((label, slot))
             if ref is None or abs(ref * (100 if ref <= 1 else 1) - 100 * sum(
                     as01(recs[i]["supported"]) for i in ids) / len(ids)) > 1e-6:
                 raise SystemExit(f"{ds} {label}/{slot}: supported accuracy does not match the evaluator ({ref})")
