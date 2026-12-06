@@ -65,7 +65,7 @@ GROUPS = [
     ("B9", "November and December 2026", "Current.",
      ["literature/limitations_sections_2026-11-28.md", "literature/*.md",
       "runs/2026-11-29_e0_target_fragility/report.md", "runs/2026-11-*/report.md",
-      "runs/2026-12-*/report.md"]),
+      "runs/2026-12-*/report.md", "runs/2026-12-*/*/report.md", "runs/2026-12-*/counterfactual/g1_report.md"]),
     ("B10", "Agent instruction files (superseded 2026-11-29)",
      "Superseded: the agent rules now live in CONFAB_MASTER.md section 0. Kept for history.",
      ["archive/docs/2026-11-29_agent_files/*.md"]),
