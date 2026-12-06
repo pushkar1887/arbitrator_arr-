@@ -1333,11 +1333,40 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 | Step | What | Why | Output | Time | Done |
 |---|---|---|---|---|---|
 | B1 | Fix D23; score the `w2s` and `ultra` runs with the same evaluator | every system must be scored the same way, and `s8b_logprob` must see real log-probabilities | `runs/2026-12-06_strong_baselines/eval_*` | 45 min | [x] Dec 6 |
-| B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [ ] |
+| B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [x] Dec 6 |
 | B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [ ] |
 | B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [ ] |
 | B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [ ] |
 | B6 | Write-up | plain summary here, Log entry, paper paragraph | this section | 30 min | [ ] |
+
+**Results so far** (all exploratory):
+
+**B2. Accuracy and cost** (`runs/2026-12-06_strong_baselines/b2_accuracy_cost/accuracy_cost.csv`). Accuracy is % correct under the primary grader. Where a system runs with both families, the cell shows MiniMax / Nemotron.
+
+| System | FinQA (1,158) | TAT-QA (1,018) | Calls per item | Tokens per item (FinQA) |
+|---|---|---|---|---|
+| `single_rag` (one persona) | 75.3 / 73.5 | 88.4 / 85.7 | 1 | 2.8k / 3.1k |
+| `self_check` | 75.8 / 73.7 | 89.2 / 87.3 | 2 | 5.4k / 5.9k |
+| `self_consistency_k5` | 76.4 / 73.4 | 88.5 / 86.6 | 5 | 14.6k / 16.0k |
+| `confidence_only_routing` | 75.1 / 74.3 | 88.0 / 86.2 | 2.0 | 5.7k / 6.4k |
+| `random_budget_matched` (not matched; see B1) | 75.9 / 74.1 | 88.7 / 86.9 | 2.3–2.4 | 6.9k / 7.4k |
+| **`confab`** (the gate) | **76.1 / 74.4** | **88.3 / 86.9** | 2.1–2.3 | 6.5k / 7.2k |
+| `full_arbitration` (always arbitrate) | 77.3 / 75.0 | 89.0 / 87.5 | 3 | 9.2k / 10.0k |
+| `ultra` (Ultra-550B alone) | 76.3 | **89.5** | 1 (large) | 4.4k |
+| `cross_family_confab` | 76.9 | 87.3 | 2.4–2.5 | 8.1k |
+| `cross_family_full_arbitration` | 77.0 | 88.5 | 3 | 9.8k |
+| `w2s_single_rag` (Lightning-30B alone) | 33.6 | 57.5 | 1 (small) | 4.3k |
+| `w2s_full_arbitration` (Lightning personas, Ultra arbitrator) | 73.8 | 88.0 | 3 | 14.2k |
+
+- A single system's 95% interval is about ±2.8 points on FinQA and ±2.4 on TAT-QA. Most strong systems sit within 2–4 points of each other, so this table alone cannot rank them. B3 does the paired tests.
+- Check: every accuracy equals the evaluator's own `summary.csv` (the script stops otherwise). No judgment is missing.
+- Latency is **not** used as a cost. In system-major order, `single_rag` reused cached persona calls (it shows 0.2–0.8 s), and the logged times include key-pool waits. Calls and tokens are logical counts and are valid.
+
+**What B2 says, in plain words:**
+1. The strongest single model (`ultra`, one call) is as accurate as CONFAB and as always-arbitrate on FinQA, and the most accurate system on TAT-QA.
+2. MiniMax personas beat Nemotron personas in every system on both datasets.
+3. Arbitration helps most when the personas are weak: Lightning alone scores 34% (FinQA) and 58% (TAT-QA); an Ultra arbitrator over Lightning personas lifts this to 74% and 88%. It still does not beat Ultra alone, at three times the calls.
+4. CONFAB sits between one persona and always-arbitrate, as designed. Whether its gain over one persona is real is B3's question.
 
 **How to read the results** (decided before computing them):
 - "Better" means a paired accuracy difference whose 95% interval excludes 0 and which survives Holm within its dataset.
@@ -1569,6 +1598,13 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-06-04 · Stage 4b, step B2: accuracy and cost of every system  [run]
+- **What:** one table with accuracy (supported and value-only graders, 95% cluster-bootstrap intervals), calls, tokens and arbitration rate for all 19 systems per dataset.
+- **Where:** `runs/2026-12-06_strong_baselines/b2_accuracy_cost/` (`accuracy_cost.csv`, `summary.json`, `manifest.json`); script commit e6195fa (cross-check key order fixed before the run was kept).
+- **How:** `scripts/analyze_strong_baselines.py --step b2`; C1 grader; clusters = filing (FinQA) and table (TAT-QA); 2,000 resamples, seed 13.
+- **Result:** the table in section 9.6b. Most strong systems are within 2–4 points of each other. `ultra` alone matches CONFAB and always-arbitrate on FinQA (76.3 vs 76.1 / 74.4 and 77.3 / 75.0) and leads TAT-QA (89.5). Weak → strong arbitration lifts Lightning from 33.6% to 73.8% (FinQA).
+- **Meaning:** the paper's cost-accuracy comparison must include a strong single model. Rankings wait for B3.
 
 ### L-2026-12-06-03 · Stage 4b, step B1: inputs ready, `s8b_logprob` bug fixed  [fix, run]
 - **What:** two jobs before any strong-baseline number. (1) Fix D23, so `s8b_logprob` sees real log-probabilities. (2) Score the `w2s` and `ultra` runs exactly like the primary runs.
