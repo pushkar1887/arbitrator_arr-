@@ -1335,7 +1335,7 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 | B1 | Fix D23; score the `w2s` and `ultra` runs with the same evaluator | every system must be scored the same way, and `s8b_logprob` must see real log-probabilities | `runs/2026-12-06_strong_baselines/eval_*` | 45 min | [x] Dec 6 |
 | B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [x] Dec 6 |
 | B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [x] Dec 6 |
-| B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [ ] |
+| B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [x] Dec 6 |
 | B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [ ] |
 | B6 | Write-up | plain summary here, Log entry, paper paragraph | this section | 30 min | [ ] |
 
@@ -1390,6 +1390,25 @@ Bold = survives Holm. Intervals are 95% cluster bootstrap.
 4. A single call to the strongest model (`ultra`) is at least as accurate as CONFAB, and never significantly worse than any ensemble.
 5. Self-consistency with 5 samples buys nothing here.
 6. Mixing model families helps: cross-family arbitration beats Nemotron-only arbitration by 2.1 points on FinQA.
+
+**B4. Cascades at CONFAB's budget** (`runs/2026-12-06_strong_baselines/b4_cascades/cascades.csv`). Each cascade answers with persona A and arbitrates on exactly as many items as CONFAB did in that arm, choosing the items where its signal is lowest. "Random" is the exact expected accuracy of random choice at that budget (no simulation: both outcomes of every item are logged). "Perfect trigger" picks the items where arbitration helps; it is an upper bound, not a method.
+
+| Arm (CONFAB's arbitration rate) | CONFAB | Low confidence | Low log-probability | Low 5-sample agreement | Random | Perfect trigger |
+|---|---|---|---|---|---|---|
+| FinQA MiniMax (21.7%) | 76.1 | 76.3 | 75.8 | 76.2 | 75.7 | 77.7 |
+| FinQA Nemotron (25.1%) | 74.4 | 74.4 | 74.0 | 74.6 | 73.9 | 75.7 |
+| TAT-QA MiniMax (10.3%) | 88.3 | 88.7 | 88.4 | 89.1 | 88.5 | 90.4 |
+| TAT-QA Nemotron (14.2%) | 86.9 | 86.4 | 86.4 | 86.6 | 85.9 | 88.0 |
+| Calls per item | 2.1–2.3 | 1.2–1.5 | 1.2–1.5 | 6.2–6.5 | 1.2–1.5 | 1.2–1.5 |
+
+- Differences from CONFAB: −0.6 to +0.7 points for the three signal cascades, none significant (0 of 16 tests survive Holm). Random is 0.35–1.0 points below CONFAB in 3 of 4 arms (best case TAT-QA Nemotron, p = 0.010, Holm 0.08) and 0.16 above it in the fourth.
+- The perfect trigger beats CONFAB by 1.1–2.1 points (intervals exclude 0) and, on both MiniMax arms, beats always-arbitrate too, because it never arbitrates into a harm.
+
+**What B4 says, in plain words:**
+1. At the same number of arbitrations, a one-line trigger ("arbitrate when the persona is unsure") is as accurate as the 13-feature frozen gate.
+2. The cascades are cheaper: 1.2–1.5 calls per item against CONFAB's 2.1–2.3, because they ask the second persona only when they arbitrate.
+3. The gate is slightly better than random choice, but not provably so.
+4. There is real headroom: choosing the right items to arbitrate is worth 1–2 points at the same budget, and no signal we have finds them.
 
 **How to read the results** (decided before computing them):
 - "Better" means a paired accuracy difference whose 95% interval excludes 0 and which survives Holm within its dataset.
@@ -1621,6 +1640,13 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-06-06 · Stage 4b, step B4: budget-matched cascades  [run]
+- **What:** offline cascades that arbitrate on exactly CONFAB's number of items per arm, triggered by low verbalized confidence, low answer log-probability or low 5-sample agreement; exact random at the same budget; a perfect trigger as the upper bound.
+- **Where:** `runs/2026-12-06_strong_baselines/b4_cascades/`; script commit e6195fa.
+- **How:** base answer = `single_rag` (persona A); arbitrated answer = the same arm's `full_arbitration`; budget k = CONFAB's escalation count (FinQA 251 and 291; TAT-QA 105 and 145); tie blocks at the cutoff count fractionally; the threshold is fixed on the full sample; cluster bootstrap and Holm per dataset (8 tests each).
+- **Result:** signal cascades are within −0.6 to +0.7 points of CONFAB, with 0 of 16 tests surviving Holm, at 1.2–1.5 calls per item instead of 2.1–2.3. Random is 0.35–1.0 points below CONFAB in 3 of 4 arms (not significant after Holm). The perfect trigger is 1.1–2.1 points above CONFAB.
+- **Meaning:** the learned gate's features add nothing measurable over a confidence threshold at equal budget. What matters is *which* items get arbitrated, and no available signal finds the right ones. This matches the Stage A finding (F-series) that the learned gate was not consistently better than hard rules, and it is the honest framing for the paper.
 
 ### L-2026-12-06-05 · Stage 4b, step B3: paired tests  [run]
 - **What:** 64 paired accuracy comparisons: every system against CONFAB (22 per dataset) and against always-arbitrate (10 per dataset).
