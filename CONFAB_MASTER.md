@@ -383,6 +383,7 @@ In total there are 94 rescues (5.2% of rows) and 43 harms (2.4%). The events are
 | D17 | Git has only two commits; Stage A code is uncommitted; 109 MB of artifacts are in history | Commit now (section 2.6) | **done**: committed and tagged `prereg-v1` (2026-11-29); pushed to github.com/pushkar1887/arbitrator_arr- on 2026-12-05 (code on branch `master`, workspace on branch `workspace`) |
 | D21 | **The pre-registered persona models were retired before the freeze.** NVIDIA NIM ended `qwen/qwen3-next-80b-a3b-instruct` on 2026-07-27 and `meta/llama-3.3-70b-instruct` on 2026-08-26 (HTTP 410 Gone), yet `prereg-v1` (2026-11-29) still named them. Found at the first live probe on 2026-12-05, before any R1 call | R1 cannot run as written. Amendment `prereg-v1.1` (section 6, Amendment 1) remaps the two family slots to served models, chosen by a rule written before a 30-item screen on used items. Everything else stays frozen. Lesson: probe the serving catalog before freezing a protocol that names API models | **amended** (L-2026-12-05-03) |
 | D22 | Two runner bugs that would have damaged R1. (i) The key pool gave HTTP 403 no cooldown and the client did not retry it, so with 18 dead keys about 3 in 4 calls would have failed. (ii) The response cache dropped the log-probability summary, so cache hits (persona A reused by single_rag) lost their confidence signal. (iii) Found in the first R1 minutes: under 6 processes NIM returns HTTP 429, and the client spent its 2 retries without waiting, so about 0.2% of calls failed and left a persona answer empty; `--resume` also treated such rows as done. (iv) The fix for (iii) caused a worse failure on the 19:29 relaunch (64 workers, `--key_rpm 600`): every in-flight 429 on a key doubled that key's cooldown, so one congestion event pushed all six keys to the 600 s cap, and `KeyPool.acquire` timed out after 300 s outside the client's `try`. Each primary process lost one full wave: 64 rows, all `TimeoutError('KeyPool: no key available within timeout')`, all `full_arbitration` | (i) A 401/403 disables the key for the run, and the request moves to another key without spending a retry. (ii) The cache keeps `logprobs` when present. (iii) A 429 no longer spends a retry; `KeyPool.acquire` blocks until a key leaves cooldown. `--resume --retry_failed` re-runs every task whose rows all contain a failed call. The running R1 processes keep the old client, so a repair pass follows R1, and the analysis uses the latest clean row per run key. (iv) A 429 or 5xx on a key that is already cooling is counted but does not escalate; `--key_adaptive` runs an AIMD rate per key (halve on 429, add 1/rate per success, ceiling `--key_rpm`), so processes sharing a key converge to a fair share of an unknown limit; `--key_cooldown_max_s`; the client waits up to 3,600 s for a key. June payloads and cache lines are unchanged | **fixed**, with tests (`tests/test_r1_amendment.py`, commit b365c97); R1 repair pass after the run |
+| D23 | **`s8b_logprob` never saw a log-probability in the E-analyses.** `confab/targets.py` reads each persona's answer log-probability from the row's calls (`persona_logprobs`), but `analyze_target_fragility.build_items` built each item from the counterfactual CSV row, which has no calls. Every item fell back to the frozen choice, so `s8b_logprob` was silently identical to S8b tie → A on R1 | Amendment 1 registered `s8b_logprob` and its narrowing of the Prop. 2 interval. Left as it was, the report would have said "log-probabilities break no ties" for the wrong reason. No confirmatory result is affected: H1, H2, H4 and H6 never read log-probabilities, and the Prop. 2 bounds cover every tie-break | `build_items` adds `persona_logprobs` of the rescored row to the item features, with a test that the loader and the policy connect (Stage 4b, B1) | **fixing** (2026-12-06) |
 
 Stale numbers to stop using:
 - The June README's "numeric agreement 0.975" is now 38/40 = 0.950.
@@ -1297,6 +1298,51 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 - *Where:* `runs/2026-12-1x_c1_confirmatory/`.
 - *Decision:* section 6.3, on Dec 14, logged.
 - *Time:* 1 agent day; the code comes from Stage 1.
+- *Done 2026-12-06:* **NO-GO** (H2 yes in 4 of 4 arms; H1 no; H4 no; H6 yes). `runs/2026-12-06_c1_confirmatory/report.md`, Log L-2026-12-06-02.
+
+### 9.6b Stage 4b: strong baselines (exploratory)
+
+**Goal in one line:** is the CONFAB gate worth using, compared with the strongest simple alternatives at the same cost?
+
+**Status of this stage:** exploratory. None of it changes the C1 decision. Every number here is labelled "exploratory" in the paper.
+
+**Data:** the finished R1 runs only; no new API calls. FinQA 1,158 items and TAT-QA 1,018 items, every system on the same items (paired).
+
+**Systems compared** (per dataset; each "family" system runs once with Nemotron personas and once with MiniMax personas):
+
+| Group | System | What it does | Cost per item |
+|---|---|---|---|
+| One model | `single_rag` | one persona answers | 1 call |
+| One model | `ultra` | Nemotron-3-Ultra-550B answers alone (thinking on) | 1 large call |
+| One model | `w2s` `single_rag` | Lightning-30B answers alone | 1 small call |
+| Sampling | `self_consistency_k5` | 5 samples at temperature 0.7, majority vote | 5 calls |
+| Sampling | `self_check` | the persona checks its own answer | 2 calls |
+| Routing | `confidence_only_routing` | arbitrate if a persona is unsure (on R1 FinQA it fires on only 0.9–3.5% of items) | 2 calls + arbitration when routed |
+| Routing | `random_budget_matched` | arbitrate on a random subset. **Not matched on R1:** its rate (31–35% on FinQA) comes from the config, CONFAB's is 22–25%. B4 adds an exact match | 2 calls + arbitration on the subset |
+| Routing | **`confab`** | **the frozen gate decides when to arbitrate (system under study)** | 2 calls + arbitration when gated |
+| Always arbitrate | `full_arbitration` | two personas, then the arbitrator, always | 3 calls |
+| Cross-family | `cross_family_confab`, `cross_family_full_arbitration` | personas from both families, Nemotron arbitrates | as above |
+| Weak → strong | `w2s` `full_arbitration` | Lightning personas, Ultra arbitrator | 2 small + 1 large call |
+| Offline cascades | logprob, confidence, agreement, random | answer with one persona; arbitrate only when its signal is low; threshold set so the arbitration rate equals CONFAB's in the same arm. Built from the logged rows (`single_rag` = persona A in 2,312 of 2,316 FinQA rows) | 1 call, +2 when arbitrating (+5 for agreement) |
+| Selector | `s8b_logprob` | the frozen S8b selector, with log-probability instead of verbalized confidence | no extra call |
+
+**Main measure:** accuracy under the primary grader (v3.2 supported), with 95% cluster-bootstrap intervals (FinQA clusters = filing, TAT-QA clusters = table). Also: the value-only grader, calls, tokens and latency per item.
+
+**Sub-stages** (done one at a time; the Log gets an entry after each):
+
+| Step | What | Why | Output | Time | Done |
+|---|---|---|---|---|---|
+| B1 | Fix D23; score the `w2s` and `ultra` runs with the same evaluator | every system must be scored the same way, and `s8b_logprob` must see real log-probabilities | `runs/2026-12-06_strong_baselines/eval_*` | 45 min | [ ] |
+| B2 | One accuracy-and-cost table for every system | the basic picture: who is most accurate, at what cost | `accuracy_cost.csv` | 45 min | [ ] |
+| B3 | Paired tests against CONFAB and against always-arbitrate | are the gaps real or noise? (McNemar, cluster bootstrap, Holm within each dataset) | `paired_tests.csv` | 30 min | [ ] |
+| B4 | Offline cascades at CONFAB's budget | a fair test: same number of arbitrations, a simpler trigger | `cascades.csv` | 1 h | [ ] |
+| B5 | `s8b_logprob` | how many ties log-probability breaks, and whether it helps accuracy (Amendment 1) | `logprob_selector.csv` | 30 min | [ ] |
+| B6 | Write-up | plain summary here, Log entry, paper paragraph | this section | 30 min | [ ] |
+
+**How to read the results** (decided before computing them):
+- "Better" means a paired accuracy difference whose 95% interval excludes 0 and which survives Holm within its dataset.
+- Cost is reported next to accuracy, never folded into one score.
+- If a simple baseline matches CONFAB at the same budget, the paper says so plainly.
 
 ### 9.7 Stage 5: writing and submission
 
