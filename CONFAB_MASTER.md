@@ -5,7 +5,7 @@ updated: 2026-12-05
 status: main-track study of escalation-target fragility; Stage 1 done (E1-E7 exploratory); pre-registration frozen at tag prereg-v1 (2026-11-29) and amended at prereg-v1.1 (2026-12-05) because the June models were retired; R1 launched 2026-12-05
 target: ARR January 2027 cycle (deadline 2027-01-04), then ACL 2027
 next_decision: go / no-go on 2026-12-14 (rule in section 6.3)
-tests: 273 passing
+tests: 275 passing
 api_calls_since_june: 2026-12-05 (free NVIDIA NIM tier): key and catalog probes, a 30-item screen on used items, then R1
 repository: github.com/pushkar1887/arbitrator_arr- (public; code on master, workspace on branch workspace)
 ---
@@ -1104,8 +1104,8 @@ Each experiment lists what, why, how, where, the expected result, what it means,
 | 0 | Nov 29 | none | E0 | [x] |
 | 1 | Nov 29 – Dec 4 | none | build section 8 items 1–10 and 14; E1–E7 on Stage A rows (exploratory); freeze section 6 | [x] code and E1–E6 (Nov 29); [x] TAT-QA download, adapter and mock run (Nov 29); [x] FinQA R1 input, gold audit, mock run and E7 (Nov 29); [x] scope approval, commit and `prereg-v1` tag (Nov 29) |
 | 2 | Dec 1 – Dec 17 | none (human) | A1 pilot audit (30 pairs); A2 main paired audit (about 250 pairs + 60 overlap) | [ ] |
-| 3 | Dec 4 – Dec 10 | free NIM tier (approved 2026-12-05) | R1 confirmation runs; R2 repeated verdicts (optional); R3 RouterBench (stretch) | [x] models retired → amendment `prereg-v1.1`, screen (Dec 5); [ ] R1 running (Dec 5) |
-| 4 | Dec 11 – Dec 17 | none | C1 confirmatory analysis; **go / no-go on Dec 14**; H3 and H5 when A2 ends | [ ] |
+| 3 | Dec 4 – Dec 10 | free NIM tier (approved 2026-12-05) | R1 confirmation runs; R2 repeated verdicts (optional); R3 RouterBench (stretch) | [x] models retired → amendment `prereg-v1.1`, screen (Dec 5); [x] R1 complete (Dec 5–6; `runs/2026-12-05_r1_*`) |
+| 4 | Dec 11 – Dec 17 | none | C1 confirmatory analysis; **go / no-go on Dec 14**; H3 and H5 when A2 ends | [x] C1 automatic results (Dec 6, `runs/2026-12-06_c1_confirmatory/`): **NO-GO** (H2 yes, H1 no, H4 no; H6 yes); [ ] H3, H5, P1, P2 after A2 |
 | 5 | Dec 14 – Jan 4 | none | writing, figures, release, submission | [ ] |
 
 ### 9.2 Stage 0: done
@@ -1523,6 +1523,21 @@ All verified against OpenAlex or arXiv on 2026-11-29.
 ## Log
 
 Newest first. Dates are local (IST). Entry format: section 0.8.
+
+### L-2026-12-06-02 · C1 on R1: H2 confirmed in 4 of 4 arms, H1 and H4 not; decision NO-GO  [run, decision]
+- **What:** the registered confirmatory analysis of R1 and the section 6.3 decision.
+- **Where:** `runs/2026-12-06_c1_confirmatory/` (`report.md`, `decision/decision.json`, one folder per step with manifests); R1 run reports in `runs/2026-12-05_r1_finqa_untouched/report.md` and `runs/2026-12-05_r1_tatqa_dev/report.md`; `tools/c1_decision.py` (commit 616137f).
+- **How:** finalize → evaluator → counterfactual (`--train` June dev runs) → E1, E2, E4, E4b, E5 (`--n_boot 2000 --n_sim 2000 --seed 13`) → `tools/c1_decision.py`, run once. The tool was committed before any confirmatory output on R1 existed and reproduces the Stage 1 values of section 6.1 (test `C1DecisionTests`). It applies the registered families where the analysis script's defaults differ: H4 uses Holm over the 24 registered cells (`run_e4b` applies Holm over all 108 rows), and H6 pools the discordant pairs over the 4 primary arms (E5 tests per arm). Integrity check before reporting: E4b's manifest hashes are the C1 inputs, and its top cell is an R1 arm (the smallest Holm-24 p, 0.288, equals the Stage 1 value by coincidence: raw p 0.012 = 24/2,000 in both).
+- **Result:**
+  - H2 holds in 4 of 4 primary arms: tie-break rescue-set Jaccard 0.36–0.45.
+  - H1 holds in 1 of 4: value vs supported Jaccard 0.77–0.90.
+  - H4: 0 of 24 cells survive Holm (smallest adjusted p 0.288, TAT-QA/Nemotron arbitration minus better persona, −0.69 points [−1.19, −0.10]); 5 of 36 E4 cells change conclusion across definitions.
+  - H6 holds: `calc_first` 34 wrong → right, 3 right → wrong pooled, p = 1.2 × 10⁻⁷.
+  - P3 and P4 pass.
+  - Splits run at 3.9–5.2% of items (June about 9%); ties at 71–85% of rows; 22–31 policy-sensitive items per arm.
+  - Exploratory: the sign of arbitration's net value is unidentified across tie-break policies in 3 of 4 primary arms.
+- **Why it is final:** the rule (H2 together with H1 or H4) was frozen at `prereg-v1` and coded before the outputs existed. H1's threshold (0.8 in at least 2 of 4 arms) and H4's family (24 cells) are not revisited.
+- **Meaning:** NO-GO for the main-track framing, which needed both the policy and the definition axis. The policy axis replicates strongly on new models and a new dataset; the definition axis does not at the registered threshold. Section 6.3 names the next step: a resource + replication paper (Findings or the next ARR cycle), with H2 and H6 as confirmed pre-registered results and H1 and H4 as registered nulls. H3 and H5 follow A2 (about Dec 17) and are reported whatever they show.
 
 ### L-2026-12-06-01 · R1 primaries killed with the Claude session at 23:50; self-consistency resumed detached  [run, incident]
 - **What:** both primary processes stopped writing at 23:50:23 and 23:50:26 IST on Dec 5, with no traceback; the launching shell reported exit code 4. They had been started as background jobs of the Claude session, and the session ended then, taking its process tree with it.
